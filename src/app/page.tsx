@@ -72,7 +72,7 @@ export default function Home() {
         <p className="mt-4 max-w-prose text-lg leading-relaxed text-(--color-muted)">
           from the{" "}
           <span className="text-(--color-ink)">University of Birmingham</span>,
-          finishing with First-Class Honours. I build full-stack systems and
+          finished with a First-Class Honours. I build full-stack systems and
           cloud infrastructure. I will be joining{" "}
           <span className="text-(--color-ink)">Accenture</span> as a Software
           Engineer in October.
@@ -96,7 +96,7 @@ export default function Home() {
                 About me
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-(--color-muted)">
-                CS student at Birmingham finishing with First-Class Honours.
+                CS student at Birmingham finished with First-Class Honours.
                 Joining Accenture as a Software Engineer in October. I'm most
                 at home in backend systems, CI/CD, and cloud infrastructure.
               </p>

@@ -1,7 +1,7 @@
 const social = [
-  { href: "https://github.com/yourusername", label: "GitHub" },
-  { href: "https://linkedin.com/in/yourusername", label: "LinkedIn" },
-  { href: "mailto:you@example.com", label: "Email" },
+  { href: "https://github.com/rowanbithal", label: "GitHub" },
+  { href: "https://linkedin.com/in/rowanbithal", label: "LinkedIn" },
+  { href: "mailto:rowan@bithal.net", label: "Email" },
 ];
 
 export function Footer({ siteName }: { siteName: string }) {

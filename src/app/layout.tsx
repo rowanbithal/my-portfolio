@@ -10,12 +10,12 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_NAME = "🪴 Rowan Bithal";
+const SITE_NAME = "Rowan Bithal";
 const SITE_TAGLINE = "Software Engineer Portfolio";
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    default: SITE_NAME,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_TAGLINE,
