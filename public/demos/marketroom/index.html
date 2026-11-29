@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="robots" content="noindex" />
+    <title>MarketRoom (demo)</title>
+    <script>
+      // The portfolio is a Next.js site, which serves public files only at their
+      // exact path, so the demo is opened as /demos/marketroom/index.html.
+      // Hand expo-router a clean URL before it boots: "/" by default, or the
+      // route given in ?p= (e.g. index.html?p=/markets/markets).
+      (function () {
+        var base = "/demos/marketroom";
+        var path = window.location.pathname;
+        if (/\/index\.html$/.test(path)) {
+          var p = new URLSearchParams(window.location.search).get("p") || "/";
+          if (p.charAt(0) !== "/" || p.indexOf("//") !== -1) p = "/";
+          window.history.replaceState(null, "", base + p);
+        }
+      })();
+    </script>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="preload" href="/demos/marketroom/_expo/static/css/web-3d2977ff0c47cd1ad0ddaa29519fa7f5.css" as="style"><link rel="stylesheet" href="/demos/marketroom/_expo/static/css/web-3d2977ff0c47cd1ad0ddaa29519fa7f5.css"></head>
+
+  <body>
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <div id="root"></div>
+  <script src="/demos/marketroom/_expo/static/js/web/entry-5a8de1641307461dc95f6219c96d1dcf.js" defer></script>
+</body>
+</html>

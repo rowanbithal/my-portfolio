@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "MarketRoom (demo)"
+    },
+    "experiments": {
+      "baseUrl": "/demos/marketroom"
+    },
+    "scheme": "acme",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "name": "MarketRoom",
+    "slug": "TradingSocialApp",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.anonymous.TradingSocialApp"
+    },
+    "ios": {
+      "bundleIdentifier": "com.anonymous.TradingSocialApp"
+    }
+  }
+}
