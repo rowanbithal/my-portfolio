@@ -81,14 +81,14 @@ export default function Header() {
       <View className="flex-1">
         {loading ? (
           <View className="flex-1 items-center justify-center">
-            <ActivityIndicator size="large" color="#353535" />
+            <ActivityIndicator size="large" />
             <Text className="mt-2 text-text dark:text-text-secondary">
               Loading post…
             </Text>
           </View>
         ) : err ? (
           <View className="flex-1 items-center justify-center px-6">
-            <Text className="text-red-500 text-center">{err}</Text>
+            <Text className="text-red-500 dark:text-red-400 text-center">{err}</Text>
           </View>
         ) : !post ? (
           <View className="flex-1 items-center justify-center">

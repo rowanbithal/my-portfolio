@@ -1,3 +1,4 @@
+import FloatingSlot, { bottomInset } from "../../components/FloatingSlot";
 import React, { useEffect, useState } from "react";
 import {
   ScrollView,
@@ -127,7 +128,7 @@ export default function Portfolio() {
   if (err) {
     return (
       <View className="flex-1 items-center justify-center bg-background dark:bg-background-dark px-6">
-        <Text className="text-red-500 text-center">{err}</Text>
+        <Text className="text-red-500 dark:text-red-400 text-center">{err}</Text>
       </View>
     );
   }
@@ -148,7 +149,10 @@ export default function Portfolio() {
       className="w-screen h-screen bg-background dark:bg-background-dark"
     >
       <TopBar />
-      <ScrollView className="h-full w-full">
+      <ScrollView
+        className="h-full w-full"
+        contentContainerStyle={{ paddingBottom: bottomInset({ tabBar: false, fabHeight: 55 }) }}
+      >
         <View className="line-graph-and-options border-b border-border dark:border-border-dark">
           <View className="asset-info flex-row pt-6 mx-6">
             <View className="flex-col flex-1">
@@ -173,9 +177,9 @@ export default function Portfolio() {
                 <Text
                   className={`text-right font-bold ${
                     absChange > 0
-                      ? "text-green-600"
+                      ? "text-green-600 dark:text-green-400"
                       : absChange < 0
-                        ? "text-red-600"
+                        ? "text-red-600 dark:text-red-400"
                         : "text-text dark:text-text-secondary"
                   }`}
                 >
@@ -246,12 +250,13 @@ export default function Portfolio() {
           </View>
         </View>
       </ScrollView>
-      <View
-        className="absolute bottom-24 -translate-x-1/2 z-50 left-[70%]"
-        pointerEvents="box-none"
+      <FloatingSlot
+        height={55}
+        tabBar={false}
+        nativeClassName="absolute bottom-24 -translate-x-1/2 z-50 left-[70%]"
       >
         <StartDiscussionButton ticker={ticker ?? undefined} />
-      </View>
+      </FloatingSlot>
     </SafeAreaView>
   );
 }

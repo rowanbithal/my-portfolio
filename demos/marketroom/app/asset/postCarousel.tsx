@@ -79,7 +79,7 @@ export default function PostCarousel({ symbol, onPressPost }: Props) {
       <TouchableOpacity
         activeOpacity={0.9}
         onPress={() => onPressPost?.(item)}
-        className="rounded-3xl overflow-hidden bg-[#111111] mr-4"
+        className="rounded-3xl overflow-hidden bg-[#111111] dark:bg-surface-dark mr-4"
         style={{ width: CARD_WIDTH }}
       >
         {/* Header */}
@@ -145,7 +145,7 @@ export default function PostCarousel({ symbol, onPressPost }: Props) {
   if (err) {
     return (
       <View className="w-full py-4 bg-background dark:bg-background-dark px-6">
-        <Text className="text-red-500">{err}</Text>
+        <Text className="text-red-500 dark:text-red-400">{err}</Text>
       </View>
     );
   }

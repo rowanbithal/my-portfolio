@@ -48,7 +48,7 @@ export default function MarketCard({ item }: Props) {
               {item.change != null && (
                 <Text
                   className={`font-trispace text-sm ${
-                    item.isPositive ? "text-green-600" : "text-red-600"
+                    item.isPositive ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"
                   }`}
                 >
                   {item.change}

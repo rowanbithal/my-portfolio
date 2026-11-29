@@ -1,4 +1,5 @@
-import { View, TextInput, useColorScheme } from "react-native";
+import { useColorScheme } from "nativewind";
+import { View, TextInput } from "react-native";
 import { Settings, Search } from "lucide-react-native";
 import { Link } from "expo-router";
 import Notifications from "../notifications";
@@ -15,7 +16,7 @@ export default function TopBar({ query = "", onQueryChange }: Props) {
   const [me, setMe] = useState<any>(null);
   const [profileImage, setProfileImage] = useState<string | null>(null);
 
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useColorScheme();
   const iconColour =
     colorScheme === "dark" ? "#ffffff" : "#353535";
 

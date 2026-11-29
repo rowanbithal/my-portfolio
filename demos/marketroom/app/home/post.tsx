@@ -1,6 +1,6 @@
+import { useColorScheme } from "nativewind";
 import React, { Fragment, useState } from "react";
 import { View, Text, TouchableOpacity, Pressable } from "react-native";
-import { useColorScheme } from "react-native";
 import { Heart, MessageCircle, Share } from "lucide-react-native";
 import { Link } from "expo-router";
 import ProfileAvatar from "../components/ProfileAvatar";
@@ -43,7 +43,7 @@ export default function Post({ post }: Props) {
   const [liked, setLiked] = useState(post.likedByCurrentUser ?? false);
   const [likes, setLikes] = useState(post.likes ?? 0);
 
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useColorScheme();
   const iconColour = colorScheme === "dark" ? "#ffffff" : "#353535";
 
   const toggleLike = async () => {
@@ -155,7 +155,7 @@ export default function Post({ post }: Props) {
               })}
           </View>
           <View className="flex-1 items-center flex-row flex-wrap">
-            <Text className="font-medium text-[#3B66D9]">
+            <Text className="font-medium text-[#3B66D9] dark:text-[#8fb0ff]">
               {(post.tags ?? [])
                 .map((tag) => tag.name)
                 .filter(Boolean)

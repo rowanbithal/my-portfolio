@@ -1,3 +1,4 @@
+import { bottomInset } from "../../../components/FloatingSlot";
 import React, { useCallback, useState } from "react";
 import { ScrollView, View, ActivityIndicator, Text } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
@@ -97,7 +98,7 @@ export default function PortfolioScreen() {
     return (
       <View className="flex-1 items-center justify-center bg-background dark:bg-background-dark">
         <ActivityIndicator size="large" />
-        <Text className="mt-2 text-gray-600">Loading portfolio…</Text>
+        <Text className="mt-2 text-gray-600 dark:text-muted-dark">Loading portfolio…</Text>
       </View>
     );
   }
@@ -105,7 +106,7 @@ export default function PortfolioScreen() {
   if (err) {
     return (
       <View className="flex-1 items-center justify-center bg-background dark:bg-background-dark px-6">
-        <Text className="text-red-500 text-center">{err}</Text>
+        <Text className="text-red-500 dark:text-red-400 text-center">{err}</Text>
       </View>
     );
   }
@@ -113,7 +114,7 @@ export default function PortfolioScreen() {
   if (!assets || assets.length === 0) {
     return (
       <View className="flex-1 items-center justify-center bg-background dark:bg-background-dark">
-        <Text className="text-gray-700">No holdings yet.</Text>
+        <Text className="text-gray-700 dark:text-muted-dark">No holdings yet.</Text>
       </View>
     );
   }
@@ -131,7 +132,7 @@ export default function PortfolioScreen() {
     .map(mapSummaryToAssetListItem);
 
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: 100 }} className="bg-background dark:bg-background-dark">
+    <ScrollView contentContainerStyle={{ paddingBottom: bottomInset({}) }} className="bg-background dark:bg-background-dark">
       <PieChart holdings={assets}/>
       <View className="mt-[-50px]">
       {shareItems.length > 0 && (

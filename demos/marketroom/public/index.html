@@ -22,6 +22,22 @@
       })();
     </script>
     <script>
+      // Light / dark before the bundle loads, so there's no white flash. The
+      // app (theme/colorScheme.ts) owns this afterwards: NativeWind's `dark:`
+      // classes apply while <html> has the `dark` class. Same storage key.
+      (function () {
+        var pref = null;
+        try {
+          pref = window.localStorage.getItem("marketroom.theme");
+        } catch (e) {}
+        var dark =
+          pref === "dark" ||
+          (pref !== "light" &&
+            !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches));
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <script>
       // MarketRoom is a phone app. It reads its size from the window
       // (Dimensions.get("window") at module load, w-screen / h-screen classes),
       // so shrinking #root isn't enough to give it a phone layout: it needs a
@@ -59,7 +75,6 @@
           "html,body{margin:0;height:100%;overflow:hidden}" +
           "body{display:flex;align-items:center;justify-content:center;" +
           "background:radial-gradient(ellipse at 50% 35%,#f6f1f3 0%,#e6dfe2 70%,#dad2d6 100%)}" +
-          "@media (prefers-color-scheme:dark){body{background:radial-gradient(ellipse at 50% 35%,#2a2a2d 0%,#161618 70%,#0e0e10 100%)}}" +
           ".mr-slot{position:relative;flex:none}" +
           ".mr-device{position:absolute;left:0;top:0;box-sizing:border-box;" +
           "width:" + DEVICE_W + "px;height:" + DEVICE_H + "px;padding:" + BEZEL + "px;" +
@@ -70,7 +85,13 @@
           ".mr-status{flex:none;height:48px;position:relative}" +
           ".mr-island{position:absolute;top:11px;left:50%;width:120px;height:34px;" +
           "margin-left:-60px;border-radius:17px;background:#000}" +
-          ".mr-screen iframe{flex:1;min-height:0;width:100%;border:0;display:block}";
+          ".mr-screen iframe{flex:1;min-height:0;width:100%;border:0;display:block}" +
+          // Dark backdrop; a lighter rim keeps the bezel's edge visible on it.
+          // The screen colour only shows before the app paints.
+          "@media (prefers-color-scheme:dark){" +
+          "body{background:radial-gradient(ellipse at 50% 35%,#2a2a2d 0%,#161618 70%,#0e0e10 100%)}" +
+          ".mr-device{box-shadow:0 0 0 2px #4a4b50,0 30px 70px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.4)}" +
+          ".mr-screen{background:#141414}}";
 
         // Write the frame, then open an inert text/plain script so the rest of
         // this page (the reset styles, #root and the app bundle's <script>,
@@ -135,6 +156,15 @@
       /* These styles disable body scrolling if you are using <ScrollView> */
       body {
         overflow: hidden;
+      }
+      /* Page colour behind the app (matches the background tokens). */
+      html {
+        background: #ffffff;
+        color-scheme: light;
+      }
+      html.dark {
+        background: #141414;
+        color-scheme: dark;
       }
       /* These styles make the root element full-height */
       #root {

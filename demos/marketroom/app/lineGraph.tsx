@@ -14,6 +14,32 @@ import {
   VictoryScatter,
 } from "victory-native";
 import type { PortfolioSeriesPoint } from "../api";
+import { useThemeColors } from "../theme/colors";
+
+// VictoryTheme.material with axis, grid and tick-label colours for a dark
+// background. Light mode keeps the material theme as it was.
+const AXIS_KEYS = ["axis", "dependentAxis", "independentAxis"] as const;
+const darkChartTheme: any = (() => {
+  const base: any = VictoryTheme.material;
+  const theme: any = { ...base };
+  for (const key of AXIS_KEYS) {
+    const axis = base[key];
+    if (!axis?.style) continue;
+    const s = axis.style;
+    theme[key] = {
+      ...axis,
+      style: {
+        ...s,
+        axis: { ...(s.axis || {}), stroke: "#6b7280" },
+        grid: { ...(s.grid || {}), stroke: "#3a3a3a" },
+        ticks: { ...(s.ticks || {}), stroke: "#6b7280" },
+        tickLabels: { ...(s.tickLabels || {}), fill: "#a3a3a3" },
+        axisLabel: { ...(s.axisLabel || {}), fill: "#a3a3a3" },
+      },
+    };
+  }
+  return theme;
+})();
 
 export type ArticleMarkerInput = {
   title: string;
@@ -73,6 +99,7 @@ function ArticleTooltipOverlay({
   onClose: () => void;
 }) {
   const [imageError, setImageError] = useState(false);
+  const { isDark } = useThemeColors();
   const showImage =
     activeArticle.imageUrl &&
     !isPlaceholderImageUrl(activeArticle.imageUrl) &&
@@ -80,7 +107,7 @@ function ArticleTooltipOverlay({
 
   return (
     <Pressable style={styles.overlay} onPress={onClose}>
-      <View style={styles.tooltipCard}>
+      <View style={[styles.tooltipCard, isDark && styles.tooltipCardDark]}>
         {showImage ? (
           <Image
             source={{ uri: activeArticle.imageUrl }}
@@ -90,18 +117,19 @@ function ArticleTooltipOverlay({
           />
         ) : null}
         <View style={[styles.tooltipTextWrap, !showImage && styles.tooltipTextWrapNoImage]}>
-          <Text style={styles.tooltipTitle} numberOfLines={3}>
+          <Text style={[styles.tooltipTitle, isDark && styles.tooltipTitleDark]} numberOfLines={3}>
             {activeArticle.title || "Article"}
           </Text>
-          <Text style={styles.tooltipDate}>{activeArticle.date}</Text>
+          <Text style={[styles.tooltipDate, isDark && styles.tooltipDateDark]}>{activeArticle.date}</Text>
         </View>
       </View>
-      <Text style={styles.tapHint}>Tap to close</Text>
+      <Text style={[styles.tapHint, isDark && styles.tapHintDark]}>Tap to close</Text>
     </Pressable>
   );
 }
 
 export default function LineGraph({ data, articleMarkers }: Props) {
+  const colors = useThemeColors();
   if (!data || data.length === 0) {
     return (
       <View className="flex-1 items-center justify-center">
@@ -174,7 +202,9 @@ export default function LineGraph({ data, articleMarkers }: Props) {
   const isNegativeChange =
     victoryData.length >= 2 &&
     victoryData[victoryData.length - 1].y < victoryData[0].y;
-  const lineColour = isNegativeChange ? "#e53e3e" : "#16a34a";
+  const lineColour = colors.isDark
+    ? isNegativeChange ? "#f87171" : "#4ade80"
+    : isNegativeChange ? "#e53e3e" : "#16a34a";
 
   return (
     <View
@@ -184,7 +214,7 @@ export default function LineGraph({ data, articleMarkers }: Props) {
     >
       {size.width > 0 && (
         <VictoryChart
-          theme={VictoryTheme.material}
+          theme={colors.isDark ? darkChartTheme : VictoryTheme.material}
           scale={{ x: "time" }}
           width={size.width}
           height={size.height}
@@ -202,7 +232,7 @@ export default function LineGraph({ data, articleMarkers }: Props) {
               style={{
                 data: {
                   fill: "#2563eb",
-                  stroke: "#fff",
+                  stroke: colors.background,
                   strokeWidth: 2,
                 },
               }}
@@ -265,6 +295,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#e5e7eb",
   },
+  tooltipCardDark: {
+    backgroundColor: "#1f1f1f",
+    borderColor: "#3a3a3a",
+  },
+  tooltipTitleDark: { color: "#f2f2f2" },
+  tooltipDateDark: { color: "#a3a3a3" },
+  tapHintDark: { color: "#8f8f8f" },
   tooltipImage: {
     width: 64,
     height: 64,

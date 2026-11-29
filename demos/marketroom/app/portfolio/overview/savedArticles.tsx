@@ -112,7 +112,7 @@ export default function SavedArticleCarousel({ onPressArticle }: Props) {
       <TouchableOpacity
         activeOpacity={0.9}
         onPress={() => onPressArticle?.(item)}
-        className="rounded-3xl overflow-hidden bg-[#111111] mr-4"
+        className="rounded-3xl overflow-hidden bg-[#111111] dark:bg-surface-dark mr-4"
         style={{ width: CARD_WIDTH }}
       >
         <Image
@@ -162,7 +162,7 @@ export default function SavedArticleCarousel({ onPressArticle }: Props) {
 
       {err ? (
         <View className="px-6 pb-2">
-          <Text className="text-red-500 text-sm">{err}</Text>
+          <Text className="text-red-500 dark:text-red-400 text-sm">{err}</Text>
         </View>
       ) : null}
 

@@ -1,3 +1,7 @@
+import FloatingSlot, { bottomInset } from "../../../components/FloatingSlot";
+
+// Add Assets button: 50px face + 5px pressed offset.
+const ADD_BUTTON_HEIGHT = 55;
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, View, Text, ActivityIndicator } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
@@ -235,7 +239,7 @@ export default function Portfolio() {
   if (err) {
     return (
       <View className="flex-1 items-center justify-center bg-background dark:bg-background-dark px-6">
-        <Text className="text-red-500 text-center">{err}</Text>
+        <Text className="text-red-500 dark:text-red-400 text-center">{err}</Text>
       </View>
     );
   }
@@ -252,7 +256,7 @@ export default function Portfolio() {
 
   return (
     <View className="flex-1 bg-background dark:bg-background-dark">
-      <ScrollView contentContainerStyle={{ paddingBottom: 180 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: bottomInset({ fabHeight: ADD_BUTTON_HEIGHT }) }}>
         {/* Header + value card */}
         <View className="bg-background dark:bg-background-dark border-border dark:border-border-dark">
           <View className="flex-row pt-4 mx-6">
@@ -291,9 +295,9 @@ export default function Portfolio() {
                 <Text
                   className={`text-right font-bold ${
                     pctChange! > 0
-                      ? "text-green-600"
+                      ? "text-green-600 dark:text-green-400"
                       : pctChange! < 0
-                        ? "text-red-600"
+                        ? "text-red-600 dark:text-red-400"
                         : "text-text dark:text-text-secondary"
                   }`}
                 >
@@ -343,7 +347,7 @@ export default function Portfolio() {
           ) : null}
 
           {watchlistErr ? (
-            <Text className="text-red-500 text-sm mt-2">{watchlistErr}</Text>
+            <Text className="text-red-500 dark:text-red-400 text-sm mt-2">{watchlistErr}</Text>
           ) : null}
 
           {!watchlistLoading && !watchlistErr && watchlist.length === 0 ? (
@@ -361,7 +365,7 @@ export default function Portfolio() {
                   params: { ticker: item.ticker },
                 }}
               >
-                <View className="px-3 py-2 rounded-xl bg-[#EFEFEF] dark:bg-[#444]">
+                <View className="px-3 py-2 rounded-xl bg-[#EFEFEF] dark:bg-surface-strong-dark">
                   <Text className="text-text dark:text-text-secondary font-medium">
                     {item.ticker}
                   </Text>
@@ -371,12 +375,12 @@ export default function Portfolio() {
           </View>
         </View>
       </ScrollView>
-      <View
-        className="absolute bottom-36  -translate-x-1/2 z-50 left-[80%]"
-        pointerEvents="box-none"
+      <FloatingSlot
+        height={ADD_BUTTON_HEIGHT}
+        nativeClassName="absolute bottom-36 -translate-x-1/2 z-50 left-[80%]"
       >
         <AddButton entryMode={portfolioEntryMode} />
-      </View>
+      </FloatingSlot>
     </View>
   );
 }

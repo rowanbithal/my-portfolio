@@ -302,7 +302,7 @@ export default function Create() {
           placeholderTextColor="#999"
           value={title}
           onChangeText={setTitle}
-          className="bg-[#EFEFEF] dark:bg-[#444] text-text dark:text-text-secondary rounded-xl px-4 py-3 mt-4 text-lg"
+          className="bg-[#EFEFEF] dark:bg-surface-strong-dark text-text dark:text-text-secondary rounded-xl px-4 py-3 mt-4 text-lg"
         />
 
         {/* Description */}
@@ -312,7 +312,7 @@ export default function Create() {
           value={description}
           onChangeText={setDescription}
           multiline
-          className="bg-[#EFEFEF] dark:bg-[#444] text-text dark:text-text-secondary rounded-xl px-4 py-3 mt-4 text-lg h-56"
+          className="bg-[#EFEFEF] dark:bg-surface-strong-dark text-text dark:text-text-secondary rounded-xl px-4 py-3 mt-4 text-lg h-56"
         />
 
         {/* Tags */}
@@ -395,7 +395,7 @@ export default function Create() {
 
         {/* Error message */}
         {error ? (
-          <Text className="mt-4 text-red-500 text-sm">{error}</Text>
+          <Text className="mt-4 text-red-500 dark:text-red-400 text-sm">{error}</Text>
         ) : null}
 
         {/* Post button */}
@@ -443,11 +443,11 @@ export default function Create() {
                 setAssetTagSearch(text);
                 if (assetTagError) setAssetTagError(null);
               }}
-              className="bg-[#EFEFEF] dark:bg-[#444] text-text dark:text-text-secondary rounded-xl px-4 py-3 text-base"
+              className="bg-[#EFEFEF] dark:bg-surface-strong-dark text-text dark:text-text-secondary rounded-xl px-4 py-3 text-base"
             />
 
             {assetTagError ? (
-              <Text className="mt-3 text-red-500 text-sm">{assetTagError}</Text>
+              <Text className="mt-3 text-red-500 dark:text-red-400 text-sm">{assetTagError}</Text>
             ) : null}
 
             <View className="mt-4 max-h-[320px]">
@@ -459,7 +459,7 @@ export default function Create() {
                 <ScrollView>
                   {assetTagSearch.length > 0 ? (
                     <TouchableOpacity
-                      className="px-4 py-3 rounded-xl flex-row items-center bg-[#EFEFEF] dark:bg-[#444] mb-2"
+                      className="px-4 py-3 rounded-xl flex-row items-center bg-[#EFEFEF] dark:bg-surface-strong-dark mb-2"
                       onPress={handleSelectTypedAssetTag}
                     >
                       <Text className="flex-1 text-text dark:text-text-secondary">
@@ -480,7 +480,7 @@ export default function Create() {
                     return (
                       <TouchableOpacity
                         key={tag.id ?? tag.symbol}
-                        className="px-4 py-3 rounded-xl flex-row items-center bg-[#EFEFEF] dark:bg-[#444] mb-2"
+                        className="px-4 py-3 rounded-xl flex-row items-center bg-[#EFEFEF] dark:bg-surface-strong-dark mb-2"
                         onPress={() => {
                           toggleAssetTag(tag.symbol);
                           setAssetTagModalVisible(false);
@@ -538,11 +538,11 @@ export default function Create() {
                 setTagSearch(text);
                 if (tagError) setTagError(null);
               }}
-              className="bg-[#EFEFEF] dark:bg-[#444] text-text dark:text-text-secondary rounded-xl px-4 py-3 text-base"
+              className="bg-[#EFEFEF] dark:bg-surface-strong-dark text-text dark:text-text-secondary rounded-xl px-4 py-3 text-base"
             />
 
             {tagError ? (
-              <Text className="mt-3 text-red-500 text-sm">{tagError}</Text>
+              <Text className="mt-3 text-red-500 dark:text-red-400 text-sm">{tagError}</Text>
             ) : null}
 
             <View className="mt-4 max-h-[320px]">
@@ -554,7 +554,7 @@ export default function Create() {
                 <ScrollView>
                   {tagSearch.length > 0 ? (
                     <TouchableOpacity
-                      className="px-4 py-3 rounded-xl flex-row items-center bg-[#EFEFEF] dark:bg-[#444] mb-2"
+                      className="px-4 py-3 rounded-xl flex-row items-center bg-[#EFEFEF] dark:bg-surface-strong-dark mb-2"
                       onPress={handleSelectTypedTag}
                     >
                       <Text className="flex-1 text-text dark:text-text-secondary">
@@ -576,7 +576,7 @@ export default function Create() {
                     return (
                       <TouchableOpacity
                         key={tag.id ?? tag.name}
-                        className="px-4 py-3 rounded-xl flex-row items-center bg-[#EFEFEF] dark:bg-[#444] mb-2"
+                        className="px-4 py-3 rounded-xl flex-row items-center bg-[#EFEFEF] dark:bg-surface-strong-dark mb-2"
                         onPress={() => {
                           toggleTag(tag.name);
                           setAssetTagModalVisible(false);

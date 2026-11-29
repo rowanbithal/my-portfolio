@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../theme/colors";
 import React, { useEffect, useState, useRef } from "react";
 import {
   View,
@@ -21,6 +22,7 @@ export default function LoginSheet({
   onSubmit: (email: string, password: string) => Promise<void>;
 }) {
   const slideY = useRef(new Animated.Value(400)).current;
+  const colors = useThemeColors();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -103,12 +105,12 @@ export default function LoginSheet({
 
           {/* Bottom sheet */}
           <Animated.View
-            className="rounded-t-3xl bg-white p-6"
+            className="rounded-t-3xl bg-white dark:bg-surface-dark p-6"
             style={{
               transform: [{ translateY: slideY }],
             }}
           >
-            <Text className="text-2xl font-semibold text-gray-900 mb-3">
+            <Text className="text-2xl font-semibold text-gray-900 dark:text-text-dark mb-3">
               Log in
             </Text>
 
@@ -119,17 +121,19 @@ export default function LoginSheet({
                 autoCapitalize="none"
                 value={email}
                 onChangeText={setEmail}
-                className="border border-gray-200 rounded-xl px-4 py-3 text-base"
+                placeholderTextColor={colors.placeholder}
+              className="border border-gray-200 dark:border-border-dark bg-background dark:bg-background-dark text-text dark:text-text-dark rounded-xl px-4 py-3 text-base"
               />
               <TextInput
                 placeholder="Password"
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}
-                className="border border-gray-200 rounded-xl px-4 py-3 text-base"
+                placeholderTextColor={colors.placeholder}
+              className="border border-gray-200 dark:border-border-dark bg-background dark:bg-background-dark text-text dark:text-text-dark rounded-xl px-4 py-3 text-base"
               />
 
-              {err ? <Text className="text-red-500">{err}</Text> : null}
+              {err ? <Text className="text-red-500 dark:text-red-400">{err}</Text> : null}
 
               <View className="w-full z-50 items-center">
                 {/* offset copy */}
@@ -138,7 +142,7 @@ export default function LoginSheet({
                   style={{ transform: [{ translateY: OFFSET }] }}
                 >
                   <View
-                    className="rounded-2xl bg-[#222222]"
+                    className="rounded-2xl bg-[#222222] dark:bg-[#9a9a9a]"
                     style={{ height: BASE_HEIGHT }}
                   />
                 </View>
@@ -150,7 +154,7 @@ export default function LoginSheet({
                     disabled={loading}
                   >
                     <Animated.View
-                      className="rounded-2xl border-black/80 bg-primary"
+                      className="rounded-2xl border-black/80 bg-primary dark:bg-primary-dark"
                       style={{ height: animatedHeight }}
                     >
                       <Animated.View
@@ -160,7 +164,7 @@ export default function LoginSheet({
                           transform: [{ translateY: contentTranslateY }],
                         }}
                       >
-                        <Text className="text-white text-center text-xl font-semibold">
+                        <Text className="text-white dark:text-text text-center text-xl font-semibold">
                           {loading ? "Signing in..." : "Continue"}
                         </Text>
                       </Animated.View>
@@ -169,7 +173,7 @@ export default function LoginSheet({
                 </View>
               </View>
               <Pressable onPress={onClose}>
-                <Text className="text-center text-gray-500 mt-2">Cancel</Text>
+                <Text className="text-center text-gray-600 dark:text-muted-dark mt-2">Cancel</Text>
               </Pressable>
             </View>
           </Animated.View>

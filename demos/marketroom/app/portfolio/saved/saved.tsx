@@ -115,7 +115,7 @@ export default function Saved() {
     >
       <TouchableOpacity
         activeOpacity={0.9}
-        className="rounded-3xl overflow-hidden bg-[#111111] mr-4"
+        className="rounded-3xl overflow-hidden bg-[#111111] dark:bg-surface-dark mr-4"
         style={{ width: CARD_WIDTH }}
       >
         <Image
@@ -173,7 +173,7 @@ export default function Saved() {
             </View>
           ) : err ? (
             <View className="px-4 py-4">
-              <Text className="text-red-500 text-sm">{err}</Text>
+              <Text className="text-red-500 dark:text-red-400 text-sm">{err}</Text>
             </View>
           ) : folders.length === 0 ? (
             <View className="px-4 py-6">
@@ -351,7 +351,7 @@ export default function Saved() {
                 onPress={handleCreateFolder}
                 className="flex-1 py-3 rounded-xl bg-primary dark:bg-primary-dark items-center"
               >
-                <Text className="text-base font-medium text-white">Create</Text>
+                <Text className="text-base font-medium text-white dark:text-text">Create</Text>
               </TouchableOpacity>
             </View>
           </Pressable>

@@ -69,7 +69,7 @@ export default function TrendingStocks() {
         </View>
       )}
       {err && (
-        <Text className="text-red-500 text-sm py-2">{err}</Text>
+        <Text className="text-red-500 dark:text-red-400 text-sm py-2">{err}</Text>
       )}
       {!loading && !err && items.length > 0 && (
         <View className="gap-3">
