@@ -21,6 +21,110 @@
         }
       })();
     </script>
+    <script>
+      // MarketRoom is a phone app. It reads its size from the window
+      // (Dimensions.get("window") at module load, w-screen / h-screen classes),
+      // so shrinking #root isn't enough to give it a phone layout: it needs a
+      // phone-sized window. On a wide screen, a top-level visit stops loading
+      // the app here and shows a phone-shaped frame holding an iframe of this
+      // same page (?framed=1). Inside an iframe, or on a narrow screen, the app
+      // loads full-size as normal.
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var inFrame;
+        try {
+          inFrame = window.self !== window.top;
+        } catch (e) {
+          inFrame = true;
+        }
+        if (params.has("framed")) {
+          // Hide the flag from expo-router.
+          params.delete("framed");
+          var q = params.toString();
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname + (q ? "?" + q : "") + window.location.hash
+          );
+          return;
+        }
+        if (inFrame || window.innerWidth <= 500) return;
+
+        var SCREEN_W = 393, SCREEN_H = 852, BEZEL = 12;
+        var DEVICE_W = SCREEN_W + BEZEL * 2, DEVICE_H = SCREEN_H + BEZEL * 2;
+        params.set("framed", "1");
+        var src = window.location.pathname + "?" + params.toString() + window.location.hash;
+
+        var css =
+          "html,body{margin:0;height:100%;overflow:hidden}" +
+          "body{display:flex;align-items:center;justify-content:center;" +
+          "background:radial-gradient(ellipse at 50% 35%,#f6f1f3 0%,#e6dfe2 70%,#dad2d6 100%)}" +
+          "@media (prefers-color-scheme:dark){body{background:radial-gradient(ellipse at 50% 35%,#2a2a2d 0%,#161618 70%,#0e0e10 100%)}}" +
+          ".mr-slot{position:relative;flex:none}" +
+          ".mr-device{position:absolute;left:0;top:0;box-sizing:border-box;" +
+          "width:" + DEVICE_W + "px;height:" + DEVICE_H + "px;padding:" + BEZEL + "px;" +
+          "border-radius:" + (48 + BEZEL) + "px;background:#111214;transform-origin:0 0;" +
+          "box-shadow:0 0 0 2px #3a3b3f,0 30px 70px rgba(0,0,0,.28),0 10px 24px rgba(0,0,0,.18)}" +
+          ".mr-screen{position:relative;width:" + SCREEN_W + "px;height:" + SCREEN_H + "px;" +
+          "border-radius:48px;overflow:hidden;background:#fff;display:flex;flex-direction:column}" +
+          ".mr-status{flex:none;height:48px;position:relative}" +
+          ".mr-island{position:absolute;top:11px;left:50%;width:120px;height:34px;" +
+          "margin-left:-60px;border-radius:17px;background:#000}" +
+          ".mr-screen iframe{flex:1;min-height:0;width:100%;border:0;display:block}";
+
+        // Write the frame, then open an inert text/plain script so the rest of
+        // this page (the reset styles, #root and the app bundle's <script>,
+        // up to the bundle's closing tag) is parsed as plain text and never
+        // runs at the top level. This must stay the last inline script in
+        // the template, before the bundle tag Expo appends to <body>.
+        // ("<\/head>" is escaped because Expo injects its CSS links before the
+        // first literal closing head tag in this file.)
+        document.write(
+          "<style>" + css + "</style><\/head><body>" +
+            '<div class="mr-slot"><div class="mr-device"><div class="mr-screen">' +
+            '<div class="mr-status" aria-hidden="true"><div class="mr-island"></div></div>' +
+            '<iframe title="MarketRoom demo"></iframe>' +
+            "</div></div></div>" +
+            '<scr' + 'ipt type="text/plain">'
+        );
+        var slot = document.querySelector(".mr-slot");
+        var device = document.querySelector(".mr-device");
+        document.querySelector("iframe").src = src;
+        function fit() {
+          var pad = 24;
+          var s = Math.min(
+            1,
+            (window.innerHeight - pad * 2) / DEVICE_H,
+            (window.innerWidth - pad * 2) / DEVICE_W
+          );
+          s = Math.max(s, 0.3);
+          device.style.transform = "scale(" + s + ")";
+          slot.style.width = DEVICE_W * s + "px";
+          slot.style.height = DEVICE_H * s + "px";
+        }
+        fit();
+        window.addEventListener("resize", fit);
+
+        // Match the status strip to the colour at the top of the app screen.
+        var frame = document.querySelector("iframe");
+        var status = document.querySelector(".mr-status");
+        setInterval(function () {
+          try {
+            var doc = frame.contentDocument;
+            if (!doc) return;
+            var el = doc.elementFromPoint(doc.documentElement.clientWidth / 2, 1);
+            while (el) {
+              var c = getComputedStyle(el).backgroundColor;
+              if (c && c !== "transparent" && c !== "rgba(0, 0, 0, 0)") {
+                status.style.background = c;
+                return;
+              }
+              el = el.parentElement;
+            }
+          } catch (e) {}
+        }, 500);
+      })();
+    </script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */

@@ -26,7 +26,8 @@ To run it locally with hot reload, use `npx expo start --web` and open the URL i
 | `mock/prices.ts` | Deterministic price history for each ticker (daily closes, 5-minute bars for 1D/1W), scaled to a realistic level. |
 | `mock/webPolyfills.ts` | `Alert.alert` does nothing in react-native-web, so it is mapped to `window.alert` / `window.confirm`. |
 | `web/WebDateInput.tsx` | `<input type="date">` stands in for the native date picker on the New Transaction screen. |
-| `public/index.html` | The page template. A small script turns `/demos/marketroom/index.html?p=/route` into a clean route before the router starts. |
+| `public/index.html` | The page template. A small script turns `/demos/marketroom/index.html?p=/route` into a clean route before the router starts. A second script shows the app in a 393×852 phone frame on wide screens: a top-level visit wider than 500px doesn't boot the app, but writes a phone-shaped frame holding an iframe of the same URL with `?framed=1`. (The app sizes itself from the window, via `Dimensions` and `w-screen`/`h-screen`, so it needs a phone-sized window, not just a smaller `#root`.) Inside an iframe or on a phone it runs full-size. |
+| `app/navBar.tsx` | On web the tab bar is pinned to the bottom of the screen (`absolute bottom-0`); the native `top-full` placement put it just below the visible area in a browser. |
 | `app.json` | `experiments.baseUrl` is `/demos/marketroom`, and `web.output` is `single` (one SPA page). |
 | `app/index.tsx` | Shows a "Demo mode" hint on the landing screen. |
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { PhoneDemo } from "@/components/phone-demo";
 
 export const metadata: Metadata = {
   title: "MarketRoom",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 // next.config.mjs rewrites /demos/marketroom/* to the SPA's index.html.
-const DEMO_URL = "/demos/marketroom/";
+const DEMO_URL = "/demos/marketroom";
 
 const screenshots = [
   { src: "landing.png", alt: "MarketRoom landing screen with login and sign-up buttons" },
@@ -78,8 +79,8 @@ export default function MarketRoomPage() {
         to bounce between a broker, a news site and a forum.
       </p>
 
-      <div className="mt-8 flex flex-col gap-4 rounded-lg border border-(--color-line) bg-(--color-surface) p-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="max-w-prose">
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_auto]">
+        <div className="rounded-lg border border-(--color-line) bg-(--color-surface) p-6">
           <p className="font-medium">Try it in your browser</p>
           <p className="mt-1 text-sm text-(--color-muted)">
             The demo is the real app compiled for the web. It runs on seeded
@@ -87,13 +88,19 @@ export default function MarketRoomPage() {
             or AI APIs. Log in with any email and password. Anything you post
             or add is kept until you close the tab.
           </p>
+          <p className="mt-3 hidden text-sm text-(--color-muted) min-[501px]:block">
+            It was built as a phone app, so here it runs in a phone-sized
+            window.
+          </p>
+          {/* On a phone the demo opens full-screen instead of in the frame. */}
+          <a
+            href={DEMO_URL}
+            className="mt-5 inline-flex items-center justify-center rounded-full bg-(--color-accent) px-6 py-3 font-mono text-sm font-bold text-white hover:opacity-90 min-[501px]:hidden"
+          >
+            Open the live demo ↗
+          </a>
         </div>
-        <a
-          href={DEMO_URL}
-          className="inline-flex shrink-0 items-center justify-center rounded-full bg-(--color-accent) px-6 py-3 font-mono text-sm font-bold text-white hover:opacity-90"
-        >
-          Open the live demo ↗
-        </a>
+        <PhoneDemo src={DEMO_URL} />
       </div>
 
       <Section title="Why">
@@ -183,8 +190,8 @@ export default function MarketRoomPage() {
             follow simple rules in place of the LLM.
           </p>
           <p>
-            It was designed as a phone app, so it looks best in a narrow window
-            or on a phone.
+            It was designed as a phone app, so on a wider screen it is shown
+            in a phone-sized frame, and on a phone it fills the screen.
           </p>
         </div>
       </Section>
