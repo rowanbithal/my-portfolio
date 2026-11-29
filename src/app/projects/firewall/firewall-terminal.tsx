@@ -102,9 +102,11 @@ export function FirewallTerminal() {
         className="overflow-hidden rounded-lg border border-(--color-line) bg-(--color-surface)"
         onClick={() => inputRef.current?.focus()}
       >
-        <div className="flex items-center justify-between border-b border-(--color-line) px-4 py-2 font-mono text-xs text-(--color-muted)">
-          <span>firewall-client — localhost:2200 (simulated)</span>
-          <span>
+        <div className="flex items-center justify-between gap-3 border-b border-(--color-line) px-4 py-2 font-mono text-xs text-(--color-muted)">
+          <span className="min-w-0 truncate">
+            firewall-client — localhost:2200<span className="hidden sm:inline"> (simulated)</span>
+          </span>
+          <span className="shrink-0 whitespace-nowrap">
             {state.rules.length} rule{state.rules.length === 1 ? "" : "s"} ·{" "}
             {state.requests.length} req
           </span>
@@ -154,7 +156,7 @@ export function FirewallTerminal() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
             className="min-w-0 flex-1 bg-transparent text-(--color-ink) outline-none placeholder:text-(--color-muted)"
-            placeholder="A 147.188.192.41 443"
+            placeholder="type a command, or help"
             aria-label="Firewall command"
             autoComplete="off"
             autoCapitalize="characters"

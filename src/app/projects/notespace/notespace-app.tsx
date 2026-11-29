@@ -114,7 +114,7 @@ export function NoteSpaceApp() {
           anonymous demo identity stored in a cookie.
         </p>
         {me.mode === "memory" && (
-          <p className="shrink-0 rounded-full bg-(--color-accent-soft) px-3 py-1 text-(--color-accent)">
+          <p className="shrink-0 self-start sm:self-auto rounded-full bg-(--color-accent-soft) px-3 py-1 text-(--color-accent)">
             Demo mode: in-memory data
           </p>
         )}
@@ -195,17 +195,17 @@ export function NoteSpaceApp() {
             <button
               onClick={() => setWeekStart(addDays(weekStart, -7))}
               disabled={weekStart <= firstWeek}
-              className="rounded-md border border-(--color-line) px-3 py-1.5 transition-colors enabled:hover:border-(--color-accent) enabled:hover:text-(--color-accent) disabled:opacity-40"
+              className="shrink-0 whitespace-nowrap rounded-md border border-(--color-line) px-3 py-1.5 transition-colors enabled:hover:border-(--color-accent) enabled:hover:text-(--color-accent) disabled:opacity-40"
             >
               ← Prev
             </button>
-            <span className="text-center text-(--color-muted)">
+            <span className="text-center text-xs text-(--color-muted) sm:text-sm">
               {formatDayLabel(weekStart)} – {formatDayLabel(addDays(weekStart, 6))}
             </span>
             <button
               onClick={() => setWeekStart(addDays(weekStart, 7))}
               disabled={weekStart >= lastWeek}
-              className="rounded-md border border-(--color-line) px-3 py-1.5 transition-colors enabled:hover:border-(--color-accent) enabled:hover:text-(--color-accent) disabled:opacity-40"
+              className="shrink-0 whitespace-nowrap rounded-md border border-(--color-line) px-3 py-1.5 transition-colors enabled:hover:border-(--color-accent) enabled:hover:text-(--color-accent) disabled:opacity-40"
             >
               Next →
             </button>

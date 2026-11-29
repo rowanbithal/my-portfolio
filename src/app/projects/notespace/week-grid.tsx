@@ -33,7 +33,9 @@ export function WeekGrid({ me, room, weekStart, bookings, onPick }: Props) {
           <div
             key={`${date}-${h}`}
             style={{ gridColumn: col + 2, gridRow: `${row(start)} / ${row(end)}` }}
-            className={`overflow-hidden px-1.5 py-1 text-[11px] leading-tight ${
+            // Inset outline keeps back-to-back bookings visually separate (the
+            // grid gap is the same colour as a booked cell).
+            className={`overflow-hidden px-1.5 py-1 text-[11px] leading-tight shadow-[inset_0_0_0_1px_var(--color-surface)] ${
               b.mine
                 ? "bg-(--color-accent) text-white"
                 : "bg-(--color-line) text-(--color-ink)"
@@ -47,21 +49,24 @@ export function WeekGrid({ me, room, weekStart, bookings, onPick }: Props) {
         h = end;
         continue;
       }
-      const off = unavailable(date, h);
-      const label = `${room.name}, ${formatDayLabel(date)} ${hourLabel(h)}`;
+      // Copy the loop variable: `h` keeps changing, so a closure over it would
+      // see the final value (closing time) for every slot.
+      const hour = h;
+      const off = unavailable(date, hour);
+      const label = `${room.name}, ${formatDayLabel(date)} ${hourLabel(hour)}`;
       cells.push(
         off ? (
           <div
-            key={`${date}-${h}`}
-            style={{ gridColumn: col + 2, gridRow: row(h) }}
+            key={`${date}-${hour}`}
+            style={{ gridColumn: col + 2, gridRow: row(hour) }}
             className="ns-hatch bg-(--color-bg)"
             aria-hidden
           />
         ) : (
           <button
-            key={`${date}-${h}`}
-            style={{ gridColumn: col + 2, gridRow: row(h) }}
-            onClick={() => onPick(date, h)}
+            key={`${date}-${hour}`}
+            style={{ gridColumn: col + 2, gridRow: row(hour) }}
+            onClick={() => onPick(date, hour)}
             aria-label={`Book ${label}`}
             className="group bg-(--color-surface) font-mono text-[11px] text-transparent transition-colors hover:bg-(--color-accent-soft) hover:text-(--color-accent) focus-visible:text-(--color-accent)"
           >

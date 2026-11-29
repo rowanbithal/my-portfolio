@@ -25,11 +25,12 @@ export default function HousePricesPage() {
 
   return (
     <div>
-      <p className="font-mono text-sm">
-        <Link href="/projects" className="text-(--color-accent) hover:underline">
-          ← Projects
-        </Link>
-      </p>
+      <Link
+        href="/projects"
+        className="font-mono text-sm text-(--color-muted) transition-colors hover:text-(--color-accent)"
+      >
+        ← Projects
+      </Link>
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight">
         London house price model
       </h1>
@@ -78,7 +79,8 @@ export default function HousePricesPage() {
             2024 Price Paid file (flats, terraced, semi-detached and detached; £50k–£20m).
           </li>
           <li>
-            <span className="text-(--color-ink)">Features.</span> Borough, postcode district,
+            <span className="text-(--color-ink)">Features.</span>{" "}
+            Borough, postcode district,
             property type, tenure, new build and month of sale. Missing values are imputed (the most
             common category, or the median month); categories are one-hot encoded, with postcode
             districts that have fewer than five sales grouped into a single &quot;rare&quot; column;

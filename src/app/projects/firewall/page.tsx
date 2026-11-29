@@ -54,20 +54,24 @@ export default function FirewallPage() {
           Protocol
         </h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[32rem] border-collapse text-left font-mono text-xs">
+          <table className="w-full border-collapse text-left font-mono text-xs">
             <thead className="text-(--color-muted)">
               <tr className="border-b border-(--color-line)">
                 <th className="py-2 pr-4 font-normal">Request</th>
                 <th className="py-2 pr-4 font-normal">Meaning</th>
-                <th className="py-2 font-normal">Responses</th>
+                <th className="hidden py-2 font-normal sm:table-cell">Responses</th>
               </tr>
             </thead>
             <tbody>
               {commands.map(([req, meaning, resp]) => (
                 <tr key={req} className="border-b border-(--color-line) align-top">
                   <td className="py-2 pr-4 whitespace-nowrap text-(--color-accent)">{req}</td>
-                  <td className="py-2 pr-4">{meaning}</td>
-                  <td className="py-2 text-(--color-muted)">{resp}</td>
+                  <td className="py-2 pr-4">
+                    {meaning}
+                    {/* On narrow screens the responses sit under the meaning instead of in a third column. */}
+                    <span className="mt-1 block text-(--color-muted) sm:hidden">{resp}</span>
+                  </td>
+                  <td className="hidden py-2 text-(--color-muted) sm:table-cell">{resp}</td>
                 </tr>
               ))}
             </tbody>
