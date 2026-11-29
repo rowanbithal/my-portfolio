@@ -46,19 +46,31 @@
   --font-serif: "iA Writer Mono", monospace;
   --font-mono: var(--font-jetbrains-mono), "iA Writer Mono", monospace;
 
+  /* Light-mode defaults. Text tokens (muted, accent, green, blue) are
+     tuned to meet WCAG AA 4.5:1 on bg, surface and accent-soft. */
   --color-bg: #faf5f6;
   --color-surface: #ffffff;
   --color-ink: #252525;
   --color-muted: #6b6b6b;
   --color-line: #e5e0e1;
-  --color-accent: #eb4888;
+  --color-accent: #d71763;
   --color-accent-soft: #e5ffc3;
-  --color-green: #16a34a;
-  --color-blue: #0284c7;
+  --color-green: #117f3a;
+  --color-blue: #0275b0;
 }
 
+:root {
+  color-scheme: light dark;
+}
+
+/*
+  Dark mode overrides the same variables on a plain :root, outside
+  @theme. (Nesting @theme inside @media does not work in Tailwind v4:
+  the build merges every @theme block into one, so the dark values
+  silently replaced the light ones for everyone.)
+*/
 @media (prefers-color-scheme: dark) {
-  @theme {
+  :root {
     --color-bg: #131313;
     --color-surface: #1B1B1B;
     --color-ink: #faf5f6;
