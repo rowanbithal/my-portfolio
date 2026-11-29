@@ -5,3 +5,6 @@ out
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+.claude/worktrees/
+# MarketRoom static export serves fonts/icons from assets/node_modules
+!/public/demos/marketroom/assets/node_modules/

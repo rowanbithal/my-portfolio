@@ -206,7 +206,7 @@ export default function Home() {
                 <span className="flex gap-3">
                   {project.live && (
                     <a href={project.live} className="text-accent hover:underline">
-                      Live ↗
+                      {project.live.startsWith("/") ? "Try it →" : "Live ↗"}
                     </a>
                   )}
                   {project.repo && (

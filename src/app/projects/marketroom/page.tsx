@@ -7,8 +7,8 @@ export const metadata: Metadata = {
     "A social-first financial intelligence app: personalised market news, portfolio tracking and asset-linked discussion, with AI daily debriefs.",
 };
 
-// Next.js does not serve public/<dir>/index.html for "/<dir>/", so link the file directly.
-const DEMO_URL = "/demos/marketroom/index.html";
+// next.config.mjs rewrites /demos/marketroom/* to the SPA's index.html.
+const DEMO_URL = "/demos/marketroom/";
 
 const screenshots = [
   { src: "landing.png", alt: "MarketRoom landing screen with login and sign-up buttons" },
