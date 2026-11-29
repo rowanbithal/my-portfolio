@@ -1,0 +1,1238 @@
+[
+ {
+  "input": {
+   "borough": "Croydon",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SE25",
+   "month": 8.0
+  },
+  "log_pred": 13.086122811698678,
+  "price": 482204.1310103735
+ },
+ {
+  "input": {
+   "borough": "Wandsworth",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW11",
+   "month": 12.0
+  },
+  "log_pred": 13.098204790433147,
+  "price": 488065.4479201253
+ },
+ {
+  "input": {
+   "borough": "Camden",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "NW6",
+   "month": 10.0
+  },
+  "log_pred": 13.20440919425545,
+  "price": 542752.7715680444
+ },
+ {
+  "input": {
+   "borough": "Ealing",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "W5",
+   "month": 9.0
+  },
+  "log_pred": 12.939085946161327,
+  "price": 416268.5759389192
+ },
+ {
+  "input": {
+   "borough": "Lambeth",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SW2",
+   "month": 8.0
+  },
+  "log_pred": 13.945031331578926,
+  "price": 1138282.7574645462
+ },
+ {
+  "input": {
+   "borough": "Havering",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "RM14",
+   "month": 10.0
+  },
+  "log_pred": 13.261120793968356,
+  "price": 574422.6876697136
+ },
+ {
+  "input": {
+   "borough": "Croydon",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "CR5",
+   "month": 8.0
+  },
+  "log_pred": 13.349122643146641,
+  "price": 627263.9118805729
+ },
+ {
+  "input": {
+   "borough": "Ealing",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "W5",
+   "month": 4.0
+  },
+  "log_pred": 12.928399321893483,
+  "price": 411843.75538163783
+ },
+ {
+  "input": {
+   "borough": "Islington",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "EC1V",
+   "month": 3.0
+  },
+  "log_pred": 13.462076598467938,
+  "price": 702272.369477663
+ },
+ {
+  "input": {
+   "borough": "Havering",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "RM7",
+   "month": 3.0
+  },
+  "log_pred": 13.006942729854687,
+  "price": 445495.6358863068
+ },
+ {
+  "input": {
+   "borough": "Lewisham",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SE6",
+   "month": 6.0
+  },
+  "log_pred": 13.221075939016057,
+  "price": 551874.4970631285
+ },
+ {
+  "input": {
+   "borough": "Merton",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SW19",
+   "month": 4.0
+  },
+  "log_pred": 14.076495717812877,
+  "price": 1298208.399681541
+ },
+ {
+  "input": {
+   "borough": "Barking And Dagenham",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "RM9",
+   "month": 5.0
+  },
+  "log_pred": 12.80847390830508,
+  "price": 365299.88877409627
+ },
+ {
+  "input": {
+   "borough": "Redbridge",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "E12",
+   "month": 10.0
+  },
+  "log_pred": 12.636269943147228,
+  "price": 307512.1701432713
+ },
+ {
+  "input": {
+   "borough": "Hackney",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "N1",
+   "month": 10.0
+  },
+  "log_pred": 13.114119589573797,
+  "price": 495895.0495028999
+ },
+ {
+  "input": {
+   "borough": "Harrow",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "HA5",
+   "month": 10.0
+  },
+  "log_pred": 13.388143438974076,
+  "price": 652224.0644304145
+ },
+ {
+  "input": {
+   "borough": "Kingston Upon Thames",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "KT5",
+   "month": 8.0
+  },
+  "log_pred": 12.931439272658965,
+  "price": 413097.6450368469
+ },
+ {
+  "input": {
+   "borough": "Brent",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "NW10",
+   "month": 10.0
+  },
+  "log_pred": 12.939085946161327,
+  "price": 416268.5759389192
+ },
+ {
+  "input": {
+   "borough": "Hounslow",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "TW14",
+   "month": 6.0
+  },
+  "log_pred": 12.83898242332734,
+  "price": 376616.39304757904
+ },
+ {
+  "input": {
+   "borough": "Lambeth",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SE24",
+   "month": 3.0
+  },
+  "log_pred": 13.826304769008443,
+  "price": 1010852.6787216504
+ },
+ {
+  "input": {
+   "borough": "Barking And Dagenham",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "RM8",
+   "month": 7.0
+  },
+  "log_pred": 12.888364534900655,
+  "price": 395681.3659472541
+ },
+ {
+  "input": {
+   "borough": "Southwark",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SE15",
+   "month": 10.0
+  },
+  "log_pred": 12.945631000493506,
+  "price": 419002.01187071804
+ },
+ {
+  "input": {
+   "borough": "Enfield",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "N9",
+   "month": 12.0
+  },
+  "log_pred": 13.39808946134393,
+  "price": 658743.4668833696
+ },
+ {
+  "input": {
+   "borough": "Bromley",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "Y",
+   "postcode_district": "BR3",
+   "month": 8.0
+  },
+  "log_pred": 12.86381076700146,
+  "price": 386084.2029448126
+ },
+ {
+  "input": {
+   "borough": "Sutton",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SM2",
+   "month": 5.0
+  },
+  "log_pred": 12.648503175609626,
+  "price": 311297.1420238305
+ },
+ {
+  "input": {
+   "borough": "Wandsworth",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW11",
+   "month": 4.0
+  },
+  "log_pred": 13.189473579740651,
+  "price": 534706.6617639059
+ },
+ {
+  "input": {
+   "borough": "Harrow",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "HA5",
+   "month": 12.0
+  },
+  "log_pred": 13.388143438974076,
+  "price": 652224.0644304145
+ },
+ {
+  "input": {
+   "borough": "Hillingdon",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "HA6",
+   "month": 11.0
+  },
+  "log_pred": 13.214730828219269,
+  "price": 548383.8781264366
+ },
+ {
+  "input": {
+   "borough": "Hillingdon",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "UB8",
+   "month": 8.0
+  },
+  "log_pred": 13.3510944588461,
+  "price": 628501.980930578
+ },
+ {
+  "input": {
+   "borough": "Lambeth",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW8",
+   "month": 9.0
+  },
+  "log_pred": 13.014741711381989,
+  "price": 448983.6318496163
+ },
+ {
+  "input": {
+   "borough": "Islington",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "Y",
+   "postcode_district": "EC1V",
+   "month": 4.0
+  },
+  "log_pred": 13.84255084213388,
+  "price": 1027409.1902559284
+ },
+ {
+  "input": {
+   "borough": "Greenwich",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SE2",
+   "month": 9.0
+  },
+  "log_pred": 12.930238653953369,
+  "price": 412601.96989494405
+ },
+ {
+  "input": {
+   "borough": "Hillingdon",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "Y",
+   "postcode_district": "UB3",
+   "month": 3.0
+  },
+  "log_pred": 13.104293690486633,
+  "price": 491046.2954840188
+ },
+ {
+  "input": {
+   "borough": "Merton",
+   "property_type": "D",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SW20",
+   "month": 4.0
+  },
+  "log_pred": 14.555489911815162,
+  "price": 2095892.2419439096
+ },
+ {
+  "input": {
+   "borough": "City Of Westminster",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "W1W",
+   "month": 2.0
+  },
+  "log_pred": 13.849944885447524,
+  "price": 1035034.052852904
+ },
+ {
+  "input": {
+   "borough": "Havering",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "RM7",
+   "month": 8.0
+  },
+  "log_pred": 13.157055304998668,
+  "price": 517650.35604207456
+ },
+ {
+  "input": {
+   "borough": "Waltham Forest",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "E17",
+   "month": 8.0
+  },
+  "log_pred": 12.932541383304295,
+  "price": 413553.175325284
+ },
+ {
+  "input": {
+   "borough": "Lambeth",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW2",
+   "month": 8.0
+  },
+  "log_pred": 13.017543805838205,
+  "price": 450243.4906927544
+ },
+ {
+  "input": {
+   "borough": "Hillingdon",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "UB8",
+   "month": 4.0
+  },
+  "log_pred": 13.338829568678701,
+  "price": 620840.552494193
+ },
+ {
+  "input": {
+   "borough": "Haringey",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "N17",
+   "month": 7.0
+  },
+  "log_pred": 13.393671823847521,
+  "price": 655839.7954496724
+ },
+ {
+  "input": {
+   "borough": "Newham",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "E6",
+   "month": 5.0
+  },
+  "log_pred": 13.148854804410425,
+  "price": 513422.7220421073
+ },
+ {
+  "input": {
+   "borough": "Camden",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "NW5",
+   "month": 7.0
+  },
+  "log_pred": 13.350950152481932,
+  "price": 628411.2906385877
+ },
+ {
+  "input": {
+   "borough": "Southwark",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SE16",
+   "month": 9.0
+  },
+  "log_pred": 12.94116353568463,
+  "price": 417134.3101799617
+ },
+ {
+  "input": {
+   "borough": "Hammersmith And Fulham",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "W6",
+   "month": 5.0
+  },
+  "log_pred": 13.05918840157997,
+  "price": 469389.5978267798
+ },
+ {
+  "input": {
+   "borough": "Croydon",
+   "property_type": "F",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "CR7",
+   "month": 11.0
+  },
+  "log_pred": 12.976172549510169,
+  "price": 431996.4067615979
+ },
+ {
+  "input": {
+   "borough": "Croydon",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "CR2",
+   "month": 3.0
+  },
+  "log_pred": 12.545610366140668,
+  "price": 280859.652469246
+ },
+ {
+  "input": {
+   "borough": "Hackney",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "N16",
+   "month": 5.0
+  },
+  "log_pred": 13.060073707622513,
+  "price": 469805.3352743263
+ },
+ {
+  "input": {
+   "borough": "Bexley",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "DA1",
+   "month": 4.0
+  },
+  "log_pred": 12.375933686923423,
+  "price": 237028.03089058792
+ },
+ {
+  "input": {
+   "borough": "Hackney",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "N16",
+   "month": 10.0
+  },
+  "log_pred": 13.179479559614885,
+  "price": 529389.4072565383
+ },
+ {
+  "input": {
+   "borough": "Barnet",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "N12",
+   "month": 10.0
+  },
+  "log_pred": 13.4679490104029,
+  "price": 706408.5348689074
+ },
+ {
+  "input": {
+   "borough": "Hillingdon",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "HA4",
+   "month": 10.0
+  },
+  "log_pred": 13.356940259963487,
+  "price": 632186.8384915381
+ },
+ {
+  "input": {
+   "borough": "Harrow",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "HA5",
+   "month": 9.0
+  },
+  "log_pred": 13.388143438974076,
+  "price": 652224.0644304145
+ },
+ {
+  "input": {
+   "borough": "Southwark",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SE15",
+   "month": 5.0
+  },
+  "log_pred": 12.939259025708143,
+  "price": 416340.629750737
+ },
+ {
+  "input": {
+   "borough": "Redbridge",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "IG5",
+   "month": 7.0
+  },
+  "log_pred": 13.393001860490783,
+  "price": 655400.5539731067
+ },
+ {
+  "input": {
+   "borough": "Havering",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "RM1",
+   "month": 6.0
+  },
+  "log_pred": 12.427394539048532,
+  "price": 249545.000103915
+ },
+ {
+  "input": {
+   "borough": "Hounslow",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "W4",
+   "month": 10.0
+  },
+  "log_pred": 12.99704815396823,
+  "price": 441109.38135951053
+ },
+ {
+  "input": {
+   "borough": "Barnet",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "N20",
+   "month": 10.0
+  },
+  "log_pred": 12.941788854061713,
+  "price": 417395.2335014005
+ },
+ {
+  "input": {
+   "borough": "Greenwich",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SE10",
+   "month": 3.0
+  },
+  "log_pred": 12.928399321893483,
+  "price": 411843.75538163783
+ },
+ {
+  "input": {
+   "borough": "Hammersmith And Fulham",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "Y",
+   "postcode_district": "SW6",
+   "month": 5.0
+  },
+  "log_pred": 14.18252673953962,
+  "price": 1443421.2757563333
+ },
+ {
+  "input": {
+   "borough": "Merton",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "CR4",
+   "month": 11.0
+  },
+  "log_pred": 13.213441069881027,
+  "price": 547677.051362904
+ },
+ {
+  "input": {
+   "borough": "Hillingdon",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "UB3",
+   "month": 5.0
+  },
+  "log_pred": 12.544322693146933,
+  "price": 280498.2298267592
+ },
+ {
+  "input": {
+   "borough": "Redbridge",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "IG1",
+   "month": 2.0
+  },
+  "log_pred": 12.420048247635291,
+  "price": 247718.48707535365
+ },
+ {
+  "input": {
+   "borough": "Newham",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "E16",
+   "month": 5.0
+  },
+  "log_pred": 12.914424608245783,
+  "price": 406128.3851774164
+ },
+ {
+  "input": {
+   "borough": "Kingston Upon Thames",
+   "property_type": "D",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "KT9",
+   "month": 9.0
+  },
+  "log_pred": 13.478000563808191,
+  "price": 713544.8433923296
+ },
+ {
+  "input": {
+   "borough": "City Of Westminster",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "W9",
+   "month": 10.0
+  },
+  "log_pred": 13.361199877015908,
+  "price": 634885.4557868332
+ },
+ {
+  "input": {
+   "borough": "City Of Westminster",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW1W",
+   "month": 12.0
+  },
+  "log_pred": 13.502449608131007,
+  "price": 731205.3443668606
+ },
+ {
+  "input": {
+   "borough": "Havering",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "RM7",
+   "month": 9.0
+  },
+  "log_pred": 13.155921433598165,
+  "price": 517063.739744469
+ },
+ {
+  "input": {
+   "borough": "Barnet",
+   "property_type": "D",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "NW7",
+   "month": 8.0
+  },
+  "log_pred": 14.1900603026215,
+  "price": 1454336.4444230595
+ },
+ {
+  "input": {
+   "borough": "Barnet",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "N14",
+   "month": 10.0
+  },
+  "log_pred": 13.460522916646365,
+  "price": 701182.1088417955
+ },
+ {
+  "input": {
+   "borough": "Barnet",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "N20",
+   "month": 7.0
+  },
+  "log_pred": 12.944233099090749,
+  "price": 418416.69757172046
+ },
+ {
+  "input": {
+   "borough": "Harrow",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "HA5",
+   "month": 11.0
+  },
+  "log_pred": 12.939085946161327,
+  "price": 416268.5759389192
+ },
+ {
+  "input": {
+   "borough": "Lambeth",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW8",
+   "month": 10.0
+  },
+  "log_pred": 13.022132035991275,
+  "price": 452314.0579400744
+ },
+ {
+  "input": {
+   "borough": "Bexley",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "DA16",
+   "month": 8.0
+  },
+  "log_pred": 12.49949912338812,
+  "price": 268202.9163042193
+ },
+ {
+  "input": {
+   "borough": "Merton",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SW19",
+   "month": 2.0
+  },
+  "log_pred": 13.842590713562702,
+  "price": 1027450.1553449914
+ },
+ {
+  "input": {
+   "borough": "Barking And Dagenham",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "RM9",
+   "month": 2.0
+  },
+  "log_pred": 12.885700137920733,
+  "price": 394628.5169375226
+ },
+ {
+  "input": {
+   "borough": "Bexley",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "DA17",
+   "month": 9.0
+  },
+  "log_pred": 12.534972917554878,
+  "price": 277887.8565422936
+ },
+ {
+  "input": {
+   "borough": "Lambeth",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SW12",
+   "month": 10.0
+  },
+  "log_pred": 13.918890127846684,
+  "price": 1108912.2388919115
+ },
+ {
+  "input": {
+   "borough": "Camden",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "NW3",
+   "month": 8.0
+  },
+  "log_pred": 14.719481128490383,
+  "price": 2469388.5528131756
+ },
+ {
+  "input": {
+   "borough": "Enfield",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "EN2",
+   "month": 8.0
+  },
+  "log_pred": 13.212776987362536,
+  "price": 547313.4693449086
+ },
+ {
+  "input": {
+   "borough": "Sutton",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SM6",
+   "month": 11.0
+  },
+  "log_pred": 13.383893196239509,
+  "price": 649457.8365734085
+ },
+ {
+  "input": {
+   "borough": "Bexley",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "DA15",
+   "month": 8.0
+  },
+  "log_pred": 13.06577382917277,
+  "price": 472490.9296259157
+ },
+ {
+  "input": {
+   "borough": "Merton",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SW20",
+   "month": 8.0
+  },
+  "log_pred": 13.431686539921893,
+  "price": 681251.3045693174
+ },
+ {
+  "input": {
+   "borough": "Hackney",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "E5",
+   "month": 8.0
+  },
+  "log_pred": 12.986623196101275,
+  "price": 436534.72139381716
+ },
+ {
+  "input": {
+   "borough": "Tower Hamlets",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "Y",
+   "postcode_district": "E14",
+   "month": 10.0
+  },
+  "log_pred": 13.500588900132556,
+  "price": 729846.0497514511
+ },
+ {
+  "input": {
+   "borough": "Newham",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "E15",
+   "month": 3.0
+  },
+  "log_pred": 13.200799159816196,
+  "price": 540796.9477903618
+ },
+ {
+  "input": {
+   "borough": "Bromley",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SE19",
+   "month": 1.0
+  },
+  "log_pred": 12.95103932212631,
+  "price": 421274.24847032153
+ },
+ {
+  "input": {
+   "borough": "Ealing",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "UB5",
+   "month": 12.0
+  },
+  "log_pred": 12.81948781758403,
+  "price": 369345.5067468673
+ },
+ {
+  "input": {
+   "borough": "Ealing",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "W13",
+   "month": 8.0
+  },
+  "log_pred": 13.704559633652858,
+  "price": 894982.6697420883
+ },
+ {
+  "input": {
+   "borough": "Wandsworth",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW11",
+   "month": 10.0
+  },
+  "log_pred": 13.21526625030207,
+  "price": 548677.5735831382
+ },
+ {
+  "input": {
+   "borough": "Southwark",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SE22",
+   "month": 8.0
+  },
+  "log_pred": 12.962840279557236,
+  "price": 426275.1375465531
+ },
+ {
+  "input": {
+   "borough": "Enfield",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "N13",
+   "month": 9.0
+  },
+  "log_pred": 13.212776987362536,
+  "price": 547313.4693449086
+ },
+ {
+  "input": {
+   "borough": "Merton",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW19",
+   "month": 12.0
+  },
+  "log_pred": 12.951396503198294,
+  "price": 421424.7465339197
+ },
+ {
+  "input": {
+   "borough": "Lewisham",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SE23",
+   "month": 1.0
+  },
+  "log_pred": 13.230525238196066,
+  "price": 557114.0403153887
+ },
+ {
+  "input": {
+   "borough": "Wandsworth",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW17",
+   "month": 10.0
+  },
+  "log_pred": 13.07018352400911,
+  "price": 474579.07108808716
+ },
+ {
+  "input": {
+   "borough": "Ealing",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "W7",
+   "month": 2.0
+  },
+  "log_pred": 12.928399321893483,
+  "price": 411843.75538163783
+ },
+ {
+  "input": {
+   "borough": "Barnet",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "N2",
+   "month": 2.0
+  },
+  "log_pred": 12.946259358531961,
+  "price": 419265.3778884174
+ },
+ {
+  "input": {
+   "borough": "Croydon",
+   "property_type": "D",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "CR8",
+   "month": 8.0
+  },
+  "log_pred": 13.504421101395208,
+  "price": 732648.3327315656
+ },
+ {
+  "input": {
+   "borough": "Barnet",
+   "property_type": "S",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "N14",
+   "month": 1.0
+  },
+  "log_pred": 13.51940237655627,
+  "price": 743706.9684011566
+ },
+ {
+  "input": {
+   "borough": "Kensington And Chelsea",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "SW1X",
+   "month": 3.0
+  },
+  "log_pred": 15.306266806880776,
+  "price": 4440452.336817262
+ },
+ {
+  "input": {
+   "borough": "City Of Westminster",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": "SW1V",
+   "month": 12.0
+  },
+  "log_pred": 13.575934199933396,
+  "price": 786961.1802415927
+ },
+ {
+  "input": {
+   "borough": "Camden",
+   "property_type": "F",
+   "tenure": "L",
+   "new_build": "N",
+   "postcode_district": null,
+   "month": 6.0
+  },
+  "log_pred": 13.46310546333359,
+  "price": 702995.2846719885
+ },
+ {
+  "input": {
+   "borough": "Bromley",
+   "property_type": "D",
+   "tenure": null,
+   "new_build": "Y",
+   "postcode_district": "ZZ99",
+   "month": null
+  },
+  "log_pred": 13.407575670029946,
+  "price": 665022.1783804765
+ },
+ {
+  "input": {
+   "borough": "Hackney",
+   "property_type": "T",
+   "tenure": "F",
+   "new_build": "N",
+   "postcode_district": "E8",
+   "month": 1.0
+  },
+  "log_pred": 13.970058472225565,
+  "price": 1167130.1988990917
+ }
+]
