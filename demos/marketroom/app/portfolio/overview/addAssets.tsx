@@ -1,5 +1,6 @@
+import { useColorScheme } from "nativewind";
 import React, { useRef } from "react";
-import { Text, Pressable, View, Animated, Easing, useColorScheme } from "react-native";
+import { Text, Pressable, View, Animated, Easing } from "react-native";
 import { Plus } from "lucide-react-native";
 import { useRouter } from "expo-router";
 
@@ -10,7 +11,7 @@ type Props = { entryMode?: PortfolioEntryMode };
 export default function Button({ entryMode = "actual" }: Props) {
   const router = useRouter();
 
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useColorScheme();
   const iconColour = colorScheme === "dark" ? "#242424" : "#ffffff";
 
   const OFFSET = 5;
@@ -47,7 +48,7 @@ export default function Button({ entryMode = "actual" }: Props) {
   });
 
   return (
-    <View className="w-44">
+    <View className="w-52">
       {/* offset copy */}
       <View
         className="absolute w-full"

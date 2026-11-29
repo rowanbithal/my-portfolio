@@ -13,6 +13,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { StyleSheet } from "react-native";
 import LoginSheet from "./login/loginSheet";
 import { fetchMe, fetchUserNews, login, MOCK_MODE } from "../api";
+import { useThemeColors } from "../theme/colors";
 
 import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 
@@ -27,6 +28,12 @@ function GridBackground({
 }) {
   const H_STEP = 44;
   const V_STEP = 44;
+  const { isDark } = useThemeColors();
+  // The vignettes fade the grid into the page background.
+  const bg = isDark ? "20,20,20" : "255,255,255";
+  const solid = `rgba(${bg},1)`;
+  const clear = `rgba(${bg},0)`;
+  const spot = isDark ? "#141414" : "#ffffff";
 
   const hLines = useMemo(() => {
     const n = Math.ceil(height / H_STEP);
@@ -51,7 +58,7 @@ function GridBackground({
   return (
     <View pointerEvents="none" className="absolute inset-0">
       {/* base */}
-      <View className="absolute inset-0 bg-white" />
+      <View className="absolute inset-0 bg-background dark:bg-background-dark" />
 
       {/* base thin grid */}
       <View className="absolute inset-0 opacity-[0.14]">
@@ -59,14 +66,14 @@ function GridBackground({
           <View
             key={`h-${i}`}
             style={{ top: i * H_STEP }}
-            className="absolute left-0 right-0 h-[1.4px] bg-black/70"
+            className="absolute left-0 right-0 h-[1.4px] bg-black/70 dark:bg-white/60"
           />
         ))}
         {vLines.map((i) => (
           <View
             key={`v-${i}`}
             style={{ left: i * V_STEP }}
-            className="absolute top-0 bottom-0 w-[1.4px] bg-black/70"
+            className="absolute top-0 bottom-0 w-[1.4px] bg-black/70 dark:bg-white/60"
           />
         ))}
       </View>
@@ -87,11 +94,11 @@ function GridBackground({
         <Svg width={R * 2} height={R * 2} style={{ zIndex: 1 }}>
           <Defs>
             <RadialGradient id="spot" cx="50%" cy="50%" r="50%">
-              <Stop offset="0%" stopColor="#ffffff" stopOpacity={0} />
-              <Stop offset="30%" stopColor="#ffffff" stopOpacity={0.05} />
-              <Stop offset="70%" stopColor="#ffffff" stopOpacity={0.1} />
-              <Stop offset="88%" stopColor="#ffffff" stopOpacity={0.6} />
-              <Stop offset="100%" stopColor="#ffffff" stopOpacity={0.85} />
+              <Stop offset="0%" stopColor={spot} stopOpacity={0} />
+              <Stop offset="30%" stopColor={spot} stopOpacity={0.05} />
+              <Stop offset="70%" stopColor={spot} stopOpacity={0.1} />
+              <Stop offset="88%" stopColor={spot} stopOpacity={0.6} />
+              <Stop offset="100%" stopColor={spot} stopOpacity={0.85} />
             </RadialGradient>
           </Defs>
 
@@ -112,14 +119,14 @@ function GridBackground({
               <View
                 key={`th-h-${i}`}
                 style={{ top: i * H_STEP, height: 2 }}
-                className="absolute left-0 right-0 bg-[#001926]"
+                className="absolute left-0 right-0 bg-[#001926] dark:bg-[#cfe6f5]"
               />
             ))}
             {vLines.map((i) => (
               <View
                 key={`th-v-${i}`}
                 style={{ left: i * V_STEP, width: 2 }}
-                className="absolute top-0 bottom-0 bg-[#001926]"
+                className="absolute top-0 bottom-0 bg-[#001926] dark:bg-[#cfe6f5]"
               />
             ))}
           </View>
@@ -129,14 +136,14 @@ function GridBackground({
       {/* your existing vignette gradients (keep as-is) */}
       {/* Top */}
       <LinearGradient
-        colors={["rgba(255,255,255,1)", "rgba(255,255,255,0)"]}
+        colors={[solid, clear]}
         start={{ x: 0, y: 0.45 }}
         end={{ x: 0, y: 1 }}
         style={{ position: "absolute", top: 0, left: 0, right: 0, height: 320 }}
       />
       {/* Bottom */}
       <LinearGradient
-        colors={["rgba(255,255,255,0)", "rgba(255,255,255,1)"]}
+        colors={[clear, solid]}
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 0.6 }}
         style={{
@@ -149,14 +156,14 @@ function GridBackground({
       />
       {/* Left */}
       <LinearGradient
-        colors={["rgba(255,255,255,1)", "rgba(255,255,255,0)"]}
+        colors={[solid, clear]}
         start={{ x: 0, y: 0 }}
         end={{ x: 0.5, y: 0 }}
         style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: 80 }}
       />
       {/* Right */}
       <LinearGradient
-        colors={["rgba(255,255,255,0)", "rgba(255,255,255,1)"]}
+        colors={[clear, solid]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1.5, y: 0 }}
         style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: 80 }}
@@ -208,6 +215,7 @@ function OffsetButton({
   });
 
   const isBlue = variant === "blue";
+  const { isDark } = useThemeColors();
 
   return (
     <View style={{ height: BASE_HEIGHT + OFFSET }} className="flex-1">
@@ -220,7 +228,7 @@ function OffsetButton({
           className="rounded-2xl"
           style={{
             height: BASE_HEIGHT,
-            backgroundColor: isBlue ? "#2A2A2A" : "#111111",
+            backgroundColor: isBlue ? "#2A2A2A" : isDark ? "#000000" : "#111111",
           }}
         />
       </View>
@@ -231,10 +239,10 @@ function OffsetButton({
         onPress={() => animateOut(onPress)}
       >
         <Animated.View
-          className="rounded-2xl border border-black/70"
+          className="rounded-2xl border border-black/70 dark:border-white/25"
           style={{
             height: animatedHeight,
-            backgroundColor: isBlue ? "#3B66D9" : "#2A2A2A",
+            backgroundColor: isBlue ? "#3B66D9" : isDark ? "#3a3a3a" : "#2A2A2A",
           }}
         >
           <Animated.View
@@ -312,22 +320,22 @@ export default function Header() {
 
   if (!ready) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-white">
-        <Text>Loading…</Text>
+      <SafeAreaView className="flex-1 items-center justify-center bg-background dark:bg-background-dark">
+        <Text className="text-text dark:text-text-dark">Loading…</Text>
       </SafeAreaView>
     );
   }
 
   if (user) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-white">
-        <Text>Loading your feed…</Text>
+      <SafeAreaView className="flex-1 items-center justify-center bg-background dark:bg-background-dark">
+        <Text className="text-text dark:text-text-dark">Loading your feed…</Text>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-background dark:bg-background-dark">
       <GridBackground touch={touch} touchOpacity={touchOpacity} />
 
       {/* Center content */}
@@ -338,18 +346,18 @@ export default function Header() {
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
       >
-        <Text className="text-5xl font-extrabold text-[#353535] mb-5 text-center tracking-widest">
+        <Text className="text-5xl font-extrabold text-[#353535] dark:text-text-dark mb-5 text-center tracking-widest">
           MarketRoom
         </Text>
 
-        <Text className="text-lg text-[#606060] font-semibold text-center leading-6 mb-10 tracking-wide">
+        <Text className="text-lg text-[#606060] dark:text-[#c8c8c8] font-semibold text-center leading-6 mb-10 tracking-wide">
           Find live and personalised insights into{"\n"}
           financial markets while sparking{"\n"}
           discussion.
         </Text>
 
         {MOCK_MODE && (
-          <Text className="text-sm text-[#7a7a7a] text-center leading-5 mb-8 -mt-4">
+          <Text className="text-sm text-[#6b6b6b] dark:text-muted-dark text-center leading-5 mb-8 -mt-4">
             Demo mode: sample data, no real accounts.{"\n"}
             Log in with any email and password.
           </Text>
@@ -372,7 +380,7 @@ export default function Header() {
       {/* Bottom About */}
       <View className="absolute bottom-10 left-1/2 -translate-x-1/2 items-center">
         <Pressable onPress={() => router.push("/about")}>
-          <Text className="text-lg font-semibold text-[#7a7a7a]">About</Text>
+          <Text className="text-lg font-semibold text-[#6b6b6b] dark:text-muted-dark">About</Text>
         </Pressable>
       </View>
 

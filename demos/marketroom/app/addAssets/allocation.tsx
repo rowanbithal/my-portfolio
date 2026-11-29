@@ -138,7 +138,7 @@ export default function AllocationScreen() {
 
       {err ? (
         <View className="px-6 py-2">
-          <Text className="text-red-500 text-sm">{err}</Text>
+          <Text className="text-red-500 dark:text-red-400 text-sm">{err}</Text>
         </View>
       ) : null}
 

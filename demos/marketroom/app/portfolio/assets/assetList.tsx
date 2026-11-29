@@ -73,7 +73,7 @@ export default function Assets({
           {assets.map((item, idx) => {
             const neg = inferIsNegative(item.change);
             const changeColor =
-              item.changeColor ?? (neg ? "text-red-600" : "text-green-600");
+              item.changeColor ?? (neg ? "text-red-600 dark:text-red-400" : "text-green-600 dark:text-green-400");
             const barColor =
               item.barColor ?? (neg ? "bg-red-600" : "bg-green-600");
 
@@ -109,14 +109,14 @@ export default function Assets({
                           {item.quantity != null && (
                             <Text className="text-sm text-text dark:text-text-dark mt-1">
                               {formatQuantity(item.quantity)}{" "}
-                              <Text className="text-[#898989]">
+                              <Text className="text-[#6b6b6b] dark:text-muted-dark">
                                 {quantityLabel.toLowerCase()}
                               </Text>
                             </Text>
                           )}
                         </View>
                         <View className="items-end">
-                          <Text className="text-sm text-[#898989]">Value</Text>
+                          <Text className="text-sm text-[#6b6b6b] dark:text-muted-dark">Value</Text>
                           <Text className="text-lg text-text dark:text-text-dark">
                             {item.value}
                           </Text>
@@ -126,7 +126,7 @@ export default function Assets({
                       {/* Price + change */}
                       <View className="flex-row items-end justify-between mt-2">
                         <View>
-                          <Text className="text-sm text-[#898989]">Price</Text>
+                          <Text className="text-sm text-[#6b6b6b] dark:text-muted-dark">Price</Text>
                           <Text className="text-xl font-semibold text-text dark:text-text-dark">
                             {item.price}
                           </Text>
@@ -134,7 +134,7 @@ export default function Assets({
                         <View className="items-end">
                           <Text className={`${changeColor}`}>
                             {item.change}{" "}
-                            <Text className="text-[#898989]">Today</Text>
+                            <Text className="text-[#6b6b6b] dark:text-muted-dark">Today</Text>
                           </Text>
                         </View>
                       </View>

@@ -17,10 +17,22 @@ import {
   logout,
 } from "../../api";
 import ProfileAvatar from "../components/ProfileAvatar";
+import {
+  setThemePreference,
+  useThemePreference,
+  type ThemePreference,
+} from "../../theme/colorScheme";
+
+const THEME_OPTIONS: { value: ThemePreference; label: string }[] = [
+  { value: "system", label: "System" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
 
 export default function SettingsScreen() {
   const router = useRouter();
-  const { colorScheme, setColorScheme } = useColorScheme();
+  const { colorScheme } = useColorScheme();
+  const themePreference = useThemePreference();
 
   const isDark = colorScheme === "dark";
   const iconColour = isDark ? "#ffffff" : "#353535";
@@ -178,24 +190,43 @@ export default function SettingsScreen() {
               Choose whether you enter portfolio as allocation % or shares and prices.
             </Text>
             {portfolioModeError ? (
-              <Text className="text-red-500 text-sm mt-2">{portfolioModeError}</Text>
+              <Text className="text-red-500 dark:text-red-400 text-sm mt-2">{portfolioModeError}</Text>
             ) : null}
           </View>
         ) : null}
 
-        <View className="items-center mt-6">
-        <View className="flex-row items-center justify-between w-full">
-          <Switch
-            value={isDark}
-            onValueChange={(value) => setColorScheme(value ? "dark" : "light")}
-            trackColor={{ false: "#E5E5E5", true: "#4F9C68" }}
-            thumbColor={isDark ? "#333333" : "#FFFFFF"}
-            ios_backgroundColor="#E5E5E5"
-          />
-          </View>
-          <Text className="mt-2 text-sm font-semibold text-text dark:text-text-dark">
-            Dark Mode
+        {/* Appearance: follow the system, or force light / dark */}
+        <View className="w-full px-6 mt-8 self-stretch">
+          <Text className="mb-2 text-sm font-semibold text-text dark:text-text-dark text-center">
+            Appearance
           </Text>
+          <View
+            role="radiogroup"
+            className="flex-row rounded-full bg-surface dark:bg-surface-dark border border-border dark:border-border-dark overflow-hidden"
+          >
+            {THEME_OPTIONS.map(({ value, label }) => {
+              const active = themePreference === value;
+              return (
+                <Pressable
+                  key={value}
+                  role="radio"
+                  aria-checked={active}
+                  onPress={() => setThemePreference(value)}
+                  className={`flex-1 py-2.5 items-center ${active ? "bg-primary dark:bg-primary-dark" : ""}`}
+                >
+                  <Text
+                    className={`text-sm font-semibold ${
+                      active
+                        ? "text-text-secondary dark:text-text-secondary-dark"
+                        : "text-text dark:text-text-dark"
+                    }`}
+                  >
+                    {label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
 
         {/* Privacy settings */}
@@ -221,9 +252,9 @@ export default function SettingsScreen() {
                 setPrivacySaving(false);
               }
             }}
-            trackColor={{ false: "#E5E5E5", true: "#4F9C68" }}
-            thumbColor={isDark ? "#333333" : "#FFFFFF"}
-            ios_backgroundColor="#E5E5E5"
+            trackColor={{ false: isDark ? "#4a4a4a" : "#E5E5E5", true: "#4F9C68" }}
+            thumbColor={isDark ? "#e5e5e5" : "#FFFFFF"}
+            ios_backgroundColor={isDark ? "#4a4a4a" : "#E5E5E5"}
           />
           </View>
           <Text className="mt-2 text-sm font-semibold text-text dark:text-text-dark">
@@ -253,9 +284,9 @@ export default function SettingsScreen() {
                 setPrivacySaving(false);
               }
             }}
-            trackColor={{ false: "#E5E5E5", true: "#4F9C68" }}
-            thumbColor={isDark ? "#333333" : "#FFFFFF"}
-            ios_backgroundColor="#E5E5E5"
+            trackColor={{ false: isDark ? "#4a4a4a" : "#E5E5E5", true: "#4F9C68" }}
+            thumbColor={isDark ? "#e5e5e5" : "#FFFFFF"}
+            ios_backgroundColor={isDark ? "#4a4a4a" : "#E5E5E5"}
           />
           </View>
           <Text className="mt-2 text-sm font-semibold text-text dark:text-text-dark">
@@ -265,17 +296,17 @@ export default function SettingsScreen() {
 
         {privacyError ? (
           <View className="mt-3 px-6">
-            <Text className="text-sm text-red-500 text-center">{privacyError}</Text>
+            <Text className="text-sm text-red-500 dark:text-red-400 text-center">{privacyError}</Text>
           </View>
         ) : null}
 
         <Pressable
-          className="mt-10 border-y-[0.7px] border-[#D9D9D9] items-center w-full py-4"
+          className="mt-10 border-y-[0.7px] border-border dark:border-border-dark items-center w-full py-4"
           onPress={async () => {
             await logout(); router.replace("/");
           }}
         >
-          <Text className="text-red-600 text-lg font-bold">Logout</Text>
+          <Text className="text-red-600 dark:text-red-400 text-lg font-bold">Logout</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>

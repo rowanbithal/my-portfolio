@@ -72,13 +72,19 @@ export default function Tabs<T extends string>({
               "rounded-xl " +
               (isSelected
                 ? "bg-[#222222] dark:bg-[#cfcfcf]"
-                : "dark:bg-[#1d1d1d] bg-[#dcdcdc]")
+                : "bg-[#dcdcdc] dark:bg-black")
             }
             style={{ height: tabBaseHeight }}
           />
         </View>
 
-        <Pressable onPressIn={() => onChange(tab, index)}>
+        <Pressable
+          // onPress, not onPressIn: on web a quick tap (or click) can end before
+          // react-native-web reports press-in, so the tab never changed.
+          onPress={() => onChange(tab, index)}
+          role="tab"
+          aria-selected={isSelected}
+        >
           <Animated.View
             className={`px-4 py-1 rounded-xl ${
               isSelected
@@ -134,8 +140,12 @@ export default function Tabs<T extends string>({
         </View>
       </View>
 
-      {/* Absolutely centered tab */}
-      <View className="absolute inset-0 items-center justify-center">
+      {/* Absolutely centered tab. box-none so this full-width overlay doesn't
+          swallow presses meant for the left and right tabs underneath. */}
+      <View
+        className="absolute inset-0 items-center justify-center"
+        pointerEvents="box-none"
+      >
         <View>
           <TabButton tab={centerTab} index={1} />
         </View>

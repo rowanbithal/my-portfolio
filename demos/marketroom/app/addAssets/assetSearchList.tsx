@@ -113,7 +113,9 @@ export default function AssetSearchList({ assets = [], onSelect }: Props) {
   };
 
   return (
-    <View className="bg-background dark:bg-background-dark w-full pb-24">
+    // flex-1 bounds the list to the screen so it scrolls (without it the page
+    // grew past the window and the lower results were unreachable on web).
+    <View className="flex-1 bg-background dark:bg-background-dark w-full">
       {/* Search bar */}
       <View className="px-5 pt-4 pb-3">
         <View className="flex-row gap-2 items-center bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-2xl px-4 py-3">
@@ -130,7 +132,7 @@ export default function AssetSearchList({ assets = [], onSelect }: Props) {
         </View>
 
         {err ? (
-          <Text className="text-red-500 text-sm mt-2">{err}</Text>
+          <Text className="text-red-500 dark:text-red-400 text-sm mt-2">{err}</Text>
         ) : null}
       </View>
 
@@ -139,6 +141,7 @@ export default function AssetSearchList({ assets = [], onSelect }: Props) {
         keyExtractor={(item) => String(item.id)}
         renderItem={renderItem}
         keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ paddingBottom: 32 }}
         ItemSeparatorComponent={() => (
           <View className="px-5">
             <View className="h-px bg-border dark:bg-border-dark" />

@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <SafeAreaView className="w-screen h-screen bg-background dark:bg-background-dark">
       <TopBar />
-      <View className="bg-background dark:bg-background-dark">
+      <View className="flex-1 bg-background dark:bg-background-dark">
         <PostContainer />
       </View>
       <CreateButton />

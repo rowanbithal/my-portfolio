@@ -2,6 +2,7 @@ import React from "react";
 import { View } from "react-native";
 import Svg, { G, Path, Text as SvgText, Rect } from "react-native-svg";
 import * as d3Shape from "d3-shape";
+import { useThemeColors } from "../theme/colors";
 
 export type HoldingSliceInput = {
   symbol: string;        // e.g. "AAPL"
@@ -30,6 +31,7 @@ const COLOR_PALETTE = [
 ];
 
 export default function PolygonPie({ holdings }: Props) {
+  const colors = useThemeColors();
   const radius = 100;
   const innerRadius = 55;
 
@@ -82,7 +84,7 @@ export default function PolygonPie({ holdings }: Props) {
                 <Path
                   d={arcGenerator(arc)!}
                   fill={arc.data.color}
-                  stroke="#fff"
+                  stroke={colors.background}
                   strokeWidth={3}
                 />
 

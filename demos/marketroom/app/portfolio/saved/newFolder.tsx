@@ -1,5 +1,6 @@
+import { useColorScheme } from "nativewind";
 import React, { useRef } from "react";
-import { Text, Pressable, View, Animated, Easing, useColorScheme } from "react-native";
+import { Text, Pressable, View, Animated, Easing } from "react-native";
 import { FolderPlus } from "lucide-react-native";
 import { useRouter } from "expo-router";
 
@@ -11,7 +12,7 @@ type Props = {
 
 export default function NewFolderButton({ onPress, active = false }: Props) {
   const router = useRouter();
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useColorScheme();
 
   const handlePress = () => {
     if (onPress) {

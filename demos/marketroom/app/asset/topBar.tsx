@@ -1,7 +1,7 @@
+import { useColorScheme } from "nativewind";
 import {
   View,
   Text,
-  useColorScheme,
   TouchableOpacity,
   Pressable,
   ActivityIndicator,
@@ -20,7 +20,7 @@ import {
 
 export default function topBar() {
     const { ticker } = useLocalSearchParams<{ ticker: string }>();
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useColorScheme();
   const [saved, setSaved] = useState(false);
   const [loading, setLoading] = useState(false);
   const iconColour =

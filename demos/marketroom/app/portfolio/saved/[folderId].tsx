@@ -1,3 +1,4 @@
+import { useColorScheme } from "nativewind";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   View,
@@ -9,7 +10,6 @@ import {
   FlatList,
   Pressable,
   Alert,
-  useColorScheme,
 } from "react-native";
 import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -31,7 +31,7 @@ const CARD_WIDTH = (width - PAD * 2 - GRID_GAP) / 2;
 export default function FolderScreen() {
   const { folderId } = useLocalSearchParams<{ folderId: string }>();
   const router = useRouter();
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useColorScheme();
   const iconColour =
     colorScheme === "dark" ? "#ffffff" : "#353535";
 
@@ -108,7 +108,7 @@ export default function FolderScreen() {
           href={{ pathname: "/news/[uuid]", params: { uuid: item.uuid } }}
         >
           <Pressable
-            className="rounded-3xl overflow-hidden bg-[#111111] flex-1"
+            className="rounded-3xl overflow-hidden bg-[#111111] dark:bg-surface-dark flex-1"
             style={{ width: CARD_WIDTH }}
           >
             <Image
@@ -187,7 +187,7 @@ export default function FolderScreen() {
         </View>
       ) : err ? (
         <View className="px-4 py-6">
-          <Text className="text-red-500 text-sm">{err}</Text>
+          <Text className="text-red-500 dark:text-red-400 text-sm">{err}</Text>
         </View>
       ) : articles.length === 0 ? (
         <View className="py-12 items-center">

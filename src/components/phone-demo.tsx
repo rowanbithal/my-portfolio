@@ -15,6 +15,13 @@ const STATUS_H = 48;
 
 // Wider than a phone: show the frame. Phones get a link to the full-screen app.
 const WIDE_QUERY = "(min-width: 501px)";
+// Matches the page's md breakpoint, where the phone sits beside the write-up.
+const SIDE_BY_SIDE_QUERY = "(min-width: 768px)";
+// Space kept below the phone for the "Open full screen" link, and at the
+// window edges.
+const LINK_H = 36;
+const EDGE = 16;
+const MIN_SCALE = 0.45;
 
 function subscribeWide(onChange: () => void) {
   const mq = window.matchMedia(WIDE_QUERY);
@@ -52,13 +59,24 @@ export function PhoneDemo({ src }: { src: string }) {
   useEffect(() => {
     if (!wide) return;
     const fit = () => {
-      const width = slotRef.current?.parentElement?.clientWidth ?? DEVICE_W;
-      setScale(
-        Math.max(0.3, Math.min(1, (window.innerHeight - 48) / DEVICE_H, width / DEVICE_W)),
-      );
+      const slot = slotRef.current;
+      const width = slot?.parentElement?.clientWidth ?? DEVICE_W;
+      // Beside the write-up (md and up) the phone sits at the top of the page,
+      // so fit it between its own top edge and the bottom of the window: the
+      // whole phone is visible on load. Stacked (narrower) layouts just fit it
+      // to the window height.
+      let available = window.innerHeight - 2 * EDGE;
+      if (slot && window.matchMedia(SIDE_BY_SIDE_QUERY).matches) {
+        const top = slot.getBoundingClientRect().top + window.scrollY;
+        available = window.innerHeight - Math.max(top, EDGE) - EDGE;
+      }
+      available -= LINK_H;
+      setScale(Math.max(MIN_SCALE, Math.min(1, available / DEVICE_H, width / DEVICE_W)));
     };
     fit();
     window.addEventListener("resize", fit);
+    // Web fonts can shift the layout after the first fit.
+    document.fonts?.ready.then(fit).catch(() => {});
     const sync = window.setInterval(() => {
       try {
         const doc = frameRef.current?.contentDocument;
@@ -77,14 +95,14 @@ export function PhoneDemo({ src }: { src: string }) {
   if (!wide) return null;
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-3">
       <div
         ref={slotRef}
         className="relative shrink-0"
         style={{ width: DEVICE_W * scale, height: DEVICE_H * scale }}
       >
         <div
-          className="absolute top-0 left-0 origin-top-left bg-[#111214] shadow-[0_0_0_2px_#3a3b3f,0_30px_70px_rgba(0,0,0,0.28),0_10px_24px_rgba(0,0,0,0.18)]"
+          className="absolute top-0 left-0 origin-top-left bg-[#111214] shadow-[0_0_0_2px_#3a3b3f,0_30px_70px_rgba(0,0,0,0.28),0_10px_24px_rgba(0,0,0,0.18)] dark:shadow-[0_0_0_2px_#4a4b50,0_30px_70px_rgba(0,0,0,0.6),0_10px_24px_rgba(0,0,0,0.4)]"
           style={{
             width: DEVICE_W,
             height: DEVICE_H,
@@ -94,7 +112,8 @@ export function PhoneDemo({ src }: { src: string }) {
           }}
         >
           <div
-            className="flex flex-col overflow-hidden bg-white"
+            // Shows only until the app paints; matches its light / dark background.
+            className="flex flex-col overflow-hidden bg-white dark:bg-[#141414]"
             style={{ width: SCREEN_W, height: SCREEN_H, borderRadius: 48 }}
           >
             <div

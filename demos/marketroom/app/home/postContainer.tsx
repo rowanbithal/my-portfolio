@@ -1,3 +1,5 @@
+import { bottomInset } from "../../components/FloatingSlot";
+import { CREATE_BUTTON_HEIGHT } from "./createButton";
 import {
   View,
   Text,
@@ -266,13 +268,17 @@ export default function PostsContainer() {
                       "rounded-xl " +
                       (isSelected
                         ? "bg-[#222222] dark:bg-[#cfcfcf]"
-                        : "bg-[#dcdcdc] dark:bg-[#1d1d1d]")
+                        : "bg-[#dcdcdc] dark:bg-black")
                     }
                     style={{ height: BASE_HEIGHT }}
                   />
                 </View>
 
-                <Pressable onPress={() => toggleCategory(tab, index)}>
+                <Pressable
+                  onPress={() => toggleCategory(tab, index)}
+                  role="tab"
+                  aria-selected={isSelected}
+                >
                   <Animated.View
                     className={`px-4 py-1 rounded-xl ${
                       isSelected
@@ -420,7 +426,7 @@ export default function PostsContainer() {
       {/* Error state */}
       {err && (
         <View className="p-4">
-          <Text className="text-red-500">{err}</Text>
+          <Text className="text-red-500 dark:text-red-400">{err}</Text>
         </View>
       )}
     </View>
@@ -446,7 +452,8 @@ export default function PostsContainer() {
       }}
       ListHeaderComponent={renderHeader()}
       contentContainerStyle={{
-        paddingBottom: 190,
+        // Clear of the tab bar and the floating create button.
+        paddingBottom: bottomInset({ fabHeight: CREATE_BUTTON_HEIGHT }),
       }}
     />
   );

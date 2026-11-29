@@ -1,5 +1,6 @@
+import { useColorScheme } from "nativewind";
 import "../global.css";
-import { View, Text, useColorScheme } from "react-native";
+import { View, Text } from "react-native";
 import { Settings } from "lucide-react-native";
 import { Link } from "expo-router";
 import { useEffect, useState } from "react";
@@ -8,7 +9,7 @@ import ProfileAvatar from "./components/ProfileAvatar";
 
 export default function TopBar() {
   const [me, setMe] = useState<any>(null);
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useColorScheme();
   const iconColour =
     colorScheme === "dark" ? "#ffffff" : "#353535";
 

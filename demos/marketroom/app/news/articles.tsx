@@ -209,7 +209,7 @@ export default function Articles({ mode, tab, industry }: Props) {
     >
       <TouchableOpacity
         activeOpacity={0.9}
-        className="rounded-3xl overflow-hidden bg-[#111111]"
+        className="rounded-3xl overflow-hidden bg-[#111111] dark:bg-surface-dark"
         style={{ marginHorizontal: H_PADDING, marginTop: 12, marginBottom: 18 }}
       >
         <Image
@@ -252,7 +252,7 @@ export default function Articles({ mode, tab, industry }: Props) {
     >
       <TouchableOpacity
         activeOpacity={0.9}
-        className="rounded-3xl overflow-hidden bg-[#111111]"
+        className="rounded-3xl overflow-hidden bg-[#111111] dark:bg-surface-dark"
         style={{ width: SMALL_CARD_WIDTH }}
       >
         <Image
@@ -317,8 +317,8 @@ export default function Articles({ mode, tab, industry }: Props) {
   if (loading) {
     return (
       <View className="flex-1 items-center justify-center bg-background dark:bg-background-dark">
-        <ActivityIndicator size="large" color="#353535" />
-        <Text className="text-gray-600 mt-2">Loading news…</Text>
+        <ActivityIndicator size="large" />
+        <Text className="text-gray-600 dark:text-muted-dark mt-2">Loading news…</Text>
       </View>
     );
   }
@@ -326,7 +326,7 @@ export default function Articles({ mode, tab, industry }: Props) {
   if (err) {
     return (
       <View className="flex-1 items-center justify-center bg-background dark:bg-background-dark px-6">
-        <Text className="text-red-500 text-center">{err}</Text>
+        <Text className="text-red-500 dark:text-red-400 text-center">{err}</Text>
       </View>
     );
   }
@@ -339,7 +339,7 @@ export default function Articles({ mode, tab, industry }: Props) {
 
     return (
       <View className="flex-1 items-center justify-center bg-background dark:bg-background-dark px-6">
-        <Text className="text-gray-500 text-center">{label}</Text>
+        <Text className="text-gray-500 dark:text-muted-dark text-center">{label}</Text>
       </View>
     );
   }

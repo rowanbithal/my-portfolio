@@ -155,7 +155,7 @@ export default function Profile() {
     if (allocationHistoryError) {
       return (
         <View className="px-6 py-4">
-          <Text className="text-red-500 text-sm">{allocationHistoryError}</Text>
+          <Text className="text-red-500 dark:text-red-400 text-sm">{allocationHistoryError}</Text>
         </View>
       );
     }
@@ -180,7 +180,7 @@ export default function Profile() {
               key={snap.id}
               className="border-b border-border dark:border-border-dark pb-4 mb-4"
             >
-              <Text className="text-xs text-gray-500">{dateStr}</Text>
+              <Text className="text-xs text-gray-500 dark:text-muted-dark">{dateStr}</Text>
               <Text className="text-base text-text dark:text-text-dark mt-1">
                 {summary}
               </Text>
@@ -219,7 +219,7 @@ export default function Profile() {
     if (tradesError) {
       return (
         <View className="px-6 py-4">
-          <Text className="text-red-500 text-sm">{tradesError}</Text>
+          <Text className="text-red-500 dark:text-red-400 text-sm">{tradesError}</Text>
         </View>
       );
     }
@@ -238,7 +238,7 @@ export default function Profile() {
       <View className="px-6 pt-4 pb-8">
         {transactions.map((tx, idx) => {
           const isBuy = tx.side === "BUY";
-          const sideColor = isBuy ? "text-green-600" : "text-red-600";
+          const sideColor = isBuy ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400";
           const borderBottom =
             idx !== transactions.length - 1
               ? "border-b border-border dark:border-border-dark pb-4 mb-4"
@@ -257,7 +257,7 @@ export default function Profile() {
                 <Text className={`${sideColor} text-sm font-semibold`}>
                   {isBuy ? "Buy" : "Sell"}
                 </Text>
-                <Text className="text-xs text-gray-500 mt-1">
+                <Text className="text-xs text-gray-500 dark:text-muted-dark mt-1">
                   {formatDate(tx.executedAt)}
                 </Text>
               </View>
@@ -323,7 +323,7 @@ export default function Profile() {
         edges={["top"]}
         className="bg-background dark:bg-background-dark flex-1 items-center justify-center px-6"
       >
-        <Text className="text-red-500 text-center">{profileError}</Text>
+        <Text className="text-red-500 dark:text-red-400 text-center">{profileError}</Text>
       </SafeAreaView>
     );
   }

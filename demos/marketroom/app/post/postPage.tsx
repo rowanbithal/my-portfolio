@@ -108,7 +108,7 @@ export default function PostPage({ post }: PostPageProps) {
               })}
           </View>
           <View className="flex-1 items-center flex-row flex-wrap">
-            <Text className="font-medium text-[#3B66D9]">
+            <Text className="font-medium text-[#3B66D9] dark:text-[#8fb0ff]">
               {(post.tags ?? []).map((t) => t.name).filter(Boolean).join(" • ")}
             </Text>
           </View>

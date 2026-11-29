@@ -228,7 +228,7 @@ export default function TopBar({
                   );
                 })}
                 {folders.length === 0 && (
-                  <Text className="text-sm text-neutral-500 py-2">
+                  <Text className="text-sm text-neutral-500 dark:text-neutral-400 py-2">
                     No folders yet. Create one in Saved.
                   </Text>
                 )}
@@ -248,7 +248,7 @@ export default function TopBar({
                 disabled={loading}
                 className="py-3 rounded-xl border border-red-500"
               >
-                <Text className="text-center text-base font-medium text-red-500">
+                <Text className="text-center text-base font-medium text-red-500 dark:text-red-400">
                   Unsave article completely
                 </Text>
               </TouchableOpacity>

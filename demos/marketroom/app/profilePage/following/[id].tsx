@@ -117,7 +117,7 @@ export default function FollowingScreen() {
       </View>
       {error ? (
         <View className="flex-1 justify-center px-6">
-          <Text className="text-center text-red-500">{error}</Text>
+          <Text className="text-center text-red-500 dark:text-red-400">{error}</Text>
         </View>
       ) : (
         <FlatList

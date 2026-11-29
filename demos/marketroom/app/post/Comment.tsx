@@ -315,7 +315,7 @@ export function CommentInput() {
             <Text className="font-semibold">{replyTo.name || replyTo.username}</Text>
           </Text>
           <TouchableOpacity onPress={() => setReplyTo(null)} activeOpacity={0.8}>
-            <Text className="text-blue-400 text-sm">Cancel</Text>
+            <Text className="text-blue-600 dark:text-blue-400 text-sm">Cancel</Text>
           </TouchableOpacity>
         </View>
       ) : null}
@@ -353,7 +353,7 @@ export function CommentList() {
     <View className="bg-background dark:bg-background-dark">
       {err ? (
         <View className="px-6 py-4">
-          <Text className="text-red-500">{err}</Text>
+          <Text className="text-red-500 dark:text-red-400">{err}</Text>
         </View>
       ) : null}
 

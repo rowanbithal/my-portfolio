@@ -57,10 +57,10 @@ function sentimentUiFromScore(score: number | null | undefined) {
   let tone = "text-neutral-400";
   if (score > 0.05) {
     label = "Positive";
-    tone = "text-green-500";
+    tone = "text-green-500 dark:text-green-400";
   } else if (score < -0.05) {
     label = "Negative";
-    tone = "text-red-500";
+    tone = "text-red-500 dark:text-red-400";
   }
   return { label, tone, rounded };
 }
@@ -320,7 +320,7 @@ export default function ArticleDetailScreen() {
       <View className="flex-1">
         {loading ? (
           <View className="flex-1 items-center justify-center">
-            <ActivityIndicator size="large" color="#353535" />
+            <ActivityIndicator size="large" color={iconColour} />
             <Text className="mt-2 text-text dark:text-text-secondary">
               Loading article…
             </Text>
@@ -346,7 +346,7 @@ export default function ArticleDetailScreen() {
 
             {/* Article content */}
             <View className="px-6 py-5">
-              <Text className="text-neutral-400">
+              <Text className="text-neutral-500 dark:text-neutral-400">
                 {article.source ?? "News"}
               </Text>
 
@@ -359,26 +359,26 @@ export default function ArticleDetailScreen() {
                 onPress={() => article.url && Linking.openURL(article.url)}
                 activeOpacity={0.8}
               >
-                <Text className="text-blue-400 text-base">
+                <Text className="text-blue-600 dark:text-blue-400 text-base">
                   Open original article
                 </Text>
               </TouchableOpacity>
 
               {articleSentiment ? (
                 <View className="mt-4 flex-row items-center flex-wrap gap-2">
-                  <Text className="text-neutral-400 text-sm">Sentiment</Text>
+                  <Text className="text-neutral-500 dark:text-neutral-400 text-sm">Sentiment</Text>
                   <Text
                     className={`text-base font-semibold ${articleSentiment.tone}`}
                   >
                     {articleSentiment.label}
                   </Text>
-                  <Text className="text-neutral-500 text-sm">
+                  <Text className="text-neutral-500 dark:text-neutral-400 text-sm">
                     ({articleSentiment.rounded}, avg. across entities)
                   </Text>
                 </View>
               ) : null}
 
-              <View className="mt-5 p-5 rounded-3xl bg-[#111111] border border-border dark:border-border-dark">
+              <View className="mt-5 p-5 rounded-3xl bg-[#111111] dark:bg-surface-dark border border-border dark:border-border-dark">
                 <Text className="text-neutral-300 font-semibold mb-2 text-xl">
                   Summary
                 </Text>
@@ -409,7 +409,7 @@ export default function ArticleDetailScreen() {
                     onPress={() => setReplyTo(null)}
                     activeOpacity={0.8}
                   >
-                    <Text className="text-blue-400 text-base">Cancel</Text>
+                    <Text className="text-blue-600 dark:text-blue-400 text-base">Cancel</Text>
                   </TouchableOpacity>
                 </View>
               ) : null}
@@ -421,15 +421,15 @@ export default function ArticleDetailScreen() {
                   placeholder={replyTo ? "Write a reply…" : "Add a comment…"}
                   placeholderTextColor="#888"
                   editable={!submitting}
-                  className="ml-2 flex-1 text-xl font-medium bg-primary-dark dark:bg-primary text-[#353535] px-3 py-2 rounded-2xl border border-border dark:border-border-dark"
+                  className="ml-2 flex-1 text-xl font-medium bg-primary-dark dark:bg-surface-dark text-[#353535] dark:text-text-dark px-3 py-2 rounded-2xl border border-border dark:border-border-dark"
                 />
                 <TouchableOpacity
                   onPress={submit}
                   disabled={submitting}
-                  className={`px-4 py-3 rounded-2xl ${submitting ? "bg-[#777777]" : "bg-[#353535]"}`}
+                  className={`px-4 py-3 rounded-2xl ${submitting ? "bg-[#777777]" : "bg-[#353535] dark:bg-primary-dark"}`}
                   activeOpacity={0.85}
                 >
-                  <Text className="text-white font-semibold">
+                  <Text className="text-white dark:text-text font-semibold">
                     {submitting ? "Posting…" : "Post"}
                   </Text>
                 </TouchableOpacity>
@@ -439,7 +439,7 @@ export default function ArticleDetailScreen() {
             <View>
               {commentsLoading ? (
                 <View className="px-6 py-6 items-center justify-center">
-                  <ActivityIndicator size="small" color="#353535" />
+                  <ActivityIndicator size="small" color={iconColour} />
                   <Text className="mt-2 text-text dark:text-text-secondary">
                     Loading comments…
                   </Text>

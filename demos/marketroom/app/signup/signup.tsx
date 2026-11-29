@@ -1,3 +1,4 @@
+import { useThemeColors } from "../../theme/colors";
 import React, { useState } from "react";
 import {
   View,
@@ -14,6 +15,7 @@ import { signup, fetchUserNews } from "../../api";
 
 export default function SignupScreen() {
   const router = useRouter();
+  const colors = useThemeColors();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -54,7 +56,7 @@ export default function SignupScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-white dark:bg-background-dark">
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -66,13 +68,13 @@ export default function SignupScreen() {
           showsVerticalScrollIndicator={false}
         >
           <Pressable onPress={() => router.back()} className="self-start mb-6">
-            <Text className="text-primary text-lg font-semibold">Back</Text>
+            <Text className="text-primary dark:text-primary-dark text-lg font-semibold">Back</Text>
           </Pressable>
 
-          <Text className="text-2xl font-semibold text-gray-900 mb-2">
+          <Text className="text-2xl font-semibold text-gray-900 dark:text-text-dark mb-2">
             Create an account
           </Text>
-          <Text className="text-gray-500 mb-6">
+          <Text className="text-gray-600 dark:text-muted-dark mb-6">
             Enter your details to get started.
           </Text>
 
@@ -84,7 +86,8 @@ export default function SignupScreen() {
               autoComplete="email"
               value={email}
               onChangeText={setEmail}
-              className="border border-gray-200 rounded-xl px-4 py-3 text-base"
+              placeholderTextColor={colors.placeholder}
+              className="border border-gray-200 dark:border-border-dark bg-background dark:bg-background-dark text-text dark:text-text-dark rounded-xl px-4 py-3 text-base"
             />
             <TextInput
               placeholder="Password * (min 6 characters)"
@@ -92,14 +95,16 @@ export default function SignupScreen() {
               autoComplete="new-password"
               value={password}
               onChangeText={setPassword}
-              className="border border-gray-200 rounded-xl px-4 py-3 text-base"
+              placeholderTextColor={colors.placeholder}
+              className="border border-gray-200 dark:border-border-dark bg-background dark:bg-background-dark text-text dark:text-text-dark rounded-xl px-4 py-3 text-base"
             />
             <TextInput
               placeholder="Name (optional)"
               autoCapitalize="words"
               value={name}
               onChangeText={setName}
-              className="border border-gray-200 rounded-xl px-4 py-3 text-base"
+              placeholderTextColor={colors.placeholder}
+              className="border border-gray-200 dark:border-border-dark bg-background dark:bg-background-dark text-text dark:text-text-dark rounded-xl px-4 py-3 text-base"
             />
             <TextInput
               placeholder="Username (optional)"
@@ -107,19 +112,20 @@ export default function SignupScreen() {
               autoComplete="username"
               value={username}
               onChangeText={setUsername}
-              className="border border-gray-200 rounded-xl px-4 py-3 text-base"
+              placeholderTextColor={colors.placeholder}
+              className="border border-gray-200 dark:border-border-dark bg-background dark:bg-background-dark text-text dark:text-text-dark rounded-xl px-4 py-3 text-base"
             />
 
             {err ? (
-              <Text className="text-red-500 text-sm">{err}</Text>
+              <Text className="text-red-500 dark:text-red-400 text-sm">{err}</Text>
             ) : null}
 
             <Pressable
               onPress={handleSignUp}
               disabled={loading}
-              className="rounded-2xl bg-primary py-4 items-center mt-2"
+              className="rounded-2xl bg-primary dark:bg-primary-dark py-4 items-center mt-2"
             >
-              <Text className="text-white text-xl font-semibold">
+              <Text className="text-white dark:text-text text-xl font-semibold">
                 {loading ? "Creating account…" : "Sign up"}
               </Text>
             </Pressable>

@@ -1,10 +1,11 @@
-import { View, TouchableOpacity, useColorScheme, Platform } from "react-native";
+import { useThemeColors } from "../theme/colors";
+import { View, TouchableOpacity, Platform } from "react-native";
 import { Home, LineChart, Book, Briefcase } from "lucide-react-native";
 import { Link, usePathname } from "expo-router";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const colorScheme = useColorScheme(); // "light" | "dark"
+  const colors = useThemeColors();
 
   const tabs = [
     { href: "/home/home", icon: Home },
@@ -20,6 +21,7 @@ export default function Navbar() {
 
   return (
     <View
+      testID="tab-bar"
       className={
         isWeb ? "absolute bottom-0 left-0 right-0 z-40" : "absolute top-full left-0 right-0"
       }
@@ -27,24 +29,15 @@ export default function Navbar() {
       <View
         className={
           isWeb
-            ? "bg-background dark:bg-background-dark flex-row justify-around items-center pt-2 pb-5 px-4 shadow-lg dark:shadow-black"
+            ? "bg-background dark:bg-background-dark flex-row justify-around items-center pt-2 pb-5 px-4 shadow-lg dark:shadow-black dark:border-t-[0.7px] dark:border-border-dark"
             : "bg-background dark:bg-background-dark flex-row justify-around items-center py-2 h-[8rem] px-4 mb-12 pb-14 shadow-lg dark:shadow-black"
         }
       >
         {tabs.map(({ href, icon: Icon }) => {
           const isActive = pathname === href;
 
-          const activeColor =
-            colorScheme === "dark"
-              ? "#353535" // text-secondary-dark
-              : "#ffffff"; // text-secondary
-
-          const inactiveColor =
-            colorScheme === "dark"
-              ? "#999999" // text-dark
-              : "#999999"; // text
-
-          const iconColor = isActive ? activeColor : inactiveColor;
+          // Active: contrasting icon on the filled pill. Inactive: muted grey.
+          const iconColor = isActive ? colors.onPrimary : colors.inactiveIcon;
 
           return (
             <Link href={href} asChild key={href}>

@@ -45,7 +45,7 @@ export default function CandleChart() {
   const eventPoint = [{ x: new Date(2016, 6, 5), y: 15 }];
 
   return (
-    <View className="rounded-xl pl-3 justify-center items-center bg-gray-100">
+    <View className="rounded-xl pl-3 justify-center items-center bg-gray-100 dark:bg-surface-dark">
       <VictoryChart
         theme={VictoryTheme.material}
         scale={{ x: "time" }}

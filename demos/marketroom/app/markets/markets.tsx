@@ -143,7 +143,7 @@ export default function Markets() {
                 </View>
               )}
               {!searchLoading && searchErr && (
-                <Text className="text-red-500 text-sm py-2">{searchErr}</Text>
+                <Text className="text-red-500 dark:text-red-400 text-sm py-2">{searchErr}</Text>
               )}
               {!searchLoading && !searchErr && searchResults.length === 0 && debouncedQuery && (
                 <Text className="text-text dark:text-text-secondary py-4">

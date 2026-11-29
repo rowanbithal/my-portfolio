@@ -1,12 +1,17 @@
+import FloatingSlot from "../../components/FloatingSlot";
+import { useColorScheme } from "nativewind";
 import React, { useRef } from "react";
-import { Text, Pressable, View, Animated, Easing, useColorScheme } from "react-native";
+import { Text, Pressable, View, Animated, Easing } from "react-native";
 import { Plus } from "lucide-react-native";
 import { useRouter } from "expo-router";
+
+// 64px pill + 5px pressed offset.
+export const CREATE_BUTTON_HEIGHT = 69;
 
 export default function Button() {
   const router = useRouter();
 
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useColorScheme();
   const iconColour = colorScheme === "dark" ? "#242424" : "#ffffff";
 
   const OFFSET = 5;
@@ -43,7 +48,11 @@ export default function Button() {
   });
 
   return (
-    <View className="absolute w-24 z-50 bottom-48 left-3/4">
+    <FloatingSlot
+      height={CREATE_BUTTON_HEIGHT}
+      nativeClassName="absolute w-24 z-50 bottom-48 left-3/4"
+    >
+    <View className="w-24" style={{ height: CREATE_BUTTON_HEIGHT }}>
       {/* offset copy */}
       <View
         className="absolute h-16 w-full bg-[#222222] dark:bg-[#cfcfcf] rounded-full"
@@ -72,5 +81,6 @@ export default function Button() {
       </Pressable>
       </View>
     </View>
+    </FloatingSlot>
   );
 }

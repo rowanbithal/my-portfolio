@@ -74,7 +74,7 @@ export default function DailyDebriefPage() {
         </View>
       ) : err ? (
         <View className="flex-1 items-center justify-center px-6">
-          <Text className="text-red-500 text-center">{err}</Text>
+          <Text className="text-red-500 dark:text-red-400 text-center">{err}</Text>
         </View>
       ) : (
         <ScrollView className="flex-1 px-6 pt-4">

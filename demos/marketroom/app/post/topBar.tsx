@@ -1,4 +1,5 @@
-import { View, Text, useColorScheme, TouchableOpacity, Alert } from "react-native";
+import { useColorScheme } from "nativewind";
+import { View, Text, TouchableOpacity, Alert } from "react-native";
 import { Trash, Settings } from "lucide-react-native";
 import { Link, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
@@ -14,7 +15,7 @@ type TopBarProps = {
 export default function TopBar({ postId, postCreatorId }: TopBarProps) {
   const [me, setMe] = useState<any>(null);
   const [deleting, setDeleting] = useState(false);
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useColorScheme();
   const router = useRouter();
   const iconColour =
     colorScheme === "dark" ? "#ffffff" : "#353535";
