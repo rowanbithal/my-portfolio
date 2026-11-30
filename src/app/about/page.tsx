@@ -62,7 +62,7 @@ export default function AboutPage() {
               lose at chess. If you want to talk about a project or opportunity,
               reach me at{" "}
               <a
-                href="mailto:rxb545@student.bham.ac.uk"
+                href="mailto:rowan@bithal.net"
                 className="text-(--color-accent) underline underline-offset-2"
               >
                 rowan@bithal.net

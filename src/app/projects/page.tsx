@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { projects } from "@/data/projects";
+import { projects, isGame } from "@/data/projects";
 
 export const metadata: Metadata = { title: "Projects" };
 
@@ -35,14 +35,24 @@ export default function ProjectsPage() {
               ))}
             </div>
             <div className="mt-4 flex gap-4 font-mono text-sm">
-              {project.live && (
-                <a
-                  href={project.live}
-                  className="text-(--color-accent) hover:underline"
-                >
-                  {project.live.startsWith("/") ? "Try the demo →" : "Live site ↗"}
-                </a>
-              )}
+              {project.live &&
+                (project.live.startsWith("/") ? (
+                  <a
+                    href={project.live}
+                    className="text-(--color-accent) hover:underline"
+                  >
+                    Try the demo →
+                  </a>
+                ) : (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-(--color-accent) hover:underline"
+                  >
+                    {isGame(project) ? "Play the game ↗" : "Live site ↗"}
+                  </a>
+                ))}
               {project.repo && (
                 <a
                   href={project.repo}

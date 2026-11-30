@@ -19,13 +19,25 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "Survive.io",
-    kind: "Game · Multiplayer",
+    kind: "Game · Reinforcement learning",
     summary:
-      "A multiplayer .io survival game built from scratch, with an authoritative Node server and a Canvas 2D client.",
+      "Reinforcement-learning bots trained with recurrent PPO to survive in my from-scratch multiplayer .io game.",
     description:
-      "A from-scratch multiplayer browser survival game in TypeScript, with types shared between client and server in an npm workspaces monorepo. An authoritative Node.js and Socket.io server runs the game loop and harvest logic over a procedurally generated map indexed by a spatial grid, with trees, rocks and berries that have HP, drop items and respawn. The Canvas 2D client is framework-free, double-buffers server state with linear interpolation for smooth movement, and draws a HUD with stat bars, inventory, leaderboard and minimap.",
-    tech: ["TypeScript", "Canvas 2D", "Node.js", "Socket.io", "Express", "Vite"],
-    repo: "https://github.com/rowanbithal/io-game",  },
+      "Bots that learn to survive in my multiplayer .io game, trained with recurrent PPO from Stable-Baselines3 Contrib on PyTorch: each agent reads a 93-value observation, picks one of 30 discrete actions and carries an LSTM memory between steps. A Gymnasium environment drives eight headless game worlds inside the Node server over a local TCP socket, where each learning bot plays alongside scripted companions and earns a health-and-score reward plus a Random Network Distillation curiosity bonus that pushes it towards unfamiliar states. The game itself is a TypeScript monorepo with an authoritative Node.js and Socket.io server and a framework-free Canvas 2D client.",
+    tech: [
+      "Python",
+      "PyTorch",
+      "Stable-Baselines3",
+      "Gymnasium",
+      "TypeScript",
+      "Node.js",
+      "Socket.io",
+      "Canvas 2D",
+    ],
+    live: "https://play.bithal.net",
+    repo: "https://github.com/rowanbithal/io-game",
+    featured: true,
+  },
   {
     title: "MarketRoom",
     kind: "Full-stack · Mobile app",
@@ -46,7 +58,7 @@ export const projects: Project[] = [
       "Full-stack room booking system built for the University of Birmingham's Music Department, scoring 87% in the Team Project module. Features room booking, user statistics, and a CI/CD pipeline via GitHub Actions deploying to a self-hosted Ubuntu VM on Azure. Built in an agile team using vertical slicing and protected branching workflows across 30+ collaborative sessions.",
     tech: ["Java", "Spring Boot", "React", "PostgreSQL", "Docker", "GitHub Actions", "Azure"],
     live: "/projects/notespace",
-    featured: true,
+    featured: false,
   },
   {
     title: "Firewall Configuration Manager",
@@ -71,3 +83,6 @@ export const projects: Project[] = [
     featured: true,
   },
 ];
+
+/** Games get a "Play the game" call to action instead of "Visit the site". */
+export const isGame = (project: Project) => project.kind.startsWith("Game");

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { projects, isGame } from "@/data/projects";
 import { getAllPosts, formatDate } from "@/lib/posts";
 
 const D = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons";
@@ -189,7 +189,9 @@ export default function Home() {
             const cta = project.live
               ? internal
                 ? "Try the demo"
-                : "Visit the site"
+                : isGame(project)
+                  ? "Play the game"
+                  : "Visit the site"
               : project.repo
                 ? "View code"
                 : "Read more";
