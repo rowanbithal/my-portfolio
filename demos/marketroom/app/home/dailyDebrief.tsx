@@ -90,8 +90,10 @@ export default function DailyDebrief({ debrief }: Props) {
           className="absolute w-full"
           style={{ transform: [{ translateY: OFFSET }] }}
         >
+          {/* The offset slab under the card. Dark mode: near-black with a hairline
+              edge, so the card still reads as a raised "newspaper" sheet. */}
           <View
-            className="rounded-2xl bg-[#222222] dark:bg-[#cfcfcf]"
+            className="rounded-2xl bg-[#222222] dark:bg-black dark:border dark:border-border-dark"
             style={{ height: BASE_HEIGHT }}
           />
         </View>
@@ -102,7 +104,7 @@ export default function DailyDebrief({ debrief }: Props) {
           onPress={() => router.push("/dailyDebrief")}
         >
           <Animated.View
-            className="rounded-2xl py-4 px-3 border-b border-black/80 dark:border-black/15 bg-primary dark:bg-primary-dark"
+            className="rounded-2xl py-4 px-3 border-b border-black/80 bg-primary dark:bg-surface-strong-dark dark:border dark:border-border-dark"
             style={{ height: animatedHeight }}
           >
             <Animated.View
@@ -114,7 +116,7 @@ export default function DailyDebrief({ debrief }: Props) {
               <Text
                 numberOfLines={1}
                 style={webTitleStyle}
-                className="text-text-secondary dark:text-text text-4xl font-serif font-semibold px-4 pb-1"
+                className="text-text-secondary dark:text-text-dark text-4xl font-serif font-semibold px-4 pb-1"
               >
                 Your Daily Debrief
               </Text>
@@ -122,15 +124,15 @@ export default function DailyDebrief({ debrief }: Props) {
   adjustsFontSizeToFit
   minimumFontScale={0.7}
   style={webTopicsStyle}
-  className="text-text-secondary dark:text-text text-2xl font-serif font-semibold px-4 pb-2">
+  className="text-text-secondary dark:text-text-dark text-2xl font-serif font-semibold px-4 pb-2">
                 {topics}
               </Text>
-              <Text className="text-text-secondary dark:text-text text-sm font-serif font-semibold px-4">
+              <Text className="text-text-secondary dark:text-muted-dark text-sm font-serif font-semibold px-4">
                 {summary}
               </Text>
 
               <View className="w-full flex-1 justify-end">
-                <Text className="text-text-secondary dark:text-text text-sm font-serif font-semibold px-4">
+                <Text className="text-text-secondary dark:text-muted-dark text-sm font-serif font-semibold px-4">
                   {formatBriefDate(dateLabel)}
                 </Text>
               </View>
