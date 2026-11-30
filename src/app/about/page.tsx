@@ -71,8 +71,9 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* The wrapper clips and carries the border; the photo is zoomed
-              in a little towards the face, which sits upper-left of centre. */}
+          {/* The wrapper clips and carries the border. The head sits near
+              (205, 120) in the 434px photo; scaling 1.85x about (44%, 1.5%)
+              maps it to the circle's centre while still covering the circle. */}
           <div className="h-24 w-24 flex-none overflow-hidden rounded-full border border-(--color-line) bg-(--color-surface) sm:h-32 sm:w-32">
             <Image
               src="/images/pfp.jpeg"
@@ -80,8 +81,8 @@ export default function AboutPage() {
               width={434}
               height={434}
               priority
-              sizes="(min-width: 640px) 192px, 144px"
-              className="h-full w-full scale-[1.35] object-cover origin-[42%_28%]"
+              sizes="434px"
+              className="h-full w-full scale-[1.85] object-cover origin-[44%_1.5%]"
             />
           </div>
         </section>
