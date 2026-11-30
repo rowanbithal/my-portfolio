@@ -129,11 +129,41 @@ text and code without changing the feel.
 
 Keep line length to `max-w-prose` for running text.
 
+## Layout and container
+
+The header, `main` and footer sit in one shared column, the
+`site-container` utility in `globals.css`, so their edges always line up.
+The sticky header's band (background, hairline, progress line) is
+full-bleed; only its inner wrapper is `site-container`. In `layout.tsx`
+the nav sits outside the column and `main` + footer share one
+`site-container` div. Don't reintroduce `max-w-4xl px-6`.
+
+| Token | Value | Notes |
+|---|---|---|
+| `--container-max` | `72rem` (1152px) | Outer width, padding included. Content column is 1088px on desktop. |
+| `--container-pad` | 16px, 24px from `sm`, 32px from `lg` | Side padding. |
+
+At 1440 wide that leaves 176px either side; at 1024 it's 32px.
+
+- Running text never takes the full column. Paragraphs, lists and blog
+  posts (`prose ... max-w-prose`) stay at `max-w-prose` (65ch). Short
+  one-line intros can go without.
+- The extra width goes to cards, grids and panels: the home panel band and
+  Selected work, the NoteSpace calendar, the firewall terminal, the toolbox
+  grid (6 columns from `lg`), and the house-price estimator (form 2fr,
+  result 3fr from `lg`).
+- Two-column splits from `lg`: Selected work list/detail is 1fr/1fr (2fr/3fr
+  at `md`); a /projects entry puts its description (≤ 65ch) on the left and
+  its stack and links on the right.
+- A strip that should bleed to the screen edge on small screens cancels the
+  padding with `-mx-(--container-pad) px-(--container-pad)` (MarketRoom
+  screenshots).
+
 ## Spacing and radius
 
 Tailwind's 4px scale. The rhythm used across the site:
 
-- Page: `max-w-4xl px-6`, `main` has `py-12`.
+- Page: `site-container` (see Layout and container), `main` has `py-12`.
 - Between home sections: `gap-16` (64px).
 - Section heading to content: `mt-6` (24px).
 - Cards: `p-6` (24px), card grids `gap-4` (16px), compact selector cards `px-5 py-4`.
@@ -149,7 +179,7 @@ or `rounded-full` on boxes.
 | `--radius-sm` 2px | `rounded-sm` | Small marks: stat bars, legend swatches, focus ring on unrounded elements |
 | `--radius-md` 4px | `rounded-md` | Buttons, inputs, tags, chips, nav active pill, popovers, dialogs, NoteSpace selection and booked cells |
 | `--radius-lg` 6px | `rounded-lg` | Cards, panels, the grey band, list boxes |
-| — | `rounded-full` | True circles only: About avatar, accent picker button and swatches, timeline dots |
+| — | `rounded-full` | True circles only: About avatar, accent picker button and swatches, theme toggle, timeline dots, phone notch |
 | — | `rounded-[1px]` | Pixel-grid cells, list bullets |
 
 The MarketRoom phone frame (`phone-demo.tsx`, `demos/marketroom`) keeps its
@@ -215,7 +245,7 @@ first phrase is bold ink and the rest muted. Use one band per page at most.
 No accent text directly on the band (see Contrast).
 
 ```tsx
-<section className="-mx-3 rounded-lg border border-line bg-(--color-panel) p-3 sm:mx-0 sm:p-5">
+<section className="rounded-lg border border-line bg-(--color-panel) p-3 sm:p-5">
   <p className="mb-4 px-1 text-sm leading-relaxed text-(--color-muted) sm:mb-5">
     <strong className="font-semibold text-(--color-ink)">Have a look around.</strong>{" "}
     Who I am, the tools I use, what I&apos;ve built and what I&apos;m writing.
@@ -309,7 +339,8 @@ off under `prefers-reduced-motion`.
 `src/components/nav.tsx`: the site name at the left; mono text links, the
 theme toggle and the accent picker at the right.
 - Sticky: the header is a full-width band, `sticky top-0 z-40` with an opaque
-  `bg-(--color-bg)`; its contents share the `max-w-4xl px-6` column. Once the
+  `bg-(--color-bg)`; its inner wrapper is `site-container`, so the nav's edges
+  line up with `main` and the footer at every width. Once the
   page scrolls, an inset 1px `--color-line` shadow runs the hairline edge to
   edge. z-40 is above page content (NoteSpace's sticky bar is z-30) and
   below modal `<dialog>`s, which use the top layer. A page element with its

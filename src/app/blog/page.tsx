@@ -32,7 +32,7 @@ export default function BlogPage() {
                 <h2 className="mt-1 font-serif text-xl font-medium group-hover:text-(--color-accent)">
                   {post.title}
                 </h2>
-                <p className="mt-1 text-(--color-muted)">{post.summary}</p>
+                <p className="mt-1 max-w-prose text-(--color-muted)">{post.summary}</p>
               </Link>
             </li>
           ))}

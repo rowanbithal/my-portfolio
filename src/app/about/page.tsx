@@ -46,7 +46,7 @@ export default function AboutPage() {
         <section className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:justify-between sm:gap-8">
           <div className="space-y-4">
             <h1 className="font-serif text-3xl font-semibold">About</h1>
-            <p className="leading-relaxed text-(--color-muted)">
+            <p className="max-w-prose leading-relaxed text-(--color-muted)">
               I&apos;m a Software Engineer at Accenture, working in Data &amp; AI
               for financial services. I graduated from the University of
               Birmingham with First-Class Honours in Computer Science. I like
@@ -54,7 +54,7 @@ export default function AboutPage() {
               pipeline that ships it. Most of my work has been in Java, Spring Boot, React, and
               Azure, though I&apos;ll pick up whatever the problem needs.
             </p>
-            <p className="leading-relaxed text-(--color-muted)">
+            <p className="max-w-prose leading-relaxed text-(--color-muted)">
               Outside of code I follow F1, train Muay Thai, and occasionally
               lose at chess. If you want to talk about a project or opportunity,
               reach me at{" "}
@@ -102,7 +102,7 @@ export default function AboutPage() {
           <h2 className="mb-3 font-serif text-xl font-semibold">
             What I work with
           </h2>
-          <p className="leading-relaxed text-(--color-muted)">
+          <p className="max-w-prose leading-relaxed text-(--color-muted)">
             Java, Python, JavaScript and TypeScript on the language side. Spring
             Boot and React for most projects. Docker and GitHub Actions for
             deployment, Azure for cloud infrastructure. I&apos;m most

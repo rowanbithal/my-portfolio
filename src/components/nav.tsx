@@ -59,7 +59,7 @@ export function Nav({ siteName }: { siteName: string }) {
         scrolled ? "shadow-[inset_0_-1px_0_var(--color-line)]" : ""
       }`}
     >
-      <div className="mx-auto max-w-4xl px-6">
+      <div className="site-container">
         <header className="flex items-center justify-between gap-3 border-b border-(--color-line) py-3 sm:py-6">
           <Link
             href="/"

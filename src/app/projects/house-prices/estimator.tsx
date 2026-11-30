@@ -81,7 +81,7 @@ export function Estimator({ boroughs, boroughDistricts, nTrees }: Props) {
   }, [model, borough, district, propertyType, tenure, newBuild, month]);
 
   return (
-    <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
       <form
         className="flex flex-col gap-5"
         onSubmit={(e) => e.preventDefault()}
@@ -174,7 +174,7 @@ export function Estimator({ boroughs, boroughDistricts, nTrees }: Props) {
               {gbp.format(roundPrice(result.high))}
             </p>
             <TreeStrip perTree={result.perTree} estimate={result.price} />
-            <p className="mt-4 text-xs leading-relaxed text-(--color-muted)">
+            <p className="mt-4 max-w-prose text-xs leading-relaxed text-(--color-muted)">
               Each tick is one of the {result.perTree.length} trees in the forest; the
               estimate is their average (in log space). The range is the 10th–90th
               percentile across trees, which shows how much they disagree, not a

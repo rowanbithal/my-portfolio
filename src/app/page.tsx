@@ -61,7 +61,7 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-16">
       {/* Hero */}
-      <section className="pt-4 md:grid md:grid-cols-[minmax(0,1fr)_9rem] md:items-center md:gap-12">
+      <section className="pt-4 md:grid md:grid-cols-[minmax(0,1fr)_9rem] md:items-center md:gap-12 lg:grid-cols-[minmax(0,1fr)_11rem]">
         <div>
           <Eyebrow>Hi, I am a</Eyebrow>
           <h1 className="mt-3 font-serif text-2xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-[1.15]">
@@ -79,7 +79,7 @@ export default function Home() {
       </section>
 
       {/* Bento navigation grid, on a light panel band */}
-      <section className="-mx-3 rounded-lg border border-line bg-(--color-panel) p-3 sm:mx-0 sm:p-5">
+      <section className="rounded-lg border border-line bg-(--color-panel) p-3 sm:p-5">
         <p className="mb-4 px-1 text-sm leading-relaxed text-(--color-muted) sm:mb-5">
           <strong className="font-semibold text-(--color-ink)">Have a look around.</strong>{" "}
           Who I am, the tools I use, what I&apos;ve built and what I&apos;m writing.
@@ -213,7 +213,7 @@ export default function Home() {
                   <h3 className="font-serif text-lg font-medium group-hover:text-accent">
                     {post.title}
                   </h3>
-                  <p className="mt-1 text-sm text-muted">{post.summary}</p>
+                  <p className="mt-1 max-w-prose text-sm text-muted">{post.summary}</p>
                 </Link>
               </li>
             ))}

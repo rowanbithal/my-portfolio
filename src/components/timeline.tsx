@@ -125,7 +125,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
               {entry.org && (
                 <p className="text-sm text-(--color-muted)">{entry.org}</p>
               )}
-              <p className="mt-2 text-sm leading-relaxed text-(--color-muted)">
+              <p className="mt-2 max-w-prose text-sm leading-relaxed text-(--color-muted)">
                 {entry.body}
               </p>
               {entry.img && <ImageSlot src={entry.img} alt={entry.title} />}

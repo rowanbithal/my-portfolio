@@ -39,7 +39,7 @@ export default function RootLayout({
         <div className="flex min-h-dvh flex-col">
           {/* Full-width sticky band; its contents share the column below. */}
           <Nav siteName={SITE_NAME} />
-          <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-6">
+          <div className="site-container flex flex-1 flex-col">
             <main className="flex-1 py-12">{children}</main>
             <Footer siteName={SITE_NAME} />
           </div>
