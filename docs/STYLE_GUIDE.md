@@ -42,7 +42,7 @@ theme also generates short names (`bg-surface`, `border-line`,
 | `--color-accent` | Accent: links, current item, key phrase | `#197664` | `#3db19a` |
 | `--color-accent-soft` | Accent tint: chips, tags, active nav pill | `#e0f4ef` | `#0d2621` |
 | `--color-on-accent` | Text on a solid accent fill | `#ffffff` | `#131313` |
-| `--color-green` | Section numbers ("01") | `#117f3a` | `#91ff91` |
+| `--color-green` | Success states only (e.g. firewall demo "Connection accepted"); section numbers and timeline dates use `--color-accent` | `#117f3a` | `#91ff91` |
 | `--color-blue` | Occasional secondary highlight | `#0275b0` | `#90d5ff` |
 
 `--color-panel` and `--color-faint` are new with this guide. Everything else
@@ -161,7 +161,7 @@ The site's own section heading: a green mono number, the title, and a
 ```tsx
 <div className="flex items-baseline justify-between border-b border-line pb-2">
   <h2 className="flex items-baseline gap-3 font-serif text-2xl font-semibold">
-    <span className="font-mono text-sm text-(--color-green)">01</span>
+    <span className="font-mono text-sm text-(--color-accent)">01</span>
     Selected work
   </h2>
   <Link href="/projects" className="font-mono text-xs text-(--color-muted) hover:text-(--color-accent)">

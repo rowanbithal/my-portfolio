@@ -41,7 +41,7 @@ function SectionHeading({
   return (
     <div className="flex items-baseline justify-between border-b border-line pb-2">
       <h2 className="flex items-baseline gap-3 font-serif text-2xl font-semibold">
-        <span className="font-mono text-sm text-(--color-green)">{number}</span>
+        <span className="font-mono text-sm text-(--color-accent)">{number}</span>
         {title}
       </h2>
       <Link

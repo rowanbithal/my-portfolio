@@ -115,7 +115,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
 
             {/* Right column: content */}
             <div>
-              <time className="font-mono text-xs uppercase tracking-wider text-(--color-green)">
+              <time className="font-mono text-xs uppercase tracking-wider text-(--color-accent)">
                 {entry.period}
               </time>
               <h3 className="mt-1 font-serif text-lg font-semibold">
