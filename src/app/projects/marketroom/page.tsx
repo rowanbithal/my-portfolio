@@ -86,13 +86,13 @@ export default function MarketRoomPage() {
 
         <div className="mt-8 rounded-lg border border-(--color-line) bg-(--color-surface) p-6">
           <p className="font-medium">Try it in your browser</p>
-          <p className="mt-1 text-sm text-(--color-muted)">
+          <p className="mt-1 max-w-prose text-sm text-(--color-muted)">
             The demo is the real app compiled for the web. It runs on seeded
             sample data in your browser, with no backend and no live market
             or AI APIs. Log in with any email and password. Anything you post
             or add is kept until you close the tab.
           </p>
-          <p className="mt-3 hidden text-sm text-(--color-muted) min-[501px]:block">
+          <p className="mt-3 hidden max-w-prose text-sm text-(--color-muted) min-[501px]:block">
             It was built as a phone app, so here it runs in a phone-sized
             window. It follows your system&apos;s light or dark mode.
           </p>
@@ -133,7 +133,7 @@ export default function MarketRoomPage() {
         </Section>
 
         <Section title="Screenshots">
-          <div className="-mx-6 flex snap-x gap-4 overflow-x-auto px-6 pb-4 md:mx-0 md:px-0">
+          <div className="-mx-(--container-pad) flex snap-x gap-4 overflow-x-auto px-(--container-pad) pb-4 md:mx-0 md:px-0">
             {screenshots.map((s) => (
               <Image
                 key={s.src}

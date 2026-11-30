@@ -163,7 +163,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
   return (
     <>
       {/* Desktop: vertical tabs */}
-      <div className="mt-6 hidden gap-6 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="mt-6 hidden gap-6 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div
           role="tablist"
           aria-orientation="vertical"

@@ -99,11 +99,37 @@ text and code without changing the feel.
 
 Keep line length to `max-w-prose` for running text.
 
+## Layout and container
+
+The header, `main` and footer sit in one shared column, the
+`site-container` utility in `globals.css`, so their edges always line up.
+
+| Token | Value | Notes |
+|---|---|---|
+| `--container-max` | `72rem` (1152px) | Outer width, padding included. Content column is 1088px on desktop. |
+| `--container-pad` | 16px, 24px from `sm`, 32px from `lg` | Side padding. |
+
+At 1440 wide that leaves 176px either side; at 1024 it's 32px.
+
+- Running text never takes the full column. Paragraphs, lists and blog
+  posts (`prose ... max-w-prose`) stay at `max-w-prose` (65ch). Short
+  one-line intros can go without.
+- The extra width goes to cards, grids and panels: the home panel band and
+  Selected work, the NoteSpace calendar, the firewall terminal, the toolbox
+  grid (6 columns from `lg`), and the house-price estimator (form 2fr,
+  result 3fr from `lg`).
+- Two-column splits from `lg`: Selected work list/detail is 1fr/1fr (2fr/3fr
+  at `md`); a /projects entry puts its description (≤ 65ch) on the left and
+  its stack and links on the right.
+- A strip that should bleed to the screen edge on small screens cancels the
+  padding with `-mx-(--container-pad) px-(--container-pad)` (MarketRoom
+  screenshots).
+
 ## Spacing and radius
 
 Tailwind's 4px scale. The rhythm used across the site:
 
-- Page: `max-w-4xl px-6`, `main` has `py-12`.
+- Page: `site-container` (see Layout and container), `main` has `py-12`.
 - Between home sections: `gap-16` (64px).
 - Section heading to content: `mt-6` (24px).
 - Cards: `p-6` (24px), card grids `gap-4` (16px), compact selector cards `px-5 py-4`.

@@ -47,7 +47,7 @@ export default async function PostPage({
         </p>
       </header>
 
-      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
+      <div className="prose prose-neutral mt-8 max-w-prose dark:prose-invert">
         <MDXRemote source={post.content} />
       </div>
     </article>

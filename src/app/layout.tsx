@@ -35,7 +35,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: ACCENT_INIT_SCRIPT }} />
       </head>
       <body className={mono.variable}>
-        <div className="mx-auto flex min-h-dvh max-w-4xl flex-col px-6">
+        <div className="site-container flex min-h-dvh flex-col">
           <Nav siteName={SITE_NAME} />
           <main className="flex-1 py-12">{children}</main>
           <Footer siteName={SITE_NAME} />

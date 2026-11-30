@@ -69,7 +69,7 @@ export default function ToolboxPage() {
             <h2 className="mb-4 font-mono text-xs uppercase tracking-wider text-(--color-muted)">
               {category.name}
             </h2>
-            <div className="grid grid-cols-3 gap-4 sm:grid-cols-5">
+            <div className="grid grid-cols-3 gap-4 sm:grid-cols-5 lg:grid-cols-6">
               {category.tools.map((tool) => (
                 <div
                   key={tool.name}
