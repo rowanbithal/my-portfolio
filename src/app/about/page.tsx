@@ -72,9 +72,22 @@ export default function AboutPage() {
           </div>
 
           {/* The wrapper clips and carries the border. The head sits near
-              (205, 120) in the 434px photo; scaling 1.85x about (44%, 1.5%)
-              maps it to the circle's centre while still covering the circle. */}
-          <div className="h-24 w-24 flex-none overflow-hidden rounded-full border border-(--color-line) bg-(--color-surface) sm:h-32 sm:w-32">
+              (205, 120) in the 434px photo, i.e. high in the frame, so a
+              zoomed-out crop that centres it must shift the photo down.
+              With scale s about the centre, translate = (1 - s)·(217 - p)
+              ... solved for s = 1.3: x +3.6%, y +29%. The strip this
+              uncovers at the top is filled by a blurred, enlarged copy of
+              the same (dark, night-time) photo so it blends in. */}
+          <div className="relative h-24 w-24 flex-none overflow-hidden rounded-full border border-(--color-line) bg-(--color-surface) sm:h-32 sm:w-32">
+            <Image
+              src="/images/pfp.jpeg"
+              alt=""
+              aria-hidden
+              width={434}
+              height={434}
+              sizes="434px"
+              className="absolute inset-0 h-full w-full origin-top scale-[2.5] object-cover blur-lg brightness-75"
+            />
             <Image
               src="/images/pfp.jpeg"
               alt="Rowan Bithal"
@@ -82,7 +95,7 @@ export default function AboutPage() {
               height={434}
               priority
               sizes="434px"
-              className="h-full w-full scale-[1.85] object-cover origin-[44%_1.5%]"
+              className="relative h-full w-full translate-x-[3.6%] translate-y-[29%] scale-[1.3] object-cover [mask-image:linear-gradient(to_bottom,transparent,black_18%)]"
             />
           </div>
         </section>
