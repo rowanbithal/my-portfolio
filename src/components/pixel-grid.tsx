@@ -1,7 +1,7 @@
 /*
   Decorative pixel grid (docs/STYLE_GUIDE.md, "Pixel grid").
 
-  A field of small rounded squares in a faint neutral, a few darker ones
+  A field of small rounded-md squares in a faint neutral, a few darker ones
   scattered through it, and one cluster in the accent colour. The layout
   comes from a seeded PRNG, so it is identical on every render (server and
   client) and needs no JavaScript in the browser. Purely decorative:
@@ -67,7 +67,7 @@ export function PixelGrid({
       style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
     >
       {cells.map((c, i) => (
-        <span key={i} className={`aspect-square rounded-[3px] ${CELL_CLASS[c]}`} />
+        <span key={i} className={`aspect-square rounded-[1px] ${CELL_CLASS[c]}`} />
       ))}
     </div>
   );

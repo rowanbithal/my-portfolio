@@ -30,7 +30,7 @@ export default function NoteSpacePage() {
         {TECH.map((t) => (
           <span
             key={t}
-            className="rounded-full bg-(--color-accent-soft) px-3 py-1 font-mono text-xs text-(--color-accent)"
+            className="rounded-md bg-(--color-accent-soft) px-3 py-1 font-mono text-xs text-(--color-accent)"
           >
             {t}
           </span>

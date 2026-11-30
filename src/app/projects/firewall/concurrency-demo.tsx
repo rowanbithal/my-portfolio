@@ -90,7 +90,7 @@ export function ConcurrencyDemo() {
           type="button"
           onClick={spawn}
           disabled={running}
-          className="rounded border border-(--color-accent) px-3 py-1 text-(--color-accent) hover:bg-(--color-accent) hover:text-(--color-on-accent) disabled:opacity-50"
+          className="rounded-md border border-(--color-accent) px-3 py-1 text-(--color-accent) hover:bg-(--color-accent) hover:text-(--color-on-accent) disabled:opacity-50"
         >
           {running ? "running…" : `spawn ${clients} clients`}
         </button>
@@ -115,7 +115,7 @@ export function ConcurrencyDemo() {
       )}
 
       {result && lost && ranWith && (
-        <div className="mt-4 rounded border border-(--color-line) p-3 text-xs leading-relaxed">
+        <div className="mt-4 rounded-md border border-(--color-line) p-3 text-xs leading-relaxed">
           <p>
             <span className="text-(--color-muted)">requests sent:</span> {result.sent}
             {"  ·  "}
@@ -161,7 +161,7 @@ function ClientLog({
   showWait: boolean;
 }) {
   return (
-    <div className="min-w-0 rounded border border-(--color-line) p-2 text-xs">
+    <div className="min-w-0 rounded-md border border-(--color-line) p-2 text-xs">
       <p className="mb-1 text-(--color-muted)">client {client}</p>
       <ul className="space-y-1">
         {events.map((e) => (

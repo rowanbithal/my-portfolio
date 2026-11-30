@@ -12,7 +12,7 @@ export type TimelineEntry = {
 
 function ImageSlot({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="mt-4 overflow-hidden rounded-xl border border-(--color-line)">
+    <div className="mt-4 overflow-hidden rounded-lg border border-(--color-line)">
       {/* Replace this placeholder with:
           <img src={src} alt={alt} className="w-full object-cover" />
           once you've added the image file to /public/about/ */}

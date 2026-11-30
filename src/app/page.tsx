@@ -79,7 +79,7 @@ export default function Home() {
       </section>
 
       {/* Bento navigation grid, on a light panel band */}
-      <section className="-mx-3 rounded-2xl border border-line bg-(--color-panel) p-3 sm:mx-0 sm:p-5">
+      <section className="-mx-3 rounded-lg border border-line bg-(--color-panel) p-3 sm:mx-0 sm:p-5">
         <p className="mb-4 px-1 text-sm leading-relaxed text-(--color-muted) sm:mb-5">
           <strong className="font-semibold text-(--color-ink)">Have a look around.</strong>{" "}
           Who I am, the tools I use, what I&apos;ve built and what I&apos;m writing.
@@ -88,7 +88,7 @@ export default function Home() {
           {/* About Me — 2 cols wide */}
           <Link
             href="/about"
-            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none sm:col-span-2"
+            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-lg border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none sm:col-span-2"
           >
             <GradientOverlay />
             <div>
@@ -113,7 +113,7 @@ export default function Home() {
           {/* Toolbox */}
           <Link
             href="/toolbox"
-            className="group relative col-span-1 flex min-h-44 flex-col overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none"
+            className="group relative col-span-1 flex min-h-44 flex-col overflow-hidden rounded-lg border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none"
           >
             <GradientOverlay />
             <div>
@@ -148,7 +148,7 @@ export default function Home() {
           {/* Projects */}
           <Link
             href="/projects"
-            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none"
+            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-lg border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none"
           >
             <GradientOverlay />
             <div>
@@ -171,7 +171,7 @@ export default function Home() {
           {/* Writings — 2 cols wide */}
           <Link
             href="/blog"
-            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none sm:col-span-2"
+            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-lg border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none sm:col-span-2"
           >
             <GradientOverlay />
             <div>

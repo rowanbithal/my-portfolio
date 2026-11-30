@@ -114,7 +114,7 @@ export function NoteSpaceApp() {
           anonymous demo identity stored in a cookie.
         </p>
         {me.mode === "memory" && (
-          <p className="shrink-0 self-start sm:self-auto rounded-full bg-(--color-accent-soft) px-3 py-1 text-(--color-accent)">
+          <p className="shrink-0 self-start sm:self-auto rounded-md bg-(--color-accent-soft) px-3 py-1 text-(--color-accent)">
             Demo mode: in-memory data
           </p>
         )}
@@ -160,7 +160,7 @@ export function NoteSpaceApp() {
                 key={r.id}
                 onClick={() => setRoomId(r.id)}
                 aria-pressed={r.id === roomId}
-                className={`rounded-full border px-3 py-1.5 font-mono text-xs transition-colors ${
+                className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
                   r.id === roomId
                     ? "border-(--color-accent) bg-(--color-accent) text-(--color-on-accent)"
                     : "border-(--color-line) bg-(--color-surface) text-(--color-ink) hover:border-(--color-accent) hover:text-(--color-accent)"
@@ -183,7 +183,7 @@ export function NoteSpaceApp() {
               {room.equipment.map((e) => (
                 <li
                   key={e}
-                  className="rounded-full bg-(--color-accent-soft) px-2.5 py-0.5 font-mono text-[11px] text-(--color-accent)"
+                  className="rounded-md bg-(--color-accent-soft) px-2.5 py-0.5 font-mono text-[11px] text-(--color-accent)"
                 >
                   {e}
                 </li>

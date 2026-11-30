@@ -304,7 +304,7 @@ export function WeekGrid({ me, room, weekStart, bookings, onPick }: Props) {
             style={{ gridColumn: col + 2, gridRow: `${row(s)} / ${row(end)}` }}
             // Inset outline keeps back-to-back bookings visually separate (the
             // grid gap is the same colour as a booked cell).
-            className={`overflow-hidden px-1.5 py-0.5 text-[11px] leading-tight shadow-[inset_0_0_0_1px_var(--color-surface)] ${
+            className={`overflow-hidden rounded-md px-1.5 py-0.5 text-[11px] leading-tight shadow-[inset_0_0_0_1px_var(--color-surface)] ${
               b.mine ? "bg-(--color-accent) text-(--color-on-accent)" : "bg-(--color-line) text-(--color-ink)"
             }`}
             title={`${b.mine ? "You" : b.userName}${b.purpose ? ` · ${b.purpose}` : ""} · ${rangeLabel(b.startMin, b.endMin)}`}
@@ -458,7 +458,7 @@ export function WeekGrid({ me, room, weekStart, bookings, onPick }: Props) {
               aria-hidden
               data-testid="ns-selection"
               style={{ gridColumn: dayIdx(sel.date) + 2, gridRow: `${row(range[0])} / ${row(range[1] + 1)}` }}
-              className={`ns-sel pointer-events-none z-[5] flex flex-col overflow-hidden rounded-sm border-2 px-1 py-0.5 font-mono text-[10px] leading-tight ${
+              className={`ns-sel pointer-events-none z-[5] flex flex-col overflow-hidden rounded-md border-2 px-1 py-0.5 font-mono text-[10px] leading-tight ${
                 outside
                   ? "border-dashed border-(--color-muted) text-(--color-muted)"
                   : "border-(--color-accent) text-(--color-accent)"

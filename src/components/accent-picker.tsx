@@ -132,7 +132,7 @@ export function AccentPicker() {
       {open && (
         <div
           id={popId}
-          className="absolute top-full right-0 z-40 mt-2 rounded-lg border border-(--color-line) bg-(--color-surface) p-3 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.35)]"
+          className="absolute top-full right-0 z-40 mt-2 rounded-md border border-(--color-line) bg-(--color-surface) p-3 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.35)]"
         >
           <p
             id={`${popId}-label`}
@@ -208,7 +208,7 @@ export function AccentPicker() {
                   applyTheme("system");
                   close();
                 }}
-                className="text-(--color-accent) underline-offset-2 hover:underline"
+                className="rounded-md text-(--color-accent) underline-offset-2 hover:underline"
               >
                 Use system setting
               </button>

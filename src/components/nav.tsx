@@ -85,7 +85,7 @@ export function Nav({ siteName }: { siteName: string }) {
                     key={link.href}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`-mx-1.5 rounded-full px-1.5 py-0.5 transition-colors sm:-mx-2 sm:px-2 ${
+                    className={`-mx-1.5 rounded-md px-1.5 py-0.5 transition-colors sm:-mx-2 sm:px-2 ${
                       active
                         ? "bg-(--color-accent-soft) text-(--color-accent)"
                         : "hover:text-(--color-accent)"
