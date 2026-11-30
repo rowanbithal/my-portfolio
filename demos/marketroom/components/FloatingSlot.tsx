@@ -13,10 +13,11 @@ const GAP = 16;
 /**
  * Bottom padding for a scroll view on a screen with a floating button
  * (`fabHeight`) and/or the tab bar, so the last item can be scrolled clear of
- * both.
+ * both. On web the tab bar has an in-flow spacer (app/navBar.tsx), so scroll
+ * views already end at the top of the bar and only the button needs room.
  */
 export function bottomInset({ tabBar = true, fabHeight = 0 }: { tabBar?: boolean; fabHeight?: number }) {
-  return (tabBar ? TAB_BAR_HEIGHT : 0) + (fabHeight ? fabHeight + GAP : 0) + GAP * 2;
+  return (tabBar && !isWeb ? TAB_BAR_HEIGHT : 0) + (fabHeight ? fabHeight + GAP : 0) + GAP * 2;
 }
 
 export default function FloatingSlot({

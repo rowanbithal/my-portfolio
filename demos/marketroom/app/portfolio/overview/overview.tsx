@@ -375,8 +375,11 @@ export default function Portfolio() {
           </View>
         </View>
       </ScrollView>
+      {/* tabBar={false}: on web this view already ends at the tab bar's
+          spacer (app/navBar.tsx), so the button only needs the usual gap. */}
       <FloatingSlot
         height={ADD_BUTTON_HEIGHT}
+        tabBar={false}
         nativeClassName="absolute bottom-36 -translate-x-1/2 z-50 left-[80%]"
       >
         <AddButton entryMode={portfolioEntryMode} />
