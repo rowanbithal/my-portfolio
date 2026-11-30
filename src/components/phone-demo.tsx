@@ -42,6 +42,39 @@ function topColour(doc: Document): string | null {
 }
 
 /**
+ * The element's top in page coordinates as laid out at the top of the page,
+ * whatever the current scroll position.
+ *
+ * The phone's column is `position: sticky`, so its own rect follows the
+ * scroll: after a client-side navigation from a scrolled page, the new page
+ * mounts while the window is still scrolled, the column is stuck at
+ * `top-4`, and `rect.top + scrollY` comes out hundreds of pixels too low
+ * (shrinking the phone to its minimum). So measure from the nearest
+ * ancestor that isn't sticky, plus the element's offset inside the sticky
+ * part (which doesn't change while it's stuck).
+ */
+function pageTop(el: HTMLElement): number {
+  let sticky: HTMLElement | null = null;
+  for (let n: HTMLElement | null = el; n; n = n.parentElement) {
+    if (getComputedStyle(n).position === "sticky") {
+      sticky = n;
+      break;
+    }
+  }
+  if (!sticky?.parentElement) return el.getBoundingClientRect().top + window.scrollY;
+  const inner = el.getBoundingClientRect().top - sticky.getBoundingClientRect().top;
+  const parent = sticky.parentElement;
+  const parentTop = parent.getBoundingClientRect().top + window.scrollY;
+  // The sticky element's resting place: where it starts inside its parent.
+  // offsetTop isn't reliable for sticky elements (it includes the stick), so
+  // use the parent's padding-top plus the sticky element's margin-top.
+  const rest =
+    parseFloat(getComputedStyle(parent).paddingTop) +
+    parseFloat(getComputedStyle(sticky).marginTop);
+  return parentTop + rest + inner;
+}
+
+/**
  * The MarketRoom demo inside a phone-shaped frame, scaled down to fit short
  * windows. Renders nothing on phone-width screens.
  */
@@ -67,7 +100,7 @@ export function PhoneDemo({ src }: { src: string }) {
       // to the window height.
       let available = window.innerHeight - 2 * EDGE;
       if (slot && window.matchMedia(SIDE_BY_SIDE_QUERY).matches) {
-        const top = slot.getBoundingClientRect().top + window.scrollY;
+        const top = pageTop(slot);
         available = window.innerHeight - Math.max(top, EDGE) - EDGE;
       }
       available -= LINK_H;
@@ -75,8 +108,12 @@ export function PhoneDemo({ src }: { src: string }) {
     };
     fit();
     window.addEventListener("resize", fit);
-    // Web fonts can shift the layout after the first fit.
+    // Web fonts can shift the layout after the first fit, and the page around
+    // the phone can change size (fonts, images, the grid switching columns).
     document.fonts?.ready.then(fit).catch(() => {});
+    const layout = slotRef.current?.closest("article") ?? document.body;
+    const ro = new ResizeObserver(fit);
+    ro.observe(layout);
     const sync = window.setInterval(() => {
       try {
         const doc = frameRef.current?.contentDocument;
@@ -87,6 +124,7 @@ export function PhoneDemo({ src }: { src: string }) {
       }
     }, 500);
     return () => {
+      ro.disconnect();
       window.removeEventListener("resize", fit);
       window.clearInterval(sync);
     };
