@@ -99,7 +99,7 @@ export default function MarketRoomPage() {
           {/* On a phone the demo opens full-screen instead of in the frame. */}
           <a
             href={DEMO_URL}
-            className="mt-5 inline-flex items-center justify-center rounded-full bg-(--color-accent) px-6 py-3 font-mono text-sm font-bold text-white hover:opacity-90 min-[501px]:hidden"
+            className="mt-5 inline-flex items-center justify-center rounded-full bg-(--color-accent) px-6 py-3 font-mono text-sm font-bold text-(--color-on-accent) hover:opacity-90 min-[501px]:hidden"
           >
             Open the live demo ↗
           </a>

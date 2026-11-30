@@ -305,7 +305,7 @@ export function WeekGrid({ me, room, weekStart, bookings, onPick }: Props) {
             // Inset outline keeps back-to-back bookings visually separate (the
             // grid gap is the same colour as a booked cell).
             className={`overflow-hidden px-1.5 py-0.5 text-[11px] leading-tight shadow-[inset_0_0_0_1px_var(--color-surface)] ${
-              b.mine ? "bg-(--color-accent) text-white" : "bg-(--color-line) text-(--color-ink)"
+              b.mine ? "bg-(--color-accent) text-(--color-on-accent)" : "bg-(--color-line) text-(--color-ink)"
             }`}
             title={`${b.mine ? "You" : b.userName}${b.purpose ? ` · ${b.purpose}` : ""} · ${rangeLabel(b.startMin, b.endMin)}`}
           >
@@ -393,7 +393,7 @@ export function WeekGrid({ me, room, weekStart, bookings, onPick }: Props) {
           sel
             ? outside
               ? "bg-(--color-line) text-(--color-ink)"
-              : "bg-(--color-accent) text-white"
+              : "bg-(--color-accent) text-(--color-on-accent)"
             : "bg-(--color-bg) text-(--color-muted)"
         }`}
       >

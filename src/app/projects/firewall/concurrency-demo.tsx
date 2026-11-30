@@ -90,7 +90,7 @@ export function ConcurrencyDemo() {
           type="button"
           onClick={spawn}
           disabled={running}
-          className="rounded border border-(--color-accent) px-3 py-1 text-(--color-accent) hover:bg-(--color-accent) hover:text-(--color-bg) disabled:opacity-50"
+          className="rounded border border-(--color-accent) px-3 py-1 text-(--color-accent) hover:bg-(--color-accent) hover:text-(--color-on-accent) disabled:opacity-50"
         >
           {running ? "running…" : `spawn ${clients} clients`}
         </button>

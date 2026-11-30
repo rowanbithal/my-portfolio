@@ -48,7 +48,7 @@ function links(project: Project): { primary?: Cta; secondary?: Cta } {
 function CtaLink({ cta, variant }: { cta: Cta; variant: "primary" | "secondary" }) {
   const className =
     variant === "primary"
-      ? "group/cta inline-flex items-center gap-2 rounded-full bg-(--color-accent) px-4 py-2 font-mono text-sm text-(--color-bg) transition-opacity hover:opacity-90 motion-reduce:transition-none"
+      ? "group/cta inline-flex items-center gap-2 rounded-full bg-(--color-accent) px-4 py-2 font-mono text-sm text-(--color-on-accent) transition-opacity hover:opacity-90 motion-reduce:transition-none"
       : "group/cta inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-sm text-(--color-ink) transition-colors hover:border-(--color-accent) hover:text-(--color-accent) motion-reduce:transition-none";
   const content = (
     <>

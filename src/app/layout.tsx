@@ -3,6 +3,7 @@ import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { ACCENT_INIT_SCRIPT } from "@/lib/accent";
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
@@ -27,7 +28,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // The inline script sets data-accent before React hydrates, so the
+    // attribute can differ from the server HTML.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: ACCENT_INIT_SCRIPT }} />
+      </head>
       <body className={mono.variable}>
         <div className="mx-auto flex min-h-dvh max-w-4xl flex-col px-6">
           <Nav siteName={SITE_NAME} />

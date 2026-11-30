@@ -162,7 +162,7 @@ export function NoteSpaceApp() {
                 aria-pressed={r.id === roomId}
                 className={`rounded-full border px-3 py-1.5 font-mono text-xs transition-colors ${
                   r.id === roomId
-                    ? "border-(--color-accent) bg-(--color-accent) text-white"
+                    ? "border-(--color-accent) bg-(--color-accent) text-(--color-on-accent)"
                     : "border-(--color-line) bg-(--color-surface) text-(--color-ink) hover:border-(--color-accent) hover:text-(--color-accent)"
                 }`}
               >
