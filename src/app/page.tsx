@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { projects, isGame } from "@/data/projects";
+import { projects } from "@/data/projects";
+import { FeaturedProjects } from "@/components/featured-projects";
 import { getAllPosts, formatDate } from "@/lib/posts";
 
 const D = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons";
@@ -52,7 +53,6 @@ function SectionHeading({
 }
 
 export default function Home() {
-  // Laid out as a two-column grid, so keep the count even.
   const featured = projects.filter((p) => p.featured);
   const recentPosts = getAllPosts().slice(0, 3);
 
@@ -182,75 +182,7 @@ export default function Home() {
       {/* Featured projects */}
       <section>
         <SectionHeading number="01" title="Selected work" href="/projects" />
-        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {featured.map((project) => {
-            const href = project.live ?? project.repo ?? "/projects";
-            const internal = href.startsWith("/");
-            const cta = project.live
-              ? internal
-                ? "Try the demo"
-                : isGame(project)
-                  ? "Play the game"
-                  : "Visit the site"
-              : project.repo
-                ? "View code"
-                : "Read more";
-            const tags = project.tech.slice(0, 3);
-            const more = project.tech.length - tags.length;
-            return (
-              <li key={project.title} className="flex">
-                <Link
-                  href={href}
-                  {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                  className="group relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-surface p-6 transition duration-200 hover:-translate-y-0.5 hover:border-(--color-accent) focus-visible:border-(--color-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                >
-                  <GradientOverlay />
-                  <p className="font-mono text-xs text-(--color-muted)">
-                    {project.kind}
-                  </p>
-                  <h3 className="mt-1 font-serif text-xl font-semibold text-balance">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-(--color-muted)">
-                    {project.summary}
-                  </p>
-                  <ul
-                    aria-label="Built with"
-                    className="mt-4 flex flex-wrap items-center gap-2"
-                  >
-                    {tags.map((t, i) => (
-                      // The "+N" rides along with the last pill so it never
-                      // wraps onto a line of its own.
-                      <li
-                        key={t}
-                        className="flex items-center gap-2 whitespace-nowrap font-mono text-xs"
-                      >
-                        <span className="rounded-full bg-(--color-accent-soft) px-3 py-1 text-(--color-accent)">
-                          {t}
-                        </span>
-                        {i === tags.length - 1 && more > 0 && (
-                          <span className="text-(--color-muted)">
-                            <span aria-hidden>+{more}</span>
-                            <span className="sr-only">, and {more} more</span>
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="mt-auto pt-6 font-mono text-xs text-(--color-accent)">
-                    {cta}{" "}
-                    <span
-                      aria-hidden
-                      className="inline-block transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
-                    >
-                      {internal ? "→" : "↗"}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <FeaturedProjects projects={featured} />
       </section>
 
       {/* Recent writing */}

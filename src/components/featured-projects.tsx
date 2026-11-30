@@ -1,0 +1,324 @@
+"use client";
+
+import Link from "next/link";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { isGame, type Project } from "@/data/projects";
+
+/*
+  "Selected work" on the home page.
+
+  Desktop (md and up): a vertical ARIA tablist of compact cards on the left
+  and a detail panel on the right. Every panel is rendered into the same
+  grid cell and only the selected one is visible, so the panel is always as
+  tall as the longest project and the page never jumps when switching. The
+  swap is a short opacity cross-fade (off under prefers-reduced-motion).
+
+  Phones (below md): there is no room for two columns, so the same cards
+  become an accordion. The selected card expands in place, which keeps the
+  details right next to what was tapped instead of somewhere further down
+  the page.
+*/
+
+type Cta = { href: string; label: string; arrow: "→" | "↗"; external: boolean };
+
+/** Same labels as /projects. */
+function links(project: Project): { primary?: Cta; secondary?: Cta } {
+  let primary: Cta | undefined;
+  if (project.live) {
+    const internal = project.live.startsWith("/");
+    primary = {
+      href: project.live,
+      label: internal ? "Try the demo" : isGame(project) ? "Play the game" : "Live site",
+      arrow: internal ? "→" : "↗",
+      external: !internal,
+    };
+  }
+  const repo: Cta | undefined = project.repo
+    ? {
+        href: project.repo,
+        label: project.live ? "Source" : "View code",
+        arrow: "↗",
+        external: true,
+      }
+    : undefined;
+  // A repo-only project gets its repo as the primary action.
+  return primary ? { primary, secondary: repo } : { primary: repo };
+}
+
+function CtaLink({ cta, variant }: { cta: Cta; variant: "primary" | "secondary" }) {
+  const className =
+    variant === "primary"
+      ? "group/cta inline-flex items-center gap-2 rounded-full bg-(--color-accent) px-4 py-2 font-mono text-sm text-(--color-bg) transition-opacity hover:opacity-90 motion-reduce:transition-none"
+      : "group/cta inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-sm text-(--color-ink) transition-colors hover:border-(--color-accent) hover:text-(--color-accent) motion-reduce:transition-none";
+  const content = (
+    <>
+      {cta.label}
+      <span
+        aria-hidden
+        className="inline-block transition-transform duration-200 group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
+      >
+        {cta.arrow}
+      </span>
+      {cta.external && <span className="sr-only">(opens in a new tab)</span>}
+    </>
+  );
+  return cta.external ? (
+    <a href={cta.href} target="_blank" rel="noopener noreferrer" className={className}>
+      {content}
+    </a>
+  ) : (
+    <Link href={cta.href} className={className}>
+      {content}
+    </Link>
+  );
+}
+
+function TechPills({ tech }: { tech: string[] }) {
+  return (
+    <ul aria-label="Built with" className="flex flex-wrap gap-2">
+      {tech.map((t) => (
+        <li
+          key={t}
+          className="rounded-full bg-(--color-accent-soft) px-3 py-1 font-mono text-xs text-(--color-accent)"
+        >
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Actions({ project }: { project: Project }) {
+  const { primary, secondary } = links(project);
+  if (!primary) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <CtaLink cta={primary} variant="primary" />
+      {secondary && <CtaLink cta={secondary} variant="secondary" />}
+    </div>
+  );
+}
+
+export function FeaturedProjects({ projects }: { projects: Project[] }) {
+  const [selected, setSelected] = useState(0);
+  // The accordion may be fully closed, so it keeps its own state.
+  const [open, setOpen] = useState<number | null>(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const headerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const id = useId();
+  const tabId = (i: number) => `${id}-tab-${i}`;
+  const panelId = (i: number) => `${id}-panel-${i}`;
+  const accId = (i: number) => `${id}-acc-${i}`;
+  const regionId = (i: number) => `${id}-region-${i}`;
+
+  function select(i: number) {
+    setSelected(i);
+    tabRefs.current[i]?.focus();
+  }
+
+  function onTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, i: number) {
+    const last = projects.length - 1;
+    const next =
+      e.key === "ArrowDown"
+        ? (i + 1) % projects.length
+        : e.key === "ArrowUp"
+          ? (i - 1 + projects.length) % projects.length
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? last
+              : null;
+    if (next === null) return;
+    e.preventDefault();
+    select(next);
+  }
+
+  function toggle(i: number) {
+    const opening = open !== i;
+    setOpen(opening ? i : null);
+    if (!opening) return;
+    // When a card above collapses, the tapped header can slide up out of
+    // view; bring it back once the collapse (300ms) has finished.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(
+      () => {
+        const el = headerRefs.current[i];
+        if (el && el.getBoundingClientRect().top < 0) {
+          el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+        }
+      },
+      reduce ? 0 : 320,
+    );
+  }
+
+  return (
+    <>
+      {/* Desktop: vertical tabs */}
+      <div className="mt-6 hidden gap-6 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div
+          role="tablist"
+          aria-orientation="vertical"
+          aria-label="Featured projects"
+          className="flex flex-col gap-3"
+        >
+          {projects.map((project, i) => {
+            const active = i === selected;
+            return (
+              <button
+                key={project.title}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                id={tabId(i)}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={panelId(i)}
+                tabIndex={active ? 0 : -1}
+                onClick={() => setSelected(i)}
+                onKeyDown={(e) => onTabKeyDown(e, i)}
+                className={`group relative flex w-full grow flex-col overflow-hidden rounded-xl border px-5 py-4 text-left transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none ${
+                  active
+                    ? "border-(--color-accent) bg-surface shadow-[0_6px_20px_-12px_rgba(0,0,0,0.35)]"
+                    : "border-line bg-transparent hover:border-(--color-muted) hover:bg-surface"
+                }`}
+              >
+                <span
+                  aria-hidden
+                  className={`absolute inset-y-0 left-0 w-1 bg-(--color-accent) transition-opacity duration-200 motion-reduce:transition-none ${
+                    active ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <span className="font-mono text-xs text-(--color-muted)">{project.kind}</span>
+                <span
+                  className={`mt-1 font-serif text-lg font-semibold transition-colors motion-reduce:transition-none ${
+                    active ? "text-(--color-accent)" : "group-hover:text-(--color-accent)"
+                  }`}
+                >
+                  {project.title}
+                </span>
+                <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-(--color-muted)">
+                  {project.summary}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* All panels share one grid cell, so the box is as tall as the
+            longest project and doesn't resize when switching. */}
+        <div className="grid rounded-xl border border-line bg-surface">
+          {projects.map((project, i) => {
+            const active = i === selected;
+            return (
+              <div
+                key={project.title}
+                id={panelId(i)}
+                role="tabpanel"
+                aria-labelledby={tabId(i)}
+                aria-hidden={!active}
+                inert={!active}
+                tabIndex={active ? 0 : -1}
+                className={`col-start-1 row-start-1 flex flex-col gap-5 rounded-xl p-6 transition-[opacity,visibility] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none ${
+                  active ? "visible opacity-100" : "invisible opacity-0"
+                }`}
+              >
+                <div>
+                  <p className="font-mono text-xs text-(--color-muted)">{project.kind}</p>
+                  <h3 className="mt-1 font-serif text-2xl font-semibold text-balance">
+                    {project.title}
+                  </h3>
+                </div>
+                <p className="text-sm leading-relaxed text-(--color-muted)">
+                  {project.description}
+                </p>
+                <TechPills tech={project.tech} />
+                <div className="mt-auto pt-1">
+                  <Actions project={project} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Phones: accordion */}
+      <ul className="mt-6 flex flex-col gap-3 md:hidden">
+        {projects.map((project, i) => {
+          const expanded = open === i;
+          return (
+            <li
+              key={project.title}
+              className={`relative overflow-hidden rounded-xl border bg-surface transition-colors duration-200 motion-reduce:transition-none ${
+                expanded ? "border-(--color-accent)" : "border-line"
+              }`}
+            >
+              <span
+                aria-hidden
+                className={`absolute inset-y-0 left-0 w-1 bg-(--color-accent) transition-opacity duration-200 motion-reduce:transition-none ${
+                  expanded ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              <h3>
+                <button
+                  ref={(el) => {
+                    headerRefs.current[i] = el;
+                  }}
+                  id={accId(i)}
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={regionId(i)}
+                  onClick={() => toggle(i)}
+                  className="flex w-full scroll-mt-4 items-start gap-4 rounded-xl px-5 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-accent)"
+                >
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="font-mono text-xs font-normal text-(--color-muted)">
+                      {project.kind}
+                    </span>
+                    <span
+                      className={`mt-1 font-serif text-lg font-semibold ${
+                        expanded ? "text-(--color-accent)" : ""
+                      }`}
+                    >
+                      {project.title}
+                    </span>
+                    <span className="mt-1 text-sm font-normal leading-relaxed text-(--color-muted)">
+                      {project.summary}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className={`mt-5 shrink-0 font-mono text-sm text-(--color-muted) transition-transform duration-200 motion-reduce:transition-none ${
+                      expanded ? "rotate-180 text-(--color-accent)" : ""
+                    }`}
+                  >
+                    ▾
+                  </span>
+                </button>
+              </h3>
+              <div
+                id={regionId(i)}
+                role="region"
+                aria-labelledby={accId(i)}
+                inert={!expanded}
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                  expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <div className="flex flex-col gap-5 border-t border-line px-5 pt-4 pb-5">
+                    <p className="text-sm leading-relaxed text-(--color-muted)">
+                      {project.description}
+                    </p>
+                    <TechPills tech={project.tech} />
+                    <Actions project={project} />
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
