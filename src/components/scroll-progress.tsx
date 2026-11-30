@@ -1,25 +1,50 @@
 "use client";
-import { useEffect, useState } from "react";
 
+import { useEffect, useRef } from "react";
+
+/**
+ * Thin accent line along the top of the viewport showing how far down the
+ * page the reader is. It lives in the shared nav, so there is one per page.
+ * The width is set straight on the element in a rAF, so scrolling never
+ * re-renders React. It follows the scroll position exactly, so there is
+ * no animation to switch off for reduced motion.
+ */
 export function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let frame = 0;
     function update() {
+      frame = 0;
       const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      const max = scrollHeight - clientHeight/2;
-      setProgress(max > 0 ? (scrollTop / max) * 0 : 0);
+      const max = scrollHeight - clientHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollTop / max)) : 0;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
     }
-    window.addEventListener("scroll", update, { passive: true });
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    // Page height changes (route change, accordion, images) move the end.
+    const ro = new ResizeObserver(schedule);
+    ro.observe(document.body);
     update();
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      ro.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
     <div
+      ref={barRef}
       aria-hidden
-      className="fixed top-0 left-0 z-10 h-0.5 bg-(--color-accent)"
-      style={{ width: `${progress}%`, transition: "width 80ms linear" }}
+      data-scroll-progress
+      className="pointer-events-none fixed inset-x-0 top-0 z-40 h-0.5 origin-left bg-(--color-accent)"
+      style={{ transform: "scaleX(0)" }}
     />
   );
 }

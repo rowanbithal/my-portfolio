@@ -47,14 +47,19 @@
   --font-mono: var(--font-jetbrains-mono), "iA Writer Mono", monospace;
 
   /* Light-mode defaults. Text tokens (muted, accent, green, blue) are
-     tuned to meet WCAG AA 4.5:1 on bg, surface and accent-soft. */
+     tuned to meet WCAG AA 4.5:1 on bg, surface, panel and accent-soft. */
   --color-bg: #faf5f6;
   --color-surface: #ffffff;
   --color-ink: #252525;
   --color-muted: #6b6b6b;
   --color-line: #e5e0e1;
-  --color-accent: #d71763;
-  --color-accent-soft: #e5ffc3;
+  /* The light band behind a row of cards (home page). */
+  --color-panel: #f3eef0;
+  /* Decoration only (pixel grid), never text. */
+  --color-faint: #ebe4e6;
+  /* Teal is the default accent: no data-accent attribute. */
+  --color-accent: #197664;
+  --color-accent-soft: #e0f4ef;
   /* Text on a solid accent fill (buttons, selected chips). */
   --color-on-accent: #ffffff;
   --color-green: #117f3a;
@@ -78,8 +83,10 @@
     --color-ink: #faf5f6;
     --color-muted: #9a9a9a;
     --color-line: #3a3636;
-    --color-accent: #eb4888;
-    --color-accent-soft: #020202;
+    --color-panel: #171717;
+    --color-faint: #262323;
+    --color-accent: #3db19a;
+    --color-accent-soft: #0d2621;
     --color-on-accent: #131313;
     --color-green: #91FF91;
     --color-blue: #90D5FF;
@@ -88,29 +95,30 @@
 
 /*
   ── Accent swatches ─────────────────────────────────────────────
-  The nav's colour picker sets data-accent on <html> (pink, the
-  default, has no attribute). Like the dark overrides above these are
+  The nav's colour picker sets data-accent on <html> (teal, the
+  default, has no attribute; pink was the default before it). Like the dark overrides above these are
   plain selectors outside @theme, and they come after the dark :root
   block so they win at equal specificity.
 
-  Every light accent is >= 4.5:1 on bg #faf5f6, surface #fff and its
-  own soft (and white on it). Every dark accent is >= 4.5:1 on
-  #131313, #1b1b1b and its own soft (and #131313 text on it).
+  Every light accent is >= 4.5:1 on bg #faf5f6, surface #fff, panel
+  #f3eef0 and its own soft (and white on it). Every dark accent is
+  >= 4.5:1 on #131313, #1b1b1b, #171717 and its own soft (and #131313
+  text on it).
 
   --swatch-* are the picker's own preview dots, so each dot shows the
   colour that swatch would give in the current light / dark mode.
 */
 :root {
-  --swatch-pink: #d71763;
   --swatch-teal: #197664;
+  --swatch-pink: #d71763;
   --swatch-blue: #2459c9;
   --swatch-amber: #a84f06;
   --swatch-purple: #7440d6;
 }
 
-[data-accent="teal"] {
-  --color-accent: #197664;
-  --color-accent-soft: #e0f4ef;
+[data-accent="pink"] {
+  --color-accent: #d71763;
+  --color-accent-soft: #e5ffc3;
 }
 [data-accent="blue"] {
   --color-accent: #2459c9;
@@ -127,16 +135,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --swatch-pink: #eb4888;
     --swatch-teal: #3db19a;
+    --swatch-pink: #eb4888;
     --swatch-blue: #6f9fff;
     --swatch-amber: #f0a03a;
     --swatch-purple: #b490ff;
   }
 
-  [data-accent="teal"] {
-    --color-accent: #3db19a;
-    --color-accent-soft: #0d2621;
+  [data-accent="pink"] {
+    --color-accent: #eb4888;
+    --color-accent-soft: #020202;
   }
   [data-accent="blue"] {
     --color-accent: #6f9fff;
@@ -169,11 +177,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Visible keyboard focus everywhere. */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+/* Visible keyboard focus everywhere. In the base layer so a rounded
+   utility (pills, cards) keeps its own radius for the ring. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
 }
 
 /* Tune the blog-post (prose) styling to the site's tokens. */

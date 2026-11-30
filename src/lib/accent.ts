@@ -1,9 +1,11 @@
 // Accent swatches for the nav's colour picker. The colours themselves live in
 // globals.css ([data-accent="…"] blocks and --swatch-* preview tokens).
 
+// The first entry is the default: it has no data-accent attribute and is
+// never stored, so the base tokens in globals.css apply.
 export const ACCENTS = [
-  { id: "pink", label: "Pink" },
   { id: "teal", label: "Teal" },
+  { id: "pink", label: "Pink" },
   { id: "blue", label: "Blue" },
   { id: "amber", label: "Amber" },
   { id: "purple", label: "Purple" },
@@ -11,7 +13,7 @@ export const ACCENTS = [
 
 export type AccentId = (typeof ACCENTS)[number]["id"];
 
-export const DEFAULT_ACCENT: AccentId = "pink";
+export const DEFAULT_ACCENT: AccentId = "teal";
 export const ACCENT_STORAGE_KEY = "accent";
 
 export function isAccent(v: unknown): v is AccentId {
@@ -20,7 +22,8 @@ export function isAccent(v: unknown): v is AccentId {
 
 /**
  * Runs inline in <head> before first paint, so a saved accent never flashes
- * pink. Pink is the default and has no attribute. Storage may be blocked
+ * teal. Teal is the default and has no attribute; any other stored id
+ * (including "pink", the old default) is applied as data-accent. Storage may be blocked
  * (private mode, disabled cookies), hence the try/catch.
  */
 export const ACCENT_INIT_SCRIPT = `try{var a=localStorage.getItem(${JSON.stringify(

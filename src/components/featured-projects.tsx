@@ -74,8 +74,16 @@ function CtaLink({ cta, variant }: { cta: Cta; variant: "primary" | "secondary" 
 }
 
 function TechPills({ tech }: { tech: string[] }) {
+  const labelId = useId();
   return (
-    <ul aria-label="Built with" className="flex flex-wrap gap-2">
+    <div>
+      <p
+        id={labelId}
+        className="mb-2.5 font-mono text-xs tracking-[0.14em] text-(--color-accent) uppercase"
+      >
+        Built with
+      </p>
+      <ul aria-labelledby={labelId} className="flex flex-wrap gap-2">
       {tech.map((t) => (
         <li
           key={t}
@@ -84,7 +92,8 @@ function TechPills({ tech }: { tech: string[] }) {
           {t}
         </li>
       ))}
-    </ul>
+      </ul>
+    </div>
   );
 }
 
@@ -189,10 +198,16 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                     active ? "opacity-100" : "opacity-0"
                   }`}
                 />
-                <span className="font-mono text-xs text-(--color-muted)">{project.kind}</span>
+                <span
+                  className={`font-mono text-xs transition-colors motion-reduce:transition-none ${
+                    active ? "text-(--color-accent)" : "text-(--color-muted)"
+                  }`}
+                >
+                  {project.kind}
+                </span>
                 <span
                   className={`mt-1 font-serif text-lg font-semibold transition-colors motion-reduce:transition-none ${
-                    active ? "text-(--color-accent)" : "group-hover:text-(--color-accent)"
+                    active ? "" : "group-hover:text-(--color-accent)"
                   }`}
                 >
                   {project.title}
@@ -224,8 +239,10 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                 }`}
               >
                 <div>
-                  <p className="font-mono text-xs text-(--color-muted)">{project.kind}</p>
-                  <h3 className="mt-1 font-serif text-2xl font-semibold text-balance">
+                  <p className="inline-block rounded-md bg-(--color-accent-soft) px-2.5 py-1 font-mono text-[11px] tracking-[0.14em] text-(--color-accent) uppercase">
+                    {project.kind}
+                  </p>
+                  <h3 className="mt-3 font-serif text-2xl font-semibold text-balance">
                     {project.title}
                   </h3>
                 </div>
@@ -272,14 +289,14 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                   className="flex w-full scroll-mt-4 items-start gap-4 rounded-xl px-5 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-accent)"
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="font-mono text-xs font-normal text-(--color-muted)">
-                      {project.kind}
-                    </span>
                     <span
-                      className={`mt-1 font-serif text-lg font-semibold ${
-                        expanded ? "text-(--color-accent)" : ""
+                      className={`font-mono text-xs font-normal ${
+                        expanded ? "text-(--color-accent)" : "text-(--color-muted)"
                       }`}
                     >
+                      {project.kind}
+                    </span>
+                    <span className="mt-1 font-serif text-lg font-semibold">
                       {project.title}
                     </span>
                     <span className="mt-1 text-sm font-normal leading-relaxed text-(--color-muted)">

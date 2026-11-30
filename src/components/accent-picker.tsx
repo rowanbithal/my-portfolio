@@ -136,6 +136,7 @@ export function AccentPicker() {
             className="mb-2 font-mono text-xs whitespace-nowrap text-(--color-muted)"
           >
             Accent: <span className="text-(--color-accent)">{current.label}</span>
+            {current.id === DEFAULT_ACCENT && " (default)"}
           </p>
           <div
             role="radiogroup"
@@ -144,6 +145,7 @@ export function AccentPicker() {
           >
             {ACCENTS.map((a, i) => {
               const checked = a.id === accent;
+              const label = a.id === DEFAULT_ACCENT ? `${a.label} (default)` : a.label;
               return (
                 <button
                   key={a.id}
@@ -153,8 +155,8 @@ export function AccentPicker() {
                   type="button"
                   role="radio"
                   aria-checked={checked}
-                  aria-label={`${a.label} accent`}
-                  title={a.label}
+                  aria-label={`${label} accent`}
+                  title={label}
                   tabIndex={checked ? 0 : -1}
                   onClick={() => {
                     applyAccent(a.id);
@@ -188,6 +190,9 @@ export function AccentPicker() {
               );
             })}
           </div>
+          <p aria-hidden className="mt-2 font-mono text-[11px] whitespace-nowrap text-(--color-muted)">
+            {ACCENTS[0].label} is the default
+          </p>
         </div>
       )}
     </div>

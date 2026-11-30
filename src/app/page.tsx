@@ -2,6 +2,8 @@ import Link from "next/link";
 import { projects } from "@/data/projects";
 import { FeaturedProjects } from "@/components/featured-projects";
 import { getAllPosts, formatDate } from "@/lib/posts";
+import { CardAction, Eyebrow, Icon } from "@/components/ui";
+import { PixelGrid } from "@/components/pixel-grid";
 
 const D = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons";
 
@@ -21,7 +23,7 @@ function GradientOverlay() {
       className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       style={{
         background:
-          "radial-gradient(ellipse at 100% 100%, rgba(14, 165, 233, 0.18) 0%, transparent 65%)",
+          "radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--color-accent) 16%, transparent) 0%, transparent 65%)",
       }}
     />
   );
@@ -59,29 +61,38 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-16">
       {/* Hero */}
-      <section className="pt-4">
-        <p className="font-mono text-sm text-(--color-blue)">Hi, I am a</p>
-        <h1 className="mt-2 font-serif text-2xl font-semibold tracking-tight sm:text-4xl">
-          Software Engineer at Accenture
-        </h1>
-        <p className="mt-4 max-w-prose text-lg leading-relaxed text-(--color-muted)">
-          working in Data &amp; AI for financial services. I graduated from the{" "}
-          <span className="text-(--color-ink)">University of Birmingham</span>{" "}
-          with First-Class Honours in Computer Science, and I build full-stack
-          systems and cloud infrastructure.
-        </p>
+      <section className="pt-4 md:grid md:grid-cols-[minmax(0,1fr)_9rem] md:items-center md:gap-12">
+        <div>
+          <Eyebrow>Hi, I am a</Eyebrow>
+          <h1 className="mt-3 font-serif text-2xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-[1.15]">
+            Software Engineer{" "}
+            <span className="whitespace-nowrap text-(--color-accent)">at Accenture</span>
+          </h1>
+          <p className="mt-4 max-w-prose text-lg leading-relaxed text-(--color-muted)">
+            working in Data &amp; AI for financial services. I graduated from the{" "}
+            <span className="text-(--color-ink)">University of Birmingham</span>{" "}
+            with First-Class Honours in Computer Science, and I build full-stack
+            systems and cloud infrastructure.
+          </p>
+        </div>
+        <PixelGrid cols={9} rows={9} className="hidden md:grid" />
       </section>
 
-      {/* Bento navigation grid */}
-      <section>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      {/* Bento navigation grid, on a light panel band */}
+      <section className="-mx-3 rounded-2xl border border-line bg-(--color-panel) p-3 sm:mx-0 sm:p-5">
+        <p className="mb-4 px-1 text-sm leading-relaxed text-(--color-muted) sm:mb-5">
+          <strong className="font-semibold text-(--color-ink)">Have a look around.</strong>{" "}
+          Who I am, the tools I use, what I&apos;ve built and what I&apos;m writing.
+        </p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           {/* About Me — 2 cols wide */}
           <Link
             href="/about"
-            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6 sm:col-span-2"
+            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none sm:col-span-2"
           >
             <GradientOverlay />
             <div>
+              <Icon name="user" className="mb-3 h-6 w-6 text-(--color-accent)" />
               <p className="font-mono text-xs text-(--color-muted)">
                 Get to know me
               </p>
@@ -94,18 +105,19 @@ export default function Home() {
                 at home in backend systems, CI/CD, and cloud infrastructure.
               </p>
             </div>
-            <span className="mt-4 font-mono text-xs text-(--color-accent)">
-              Read more →
+            <span className="mt-4">
+              <CardAction>Read more</CardAction>
             </span>
           </Link>
 
           {/* Toolbox */}
           <Link
             href="/toolbox"
-            className="group relative col-span-1 flex min-h-44 flex-col overflow-hidden rounded-xl border border-line bg-surface p-6"
+            className="group relative col-span-1 flex min-h-44 flex-col overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none"
           >
             <GradientOverlay />
             <div>
+              <Icon name="wrench" className="mb-3 h-6 w-6 text-(--color-accent)" />
               <p className="font-mono text-xs text-(--color-muted)">
                 What I use & Software I am inspired by
               </p>
@@ -136,10 +148,11 @@ export default function Home() {
           {/* Projects */}
           <Link
             href="/projects"
-            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6"
+            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none"
           >
             <GradientOverlay />
             <div>
+              <Icon name="rocket" className="mb-3 h-6 w-6 text-(--color-accent)" />
               <p className="font-mono text-xs text-(--color-muted)">
                 What I&apos;ve built
               </p>
@@ -150,18 +163,19 @@ export default function Home() {
                 Full-stack systems, ML models, and cloud infrastructure.
               </p>
             </div>
-            <span className="mt-4 font-mono text-xs text-(--color-accent)">
-              View projects →
+            <span className="mt-4">
+              <CardAction>View projects</CardAction>
             </span>
           </Link>
 
           {/* Writings — 2 cols wide */}
           <Link
             href="/blog"
-            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6 sm:col-span-2"
+            className="group relative col-span-1 flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none sm:col-span-2"
           >
             <GradientOverlay />
             <div>
+              <Icon name="newspaper" className="mb-3 h-6 w-6 text-(--color-accent)" />
               <p className="font-mono text-xs text-(--color-muted)">
                 My thoughts
               </p>
@@ -172,8 +186,8 @@ export default function Home() {
                 Notes on engineering, tools, my personal life, and anything I&apos;m figuring out.
               </p>
             </div>
-            <span className="mt-4 font-mono text-xs text-(--color-accent)">
-              Read posts →
+            <span className="mt-4">
+              <CardAction>Read posts</CardAction>
             </span>
           </Link>
         </div>

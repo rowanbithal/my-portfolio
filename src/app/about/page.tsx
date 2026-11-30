@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { Timeline } from "@/components/timeline";
 import type { TimelineEntry } from "@/components/timeline";
 
@@ -42,8 +41,6 @@ const timeline: TimelineEntry[] = [
 export default function AboutPage() {
   return (
     <>
-      <ScrollProgress />
-
       <div className="space-y-16 pb-12">
         {/* ── Hero ─────────────────────────────────────────── */}
         <section className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:justify-between sm:gap-8">
