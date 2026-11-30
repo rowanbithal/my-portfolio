@@ -23,7 +23,7 @@ export const projects: Project[] = [
     summary:
       "Reinforcement-learning bots trained with recurrent PPO to survive in my from-scratch multiplayer .io game.",
     description:
-      "Bots that learn to survive in my multiplayer .io game, trained with recurrent PPO from Stable-Baselines3 Contrib on PyTorch: each agent reads a 93-value observation, picks one of 30 discrete actions and carries an LSTM memory between steps. A Gymnasium environment drives eight headless game worlds inside the Node server over a local TCP socket, where each learning bot plays alongside scripted companions and earns a health-and-score reward plus a Random Network Distillation curiosity bonus that pushes it towards unfamiliar states. The game itself is a TypeScript monorepo with an authoritative Node.js and Socket.io server and a framework-free Canvas 2D client.",
+      "Bots that teach themselves to survive in my multiplayer .io game using reinforcement learning. They train across several game worlds at once, rewarded for staying healthy and scoring points, with a curiosity bonus that pushes them to explore. The game itself is built from scratch in TypeScript, with a Node.js server and a Canvas 2D client.",
     tech: [
       "Python",
       "PyTorch",
