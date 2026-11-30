@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { formatDayLabel, hourLabel } from "@/lib/notespace/time";
+import { durationLabel, formatDayLabel, rangeLabel, timeLabel } from "@/lib/notespace/time";
 import type { BookingDTO, MeResponse, Room } from "@/lib/notespace/types";
 import { api, ApiError } from "./api";
+import { dayStates, freeRun, maxSlots, slotStart } from "./availability";
 
-export type PendingSlot = { room: Room; date: string; hour: number };
+/** A pre-selected range from the grid, in minutes since midnight (UK time). */
+export type PendingSlot = { room: Room; date: string; startMin: number; endMin: number };
 
 type Props = {
   slot: PendingSlot | null;
@@ -19,35 +21,44 @@ type Props = {
 
 export function BookingDialog({ slot, me, bookings, onClose, onBooked, onConflict }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [hours, setHours] = useState(1);
+  const [startMin, setStartMin] = useState(slot?.startMin ?? 0);
+  const [length, setLength] = useState(slot ? slot.endMin - slot.startMin : 0);
   const [purpose, setPurpose] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+
+  // Reset the form during render when a new selection arrives, so the dialog
+  // never shows the previous booking's times, even for a frame.
+  const [shownSlot, setShownSlot] = useState(slot);
+  if (slot !== shownSlot) {
+    setShownSlot(slot);
+    if (slot) {
+      setStartMin(slot.startMin);
+      setLength(slot.endMin - slot.startMin);
+      setPurpose("");
+      setErr("");
+    }
+  }
 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (slot && !d.open) {
-      setHours(1);
-      setPurpose("");
-      setErr("");
       d.showModal();
     } else if (!slot && d.open) {
       d.close();
     }
   }, [slot]);
 
-  // Longest booking that fits before the next booking, closing time and the cap.
-  let maxLen = 0;
-  if (slot) {
-    for (let h = slot.hour; h < me.closeHour && maxLen < me.maxHours; h++) {
-      const taken = bookings.some(
-        (b) => b.date === slot.date && b.startHour <= h && b.endHour > h,
-      );
-      if (taken) break;
-      maxLen++;
-    }
-  }
+  // Free start times that day, and the longest booking that fits from the
+  // chosen start before the next booking, closing time and the 3-hour cap.
+  const states = slot ? dayStates(me, bookings, slot.date) : [];
+  const startSlot = slot ? (startMin - me.openMin) / me.slotMin : 0;
+  const maxLen = freeRun(states, startSlot, maxSlots(me)) * me.slotMin;
+  const starts = states.flatMap((st, i) => (st.kind === "free" ? [slotStart(me, i)] : []));
+  const lengths: number[] = [];
+  for (let m = me.minBookingMin; m <= me.maxBookingMin; m += me.slotMin) lengths.push(m);
+  const endMin = startMin + length;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -58,8 +69,8 @@ export function BookingDialog({ slot, me, bookings, onClose, onBooked, onConflic
       const b = await api.book({
         roomId: slot.room.id,
         date: slot.date,
-        startHour: slot.hour,
-        hours,
+        start: timeLabel(startMin),
+        end: timeLabel(endMin),
         purpose,
       });
       onBooked(b);
@@ -84,27 +95,47 @@ export function BookingDialog({ slot, me, bookings, onClose, onBooked, onConflic
           <h2 id="ns-dialog-title" className="font-serif text-lg font-medium">
             Book {slot.room.name}
           </h2>
-          <p className="mt-1 font-mono text-sm text-(--color-muted)">
-            {formatDayLabel(slot.date)}, {hourLabel(slot.hour)}–{hourLabel(slot.hour + hours)}
+          <p className="mt-1 font-mono text-sm text-(--color-muted)" data-testid="ns-dialog-range" aria-live="polite">
+            {formatDayLabel(slot.date)}, {rangeLabel(startMin, endMin)} · {durationLabel(length)}
           </p>
 
-          <fieldset className="mt-5">
+          <label className="mt-5 block">
+            <span className="font-mono text-xs text-(--color-muted)">Start</span>
+            <select
+              value={startMin}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                const fit = freeRun(states, (next - me.openMin) / me.slotMin, maxSlots(me)) * me.slotMin;
+                setStartMin(next);
+                setLength((l) => Math.max(me.minBookingMin, Math.min(l, fit)));
+              }}
+              className="mt-2 w-full rounded-md border border-(--color-line) bg-(--color-bg) px-3 py-2 font-mono text-sm"
+            >
+              {starts.map((m) => (
+                <option key={m} value={m}>
+                  {timeLabel(m)}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <fieldset className="mt-4">
             <legend className="font-mono text-xs text-(--color-muted)">Length</legend>
-            <div className="mt-2 flex gap-2">
-              {Array.from({ length: me.maxHours }, (_, i) => i + 1).map((n) => (
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {lengths.map((m) => (
                 <button
-                  key={n}
+                  key={m}
                   type="button"
-                  disabled={n > maxLen}
-                  aria-pressed={hours === n}
-                  onClick={() => setHours(n)}
-                  className={`flex-1 rounded-md border px-3 py-1.5 font-mono text-sm transition-colors disabled:opacity-35 ${
-                    hours === n
+                  disabled={m > maxLen}
+                  aria-pressed={length === m}
+                  onClick={() => setLength(m)}
+                  className={`rounded-md border px-2 py-1.5 font-mono text-sm transition-colors disabled:opacity-35 ${
+                    length === m
                       ? "border-(--color-accent) bg-(--color-accent) text-white"
                       : "border-(--color-line) enabled:hover:border-(--color-accent)"
                   }`}
                 >
-                  {n}h
+                  {durationLabel(m)}
                 </button>
               ))}
             </div>
@@ -137,7 +168,7 @@ export function BookingDialog({ slot, me, bookings, onClose, onBooked, onConflic
             </button>
             <button
               type="submit"
-              disabled={busy || maxLen === 0}
+              disabled={busy || maxLen === 0 || length > maxLen}
               className="rounded-md bg-(--color-accent) px-4 py-2 font-bold text-white transition-opacity disabled:opacity-50"
             >
               {busy ? "Booking…" : "Confirm booking"}

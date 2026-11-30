@@ -4,9 +4,14 @@
 // to use in the browser.
 
 export const TZ = "Europe/London";
-export const OPEN_HOUR = 8; // 08:00
-export const CLOSE_HOUR = 22; // 22:00, last slot starts 21:00
-export const MAX_HOURS = 3; // longest single booking
+// Times of day are minutes since local midnight (e.g. 570 = 09:30).
+export const OPEN_HOUR = 9; // 09:00
+export const CLOSE_HOUR = 18; // 18:00, last slot starts 17:30
+export const OPEN_MIN = OPEN_HOUR * 60;
+export const CLOSE_MIN = CLOSE_HOUR * 60;
+export const SLOT_MIN = 30; // grid granularity; bookings start/end on :00 or :30
+export const MIN_BOOKING_MIN = 30; // shortest single booking
+export const MAX_BOOKING_MIN = 180; // longest single booking (3 hours)
 export const HORIZON_DAYS = 14; // bookable days, including today
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -59,6 +64,30 @@ export function hourLabel(h: number): string {
   return `${String(h).padStart(2, "0")}:00`;
 }
 
+/** Minutes since midnight -> "HH:MM". */
+export function timeLabel(min: number): string {
+  return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+}
+
+/** "HH:MM" -> minutes since midnight, or null if malformed. */
+export function parseTime(s: unknown): number | null {
+  if (typeof s !== "string") return null;
+  const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(s);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+
+/** 90 -> "1h 30m", 120 -> "2h", 30 -> "30m". */
+export function durationLabel(min: number): string {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return [h ? `${h}h` : "", m ? `${m}m` : ""].filter(Boolean).join(" ") || "0m";
+}
+
+/** "10:00–11:30" */
+export function rangeLabel(startMin: number, endMin: number): string {
+  return `${timeLabel(startMin)}–${timeLabel(endMin)}`;
+}
+
 // ── Timezone-aware (server) helpers ────────────────────────────────
 
 const partsFmt = new Intl.DateTimeFormat("en-GB", {
@@ -85,10 +114,10 @@ export function londonToday(now = new Date()): string {
   return londonParts(now).date;
 }
 
-/** Converts a Europe/London wall-clock date + hour into a UTC instant. */
-export function londonToUtc(date: string, hour: number): Date {
+/** Converts a Europe/London wall-clock date + minutes since midnight into a UTC instant. */
+export function londonToUtc(date: string, minutes: number): Date {
   const [y, m, d] = date.split("-").map(Number);
-  const guess = Date.UTC(y, m - 1, d, hour);
+  const guess = Date.UTC(y, m - 1, d, 0, minutes);
   const offsetAt = (t: number) => {
     const p = londonParts(new Date(t));
     const [py, pm, pd] = p.date.split("-").map(Number);

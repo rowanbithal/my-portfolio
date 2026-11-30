@@ -2,11 +2,13 @@ import { getDemoUser } from "@/lib/notespace/identity";
 import { error, json } from "@/lib/notespace/service";
 import { getStore } from "@/lib/notespace/store";
 import {
-  CLOSE_HOUR,
+  CLOSE_MIN,
   HORIZON_DAYS,
   londonParts,
-  MAX_HOURS,
-  OPEN_HOUR,
+  MAX_BOOKING_MIN,
+  MIN_BOOKING_MIN,
+  OPEN_MIN,
+  SLOT_MIN,
 } from "@/lib/notespace/time";
 import type { MeResponse } from "@/lib/notespace/types";
 
@@ -18,10 +20,12 @@ export async function GET() {
       user: { name: user.name },
       mode: store.mode,
       today: now.date,
-      nowHour: now.hour,
-      openHour: OPEN_HOUR,
-      closeHour: CLOSE_HOUR,
-      maxHours: MAX_HOURS,
+      nowMin: now.hour * 60 + now.minute,
+      openMin: OPEN_MIN,
+      closeMin: CLOSE_MIN,
+      slotMin: SLOT_MIN,
+      minBookingMin: MIN_BOOKING_MIN,
+      maxBookingMin: MAX_BOOKING_MIN,
       horizonDays: HORIZON_DAYS,
     };
     return json(body);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { addDays, formatDayLabel, hourLabel, mondayOf } from "@/lib/notespace/time";
+import { addDays, formatDayLabel, mondayOf, rangeLabel, timeLabel } from "@/lib/notespace/time";
 import type { BookingDTO, MeResponse, Room, StatsResponse } from "@/lib/notespace/types";
 import { api } from "./api";
 import { BookingDialog, type PendingSlot } from "./booking-dialog";
@@ -212,11 +212,12 @@ export function NoteSpaceApp() {
           </div>
 
           <WeekGrid
+            key={`${roomId}:${weekStart}`}
             me={me}
             room={room}
             weekStart={weekStart}
             bookings={roomWeek}
-            onPick={(date, hour) => setPending({ room, date, hour })}
+            onPick={(date, startMin, endMin) => setPending({ room, date, startMin, endMin })}
           />
 
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-(--color-muted)">
@@ -226,8 +227,9 @@ export function NoteSpaceApp() {
             <Legend className="ns-hatch border border-(--color-line)" label="Unavailable" />
           </ul>
           <p className="mt-2 font-mono text-xs text-(--color-muted)">
-            Open {hourLabel(me.openHour)}–{hourLabel(me.closeHour)} (UK time). Up to{" "}
-            {me.maxHours} hours per booking, {me.horizonDays} days ahead.
+            Open {timeLabel(me.openMin)}–{timeLabel(me.closeMin)} (UK time) in {me.slotMin}-minute
+            slots. Bookings are {me.minBookingMin} minutes to {me.maxBookingMin / 60} hours long,
+            up to {me.horizonDays} days ahead.
           </p>
         </div>
       )}
@@ -269,7 +271,7 @@ export function NoteSpaceApp() {
         onBooked={async (b) => {
           setPending(null);
           setNotice(
-            `Booked ${rooms.find((r) => r.id === b.roomId)?.name}, ${formatDayLabel(b.date)} ${hourLabel(b.startHour)}–${hourLabel(b.endHour)}.`,
+            `Booked ${rooms.find((r) => r.id === b.roomId)?.name}, ${formatDayLabel(b.date)} ${rangeLabel(b.startMin, b.endMin)}.`,
           );
           await refreshAll();
         }}

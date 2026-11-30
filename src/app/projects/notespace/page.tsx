@@ -22,7 +22,7 @@ export default function NoteSpacePage() {
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight">NoteSpace</h1>
       <p className="mt-3 max-w-prose text-(--color-muted)">
         A working rebuild of the room booking system my team built for the University of
-        Birmingham&apos;s Music Department. Pick a room, click a free slot to book it, and
+        Birmingham&apos;s Music Department. Pick a room, click a free half-hour slot or drag down the day to choose a longer booking, and
         check the stats tab to see how busy the rooms are. Overlapping bookings are
         rejected by the database itself.
       </p>

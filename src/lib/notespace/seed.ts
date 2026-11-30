@@ -1,11 +1,13 @@
 import { ROOMS } from "./rooms";
 import {
   addDays,
-  CLOSE_HOUR,
+  CLOSE_MIN,
   HORIZON_DAYS,
   londonToday,
   londonToUtc,
-  OPEN_HOUR,
+  MAX_BOOKING_MIN,
+  OPEN_MIN,
+  SLOT_MIN,
   weekdayIndex,
 } from "./time";
 import type { NewBooking } from "./store";
@@ -50,13 +52,42 @@ const PURPOSES: Record<string, string[]> = {
   "practice-pod": ["Quiet practice", "Composition", "Theory homework"],
 };
 
-/** Relative demand by hour: quiet mornings, busy lunch and evenings. */
-function demand(hour: number, weekend: boolean): number {
-  const base =
-    hour < 10 ? 0.12 : hour < 12 ? 0.22 : hour < 14 ? 0.32 : hour < 17 ? 0.26 : hour < 20 ? 0.45 : 0.25;
+/**
+ * Chance that a booking starts in a given free 30-minute slot: quiet first
+ * thing, busy late morning and after lunch, tailing off before closing.
+ */
+function demand(min: number, weekend: boolean): number {
+  const h = min / 60;
+  const base = h < 10 ? 0.1 : h < 12 ? 0.2 : h < 13 ? 0.14 : h < 16 ? 0.24 : h < 17 ? 0.2 : 0.12;
   return weekend ? base * 0.6 : base;
 }
 
+/** Booking lengths in minutes with rough weights: mostly 1h, some 30m to 3h. */
+const LENGTHS: [number, number][] = [
+  [30, 0.18],
+  [60, 0.32],
+  [90, 0.2],
+  [120, 0.16],
+  [150, 0.06],
+  [180, 0.08],
+];
+
+function pickLength(r: number): number {
+  for (const [len, w] of LENGTHS) {
+    if (r < w) return len;
+    r -= w;
+  }
+  return 60;
+}
+
+const hhmm = (min: number) =>
+  `${String(Math.floor(min / 60)).padStart(2, "0")}${String(min % 60).padStart(2, "0")}`;
+
+/**
+ * Every generated booking lies within opening hours (09:00-18:00 UK), starts
+ * and ends on :00 or :30, and is 30 minutes to 3 hours long, matching the
+ * rules in service.ts and the CHECK constraints in schema.sql.
+ */
 export function generateSeedBookings(now = new Date()): NewBooking[] {
   const today = londonToday(now);
   const out: NewBooking[] = [];
@@ -66,28 +97,28 @@ export function generateSeedBookings(now = new Date()): NewBooking[] {
     for (const room of ROOMS) {
       const rand = mulberry32(hash(`${date}:${room.id}`));
       const purposes = PURPOSES[room.id] ?? ["Practice"];
-      let hour = OPEN_HOUR;
-      while (hour < CLOSE_HOUR) {
-        if (rand() < demand(hour, weekend)) {
-          const length = Math.min(rand() < 0.55 ? 1 : 2, CLOSE_HOUR - hour);
-          const start = londonToUtc(date, hour);
+      let min = OPEN_MIN;
+      while (min < CLOSE_MIN) {
+        if (rand() < demand(min, weekend)) {
+          const length = Math.min(pickLength(rand()), CLOSE_MIN - min, MAX_BOOKING_MIN);
+          const start = londonToUtc(date, min);
           const person = SEED_PEOPLE[Math.floor(rand() * SEED_PEOPLE.length)];
           const purpose = purposes[Math.floor(rand() * purposes.length)];
           if (start > now) {
             out.push({
-              id: `seed-${date}-${room.id}-${hour}`,
+              id: `seed-${date}-${room.id}-${hhmm(min)}`,
               roomId: room.id,
               userId: `seed:${person}`,
               userName: person,
               purpose,
               startsAt: start,
-              endsAt: londonToUtc(date, hour + length),
+              endsAt: londonToUtc(date, min + length),
               isSeed: true,
             });
           }
-          hour += length;
+          min += length;
         } else {
-          hour += 1;
+          min += SLOT_MIN;
         }
       }
     }

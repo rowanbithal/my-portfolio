@@ -36,17 +36,60 @@ serverless bundle. If you edit one, update the other.
 
 Overlaps are rejected by the database itself, via an exclusion constraint on
 `(room_id, tstzrange(starts_at, ends_at))`. If two requests race for the same
-slot, one gets a 201 and the other a 409. Check constraints also enforce
-`ends_at > starts_at` and a length of at most 3 hours.
+slot, one gets a 201 and the other a 409. Check constraints also enforce the
+booking rules below at the database level: `ends_at > starts_at`, a length of
+30 minutes to 3 hours, start and end within 09:00–18:00 Europe/London on the
+same day, and both on `:00` or `:30` with no seconds.
+
+Upgrading a database created before the 09:00–18:00 / 30-minute rules: the
+`DO $$ … $$` block at the end of `schema.sql` runs once (when the
+`notespace_bookings_hours` constraint is missing). It deletes the old seed
+rows (the app regenerates them) and adds the new constraints as `NOT VALID`,
+so old visitor bookings are kept but every new row is checked.
 
 ## Booking rules (server-side, `service.ts`)
 
-- Opening hours are 08:00 to 22:00 Europe/London, in whole-hour slots
-- Bookings are 1 to 3 hours long
+- Opening hours are 09:00 to 18:00 Europe/London, in 30-minute slots
+  (18 per day; the last is 17:30–18:00)
+- Bookings start and end on `:00` or `:30`, and are 30 minutes to 3 hours long
+- `POST /api/notespace/bookings` takes
+  `{ roomId, date: "YYYY-MM-DD", start: "HH:MM", end: "HH:MM", purpose? }`
+  (UK wall-clock times). Booking DTOs carry `startMin` / `endMin` (minutes
+  since midnight, UK time)
 - No bookings in the past, and none more than 14 days ahead
 - The room must exist, and the purpose can be at most 60 characters
 - Per demo user: at most 6 upcoming bookings and 10 created per hour. Per IP:
   30 per hour (best effort, in-memory)
+
+## Booking UI (week grid)
+
+The grid shows 09:00–18:00 in 30-minute cells. To book:
+
+- **Mouse / pen**: press on a free cell and drag up or down the same day; a
+  highlighted preview shows the range and length (e.g. `10:00–11:30 · 1h 30m`).
+  The selection stops at the first booked or past cell and at 3 hours.
+  Releasing opens the booking dialog pre-filled with that range; releasing
+  outside the grid, or pressing Esc, cancels. A plain click books 30 minutes.
+- **Touch**: the grid keeps normal scrolling (`touch-action: manipulation`),
+  so swiping anywhere scrolls the page or the grid sideways. A quick tap
+  books 30 minutes. To drag-select, press and hold a free cell for about
+  350 ms (a short vibration on Android); from then on a non-passive
+  `touchmove` listener stops the page scrolling and the drag extends the
+  selection. Moving before the long press completes is treated as a scroll.
+- **Keyboard**: the grid has one tab stop; arrow keys move between free
+  cells, Shift+↑/↓ extends or shrinks the selection, Enter or Space opens the
+  dialog, Esc clears the selection.
+
+The dialog lets you change the start time and pick a length from 30 minutes
+to 3 hours in 30-minute steps (lengths that would hit another booking or
+closing time are disabled). `availability.ts` holds the slot maths shared by
+the grid and the dialog.
+
+## Stats
+
+Utilisation is booked time within opening hours divided by
+`9 hours × 14 days` per room. "Busiest times" has one bar per 30-minute slot
+(09:00 … 17:30): the share of room-days booked in that half hour.
 
 ## Demo identity
 
@@ -56,7 +99,9 @@ user ids, only a `mine` flag, and users can cancel only their own bookings.
 
 ## Seed and reset
 
-`seed.ts` generates bookings deterministically from today forward 14 days.
+`seed.ts` generates bookings deterministically from today forward 14 days,
+all inside 09:00–18:00 on 30-minute boundaries, with a mix of lengths from
+30 minutes to 3 hours (mostly 1 hour) and roughly 35% utilisation.
 Each (date, room) pair always produces the same ids, and inserts use
 `ON CONFLICT DO NOTHING`, so re-seeding is idempotent and never displaces
 visitor bookings.
