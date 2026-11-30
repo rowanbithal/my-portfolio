@@ -21,10 +21,40 @@ decoration. They are all set in the site's own fonts and tokens.
 ## Colour
 
 Tokens live in `src/app/globals.css`. Light values are in `@theme`. Dark
-values override the same variables on a plain `:root` inside
-`@media (prefers-color-scheme: dark)`. Don't nest `@theme` in a media query:
-Tailwind v4 merges every `@theme` block, so dark values would leak into
-light mode.
+values override the same variables on plain selectors outside `@theme`.
+Don't nest `@theme` in a media query: Tailwind v4 merges every `@theme`
+block, so dark values would leak into light mode.
+
+### Light / dark (the theme rule)
+
+The page follows the system (`prefers-color-scheme`) until the visitor
+uses the nav's theme toggle, which sets `data-theme="light"` or `"dark"` on
+`<html>` and saves it in `localStorage` under `theme` (no key = follow the
+system). The rule everywhere is:
+
+> **Dark** when `html[data-theme="dark"]`, **or** when the system is dark
+> and `data-theme` isn't `"light"`. Otherwise light.
+
+So every dark block in `globals.css` comes as a pair with identical
+contents: `:root[data-theme="dark"] { … }` and
+`@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { … } }`.
+That goes for the base tokens, the `--swatch-*` dots and each dark
+`[data-accent=…]` block (written `:root[data-theme="dark"][data-accent="pink"]`
+and so on, so they outrank both the light accent blocks and the dark base).
+`color-scheme` follows the same rule.
+
+- Tailwind `dark:` utilities use the same rule through
+  `@custom-variant dark` in `globals.css`; write `dark:` as usual.
+- In JS, never read `matchMedia("(prefers-color-scheme: dark)")` directly.
+  Use `useResolvedTheme()` from `src/components/theme-toggle.tsx` (or
+  `readResolvedTheme()` / `subscribeTheme()` from `src/lib/theme.ts`).
+- No flash: the inline script in `<head>` (`THEME_INIT_SCRIPT` +
+  `ACCENT_INIT_SCRIPT`, `src/app/layout.tsx`) sets `data-theme` and
+  `data-accent` before first paint.
+- The MarketRoom demo (same origin) reads the same `theme` key: while its
+  own in-app setting is "System" it follows the site's forced theme, live
+  via the `storage` event. An explicit in-app choice wins. The phone frame
+  around it uses `dark:` classes, so it follows too.
 
 Use them as `bg-(--color-surface)`, `text-(--color-muted)` and so on. The
 theme also generates short names (`bg-surface`, `border-line`,
@@ -268,8 +298,23 @@ off under `prefers-reduced-motion`.
 
 ### Nav
 
-`src/components/nav.tsx`: the site name at the left; mono text links and the
-accent picker at the right.
+`src/components/nav.tsx`: the site name at the left; mono text links, the
+theme toggle and the accent picker at the right.
+- Sticky: the header is a full-width band, `sticky top-0 z-40` with an opaque
+  `bg-(--color-bg)`; its contents share the `max-w-4xl px-6` column. Once the
+  page scrolls, an inset 1px `--color-line` shadow runs the hairline edge to
+  edge. z-40 is above page content (NoteSpace's sticky bar is z-30) and
+  below modal `<dialog>`s, which use the top layer. A page element with its
+  own z-index above 40 must sit in an `isolate` stacking context
+  (the timeline does).
+- `--header-h` on `<html>` is the header's height (77px from `sm`, 70px on
+  phones, kept exact by a ResizeObserver in the nav). Use it for anything
+  sticky further down (`top-(--header-h)`, or
+  `top-[calc(var(--header-h)+1rem)]`). `html` has
+  `scroll-padding-top: var(--header-h)`, so anchors and `scrollIntoView`
+  land below the header.
+- Phones: the name wraps onto two `leading-tight` lines and the padding is
+  `py-3` (`sm:py-6` from 640px), so the header stays at 70px.
 - Rest: `text-(--color-muted)`, hover `text-(--color-accent)`.
 - Current section: `aria-current="page"` and a soft accent pill
   (`bg-(--color-accent-soft) text-(--color-accent) rounded-full`). Its
@@ -277,9 +322,16 @@ accent picker at the right.
   (`-mx-1.5 px-1.5 sm:-mx-2 sm:px-2`), so the links never shift. A section
   counts as current for its sub-pages too (`/projects/notespace` → Projects).
 - Reading progress: `ScrollProgress` is rendered once in the nav. It is a 2px
-  accent line fixed to the top of the viewport, scaled with
+  accent line along the sticky header's bottom edge, scaled with
   `transform: scaleX()` in a `requestAnimationFrame`. Don't add another one
   on a page.
+- Theme toggle (`src/components/theme-toggle.tsx`): a two-state light / dark
+  switch, the same circle as the accent picker button (`h-6 w-6`,
+  `sm:h-7 sm:w-7`, `rounded-full border border-(--color-line)`). The icon is
+  the theme a click switches to (moon in light mode, sun in dark), a 1.75
+  stroke outline in `currentColor`, and the `aria-label` says it: "Switch to
+  dark mode". While a theme is forced, the accent picker's popover shows
+  "Use system setting", the way back to following the system.
 
 ### Pixel grid
 

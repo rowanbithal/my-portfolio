@@ -152,7 +152,12 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
     window.setTimeout(
       () => {
         const el = headerRefs.current[i];
-        if (el && el.getBoundingClientRect().top < 0) {
+        // "Out of view" means under the sticky site header, not just above
+        // the window. scrollIntoView then lands it below the header too
+        // (scroll-padding-top on <html> plus this button's scroll-mt-4).
+        const headerH =
+          parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 0;
+        if (el && el.getBoundingClientRect().top < headerH) {
           el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
         }
       },

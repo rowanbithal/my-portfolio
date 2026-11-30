@@ -389,7 +389,7 @@ export function WeekGrid({ me, room, weekStart, bookings, onPick }: Props) {
       <p
         aria-live="polite"
         data-testid="ns-selection-status"
-        className={`sticky top-0 z-30 -mx-1 truncate rounded-md px-3 py-2 font-mono text-xs ${
+        className={`sticky top-(--header-h) z-30 -mx-1 truncate rounded-md px-3 py-2 font-mono text-xs ${
           sel
             ? outside
               ? "bg-(--color-line) text-(--color-ink)"

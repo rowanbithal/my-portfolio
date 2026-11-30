@@ -8,6 +8,8 @@ import {
   isAccent,
   type AccentId,
 } from "@/lib/accent";
+import { applyTheme } from "@/lib/theme";
+import { useThemePreference } from "@/components/theme-toggle";
 
 // The source of truth is the data-accent attribute on <html>, which the
 // inline script in layout.tsx sets before paint. This store just reads it
@@ -56,6 +58,7 @@ export function AccentPicker() {
   const radioRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const popId = useId();
   const current = ACCENTS.find((a) => a.id === accent) ?? ACCENTS[0];
+  const themePref = useThemePreference();
 
   // On open, move focus to the selected swatch.
   useEffect(() => {
@@ -193,6 +196,24 @@ export function AccentPicker() {
           <p aria-hidden className="mt-2 font-mono text-[11px] whitespace-nowrap text-(--color-muted)">
             {ACCENTS[0].label} is the default
           </p>
+          {/* The theme toggle only flips light / dark; this is the way back
+              to following the system, shown while a theme is forced. */}
+          {themePref !== "system" && (
+            <p className="mt-2 border-t border-(--color-line) pt-2 font-mono text-[11px] whitespace-nowrap text-(--color-muted)">
+              {themePref === "dark" ? "Dark" : "Light"} mode is on.{" "}
+              <button
+                type="button"
+                data-theme-system
+                onClick={() => {
+                  applyTheme("system");
+                  close();
+                }}
+                className="text-(--color-accent) underline-offset-2 hover:underline"
+              >
+                Use system setting
+              </button>
+            </p>
+          )}
         </div>
       )}
     </div>

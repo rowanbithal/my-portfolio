@@ -56,7 +56,8 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
 
   return (
     <>
-    <div className="relative" ref={containerRef}>
+    {/* isolate: the ball's z-50 stays inside the timeline, under the sticky header. */}
+    <div className="relative isolate" ref={containerRef}>
       {/* Accent gradient above ball — fades from transparent to the accent at ball center */}
       <div
         aria-hidden

@@ -47,8 +47,8 @@ function topColour(doc: Document): string | null {
  *
  * The phone's column is `position: sticky`, so its own rect follows the
  * scroll: after a client-side navigation from a scrolled page, the new page
- * mounts while the window is still scrolled, the column is stuck at
- * `top-4`, and `rect.top + scrollY` comes out hundreds of pixels too low
+ * mounts while the window is still scrolled, the column is stuck just below
+ * the sticky site header, and `rect.top + scrollY` comes out hundreds of pixels too low
  * (shrinking the phone to its minimum). So measure from the nearest
  * ancestor that isn't sticky, plus the element's offset inside the sticky
  * part (which doesn't change while it's stuck).
@@ -96,7 +96,9 @@ export function PhoneDemo({ src }: { src: string }) {
       const width = slot?.parentElement?.clientWidth ?? DEVICE_W;
       // Beside the write-up (md and up) the phone sits at the top of the page,
       // so fit it between its own top edge and the bottom of the window: the
-      // whole phone is visible on load. Stacked (narrower) layouts just fit it
+      // whole phone is visible on load. Its top edge already includes the
+      // sticky site header (in flow above <main>), and once stuck the column
+      // sits higher (header + 1rem), so it stays fully visible. Stacked (narrower) layouts just fit it
       // to the window height.
       let available = window.innerHeight - 2 * EDGE;
       if (slot && window.matchMedia(SIDE_BY_SIDE_QUERY).matches) {

@@ -66,18 +66,57 @@
   --color-blue: #0275b0;
 }
 
+/*
+  ── Light / dark ────────────────────────────────────────────────
+  Dark applies when <html data-theme="dark"> (forced by the nav toggle),
+  or when the system is dark and the page isn't forced light
+  (no data-theme means "follow the system"). Each dark block below comes
+  in that pair: `:root[data-theme="dark"]` and, inside the media query,
+  `:root:not([data-theme="light"])`. Keep the two copies identical.
+
+  The overrides sit on plain selectors outside @theme. (Nesting @theme
+  inside @media does not work in Tailwind v4: the build merges every
+  @theme block into one, so the dark values silently replaced the light
+  ones for everyone.)
+
+  Tailwind `dark:` utilities follow the same rule (see @custom-variant).
+*/
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 :root {
   color-scheme: light dark;
 }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
 
-/*
-  Dark mode overrides the same variables on a plain :root, outside
-  @theme. (Nesting @theme inside @media does not work in Tailwind v4:
-  the build merges every @theme block into one, so the dark values
-  silently replaced the light ones for everyone.)
-*/
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #131313;
+  --color-surface: #1B1B1B;
+  --color-ink: #faf5f6;
+  --color-muted: #9a9a9a;
+  --color-line: #3a3636;
+  --color-panel: #171717;
+  --color-faint: #262323;
+  --color-accent: #3db19a;
+  --color-accent-soft: #0d2621;
+  --color-on-accent: #131313;
+  --color-green: #91FF91;
+  --color-blue: #90D5FF;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --color-bg: #131313;
     --color-surface: #1B1B1B;
     --color-ink: #faf5f6;
@@ -96,9 +135,10 @@
 /*
   ── Accent swatches ─────────────────────────────────────────────
   The nav's colour picker sets data-accent on <html> (teal, the
-  default, has no attribute; pink was the default before it). Like the dark overrides above these are
-  plain selectors outside @theme, and they come after the dark :root
-  block so they win at equal specificity.
+  default, has no attribute; pink was the default before it). Like the
+  dark overrides above these are plain selectors outside @theme. The
+  dark accent blocks add [data-accent] to the dark selectors, so they
+  outrank both the light accent blocks and the dark base tokens.
 
   Every light accent is >= 4.5:1 on bg #faf5f6, surface #fff, panel
   #f3eef0 and its own soft (and white on it). Every dark accent is
@@ -116,48 +156,95 @@
   --swatch-purple: #7440d6;
 }
 
-[data-accent="pink"] {
+:root[data-accent="pink"] {
   --color-accent: #d71763;
   --color-accent-soft: #e5ffc3;
 }
-[data-accent="blue"] {
+:root[data-accent="blue"] {
   --color-accent: #2459c9;
   --color-accent-soft: #e4ecfc;
 }
-[data-accent="amber"] {
+:root[data-accent="amber"] {
   --color-accent: #a84f06;
   --color-accent-soft: #fdf0dc;
 }
-[data-accent="purple"] {
+:root[data-accent="purple"] {
   --color-accent: #7440d6;
   --color-accent-soft: #efe7fd;
 }
 
+:root[data-theme="dark"] {
+  --swatch-teal: #3db19a;
+  --swatch-pink: #eb4888;
+  --swatch-blue: #6f9fff;
+  --swatch-amber: #f0a03a;
+  --swatch-purple: #b490ff;
+}
+:root[data-theme="dark"][data-accent="pink"] {
+  --color-accent: #eb4888;
+  --color-accent-soft: #020202;
+}
+:root[data-theme="dark"][data-accent="blue"] {
+  --color-accent: #6f9fff;
+  --color-accent-soft: #0f1a33;
+}
+:root[data-theme="dark"][data-accent="amber"] {
+  --color-accent: #f0a03a;
+  --color-accent-soft: #2a1a06;
+}
+:root[data-theme="dark"][data-accent="purple"] {
+  --color-accent: #b490ff;
+  --color-accent-soft: #1f1533;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --swatch-teal: #3db19a;
     --swatch-pink: #eb4888;
     --swatch-blue: #6f9fff;
     --swatch-amber: #f0a03a;
     --swatch-purple: #b490ff;
   }
-
-  [data-accent="pink"] {
+  :root:not([data-theme="light"])[data-accent="pink"] {
     --color-accent: #eb4888;
     --color-accent-soft: #020202;
   }
-  [data-accent="blue"] {
+  :root:not([data-theme="light"])[data-accent="blue"] {
     --color-accent: #6f9fff;
     --color-accent-soft: #0f1a33;
   }
-  [data-accent="amber"] {
+  :root:not([data-theme="light"])[data-accent="amber"] {
     --color-accent: #f0a03a;
     --color-accent-soft: #2a1a06;
   }
-  [data-accent="purple"] {
+  :root:not([data-theme="light"])[data-accent="purple"] {
     --color-accent: #b490ff;
     --color-accent-soft: #1f1533;
   }
+}
+
+/*
+  ── Sticky header ───────────────────────────────────────────────
+  --header-h is the sticky site header's height (nav.tsx keeps it exact
+  with a ResizeObserver; these are the first-paint values). Anchors and
+  scrollIntoView land below the header, and sticky elements further down
+  the page stick at var(--header-h) instead of 0.
+*/
+:root {
+  --header-h: 70px;
+  scroll-padding-top: var(--header-h);
+}
+@media (min-width: 640px) {
+  :root {
+    --header-h: 77px;
+  }
+}
+/* After a client-side navigation from a scrolled page, Next scrolls the new
+   page's first element into view, which (with the padding above) would put
+   it flush under the header. This margin matches <main>'s py-12, so the page
+   lands at the very top instead. */
+main > :first-child {
+  scroll-margin-top: 3rem;
 }
 
 html {

@@ -8,8 +8,9 @@
 // - Web: NativeWind's `dark:` classes only apply when <html> has the `dark`
 //   class, and its "system" value leaves the class off (so the page stays
 //   light while hooks report dark). So on web the preference is always resolved
-//   to an explicit "light" or "dark" here, from prefers-color-scheme when the
-//   preference is "system", and kept in sync when the browser's scheme changes.
+//   to an explicit "light" or "dark" here. For "system" that is the portfolio
+//   site's forced theme if it has one (localStorage "theme"), else
+//   prefers-color-scheme, kept in sync when either changes.
 //
 // Components read the result with NativeWind's useColorScheme() (or the
 // helpers in ./colors), never React Native's, so classes and hard-coded colours
@@ -33,7 +34,24 @@ function isPreference(v: unknown): v is ThemePreference {
   return v === "system" || v === "light" || v === "dark";
 }
 
+// The portfolio site's own light / dark toggle (same origin, so the same
+// localStorage). While this app's preference is "system", a theme forced on
+// the site wins over the browser's scheme, so the demo matches the page it's
+// embedded in. An explicit in-app choice is never overridden.
+const SITE_THEME_KEY = "theme";
+
+function siteTheme(): "light" | "dark" | null {
+  try {
+    const v = window.localStorage.getItem(SITE_THEME_KEY);
+    return v === "light" || v === "dark" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 function systemIsDark(): boolean {
+  const site = siteTheme();
+  if (site) return site === "dark";
   try {
     return !!window.matchMedia?.("(prefers-color-scheme: dark)").matches;
   } catch {
@@ -76,6 +94,10 @@ export function initColorScheme() {
       if (mq.addEventListener) mq.addEventListener("change", onChange);
       else mq.addListener(onChange);
     } catch {}
+    // The site's toggle changed (in the embedding page or another tab).
+    window.addEventListener("storage", (e) => {
+      if (e.key === SITE_THEME_KEY && preference === "system") apply();
+    });
     return;
   }
 

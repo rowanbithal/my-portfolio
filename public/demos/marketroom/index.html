@@ -26,14 +26,19 @@
       // app (theme/colorScheme.ts) owns this afterwards: NativeWind's `dark:`
       // classes apply while <html> has the `dark` class. Same storage key.
       (function () {
-        var pref = null;
+        // "System" also follows the portfolio site's toggle (localStorage
+        // "theme", same origin) when it forces light or dark.
+        var pref = null, site = null;
         try {
           pref = window.localStorage.getItem("marketroom.theme");
+          site = window.localStorage.getItem("theme");
         } catch (e) {}
         var dark =
           pref === "dark" ||
           (pref !== "light" &&
-            !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches));
+            (site === "dark" ||
+              (site !== "light" &&
+                !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches))));
         if (dark) document.documentElement.classList.add("dark");
       })();
     </script>
@@ -87,11 +92,29 @@
           "margin-left:-60px;border-radius:17px;background:#000}" +
           ".mr-screen iframe{flex:1;min-height:0;width:100%;border:0;display:block}" +
           // Dark backdrop; a lighter rim keeps the bezel's edge visible on it.
-          // The screen colour only shows before the app paints.
-          "@media (prefers-color-scheme:dark){" +
-          "body{background:radial-gradient(ellipse at 50% 35%,#2a2a2d 0%,#161618 70%,#0e0e10 100%)}" +
-          ".mr-device{box-shadow:0 0 0 2px #4a4b50,0 30px 70px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.4)}" +
-          ".mr-screen{background:#141414}}";
+          // The screen colour only shows before the app paints. It follows the
+          // portfolio site's theme (html.mr-site-dark, set below).
+          "html.mr-site-dark body{background:radial-gradient(ellipse at 50% 35%,#2a2a2d 0%,#161618 70%,#0e0e10 100%)}" +
+          "html.mr-site-dark .mr-device{box-shadow:0 0 0 2px #4a4b50,0 30px 70px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.4)}" +
+          "html.mr-site-dark .mr-screen{background:#141414}";
+
+        // The site's forced theme (localStorage "theme"), else the system's.
+        var darkMq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+        function siteDark() {
+          var t = null;
+          try {
+            t = window.localStorage.getItem("theme");
+          } catch (e) {}
+          return t === "dark" || (t !== "light" && !!(darkMq && darkMq.matches));
+        }
+        function syncBackdrop() {
+          document.documentElement.classList.toggle("mr-site-dark", siteDark());
+        }
+        syncBackdrop();
+        if (darkMq && darkMq.addEventListener) darkMq.addEventListener("change", syncBackdrop);
+        window.addEventListener("storage", function (e) {
+          if (e.key === "theme") syncBackdrop();
+        });
 
         // Write the frame, then open an inert text/plain script so the rest of
         // this page (the reset styles, #root and the app bundle's <script>,
@@ -180,6 +203,6 @@
       You need to enable JavaScript to run this app.
     </noscript>
     <div id="root"></div>
-  <script src="/demos/marketroom/_expo/static/js/web/entry-7425d74c1945b24c1a07078ea1a6507c.js" defer></script>
+  <script src="/demos/marketroom/_expo/static/js/web/entry-1a388a8967c5a4d470366ddf8f61a831.js" defer></script>
 </body>
 </html>

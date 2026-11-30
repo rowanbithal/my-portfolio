@@ -64,7 +64,7 @@ export default function MarketRoomPage() {
   return (
     // On md and up the phone sits in its own column beside the write-up, at
     // the top of the page (scaled to fit the window, so it's all above the
-    // fold) and sticky while you read. Narrower screens stack it after the
+    // fold) and sticky while you read, just below the sticky site header. Narrower screens stack it after the
     // intro; phones get a button instead.
     <article className="grid grid-cols-[minmax(0,1fr)] gap-x-10 md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[auto_1fr]">
       <header className="md:col-start-1 md:row-start-1">
@@ -94,7 +94,8 @@ export default function MarketRoomPage() {
           </p>
           <p className="mt-3 hidden text-sm text-(--color-muted) min-[501px]:block">
             It was built as a phone app, so here it runs in a phone-sized
-            window. It follows your system&apos;s light or dark mode.
+            window. It follows this site&apos;s light or dark mode, unless you
+            pick one in the app&apos;s own settings.
           </p>
           {/* On a phone the demo opens full-screen instead of in the frame. */}
           <a
@@ -108,7 +109,7 @@ export default function MarketRoomPage() {
 
       <aside
         aria-label="Live demo"
-        className="mt-8 self-start max-[500px]:hidden md:sticky md:top-4 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0"
+        className="mt-8 self-start max-[500px]:hidden md:sticky md:top-[calc(var(--header-h)+1rem)] md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0"
       >
         <PhoneDemo src={DEMO_URL} />
       </aside>

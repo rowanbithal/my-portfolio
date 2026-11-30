@@ -3,8 +3,10 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Thin accent line along the top of the viewport showing how far down the
- * page the reader is. It lives in the shared nav, so there is one per page.
+ * Thin accent line along the sticky header's bottom edge showing how far
+ * down the page the reader is. It lives in the shared nav (positioned
+ * against the sticky band), so there is one per page and it is never
+ * covered by the header.
  * The width is set straight on the element in a rAF, so scrolling never
  * re-renders React. It follows the scroll position exactly, so there is
  * no animation to switch off for reduced motion.
@@ -43,7 +45,7 @@ export function ScrollProgress() {
       ref={barRef}
       aria-hidden
       data-scroll-progress
-      className="pointer-events-none fixed inset-x-0 top-0 z-40 h-0.5 origin-left bg-(--color-accent)"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-(--color-accent)"
       style={{ transform: "scaleX(0)" }}
     />
   );
