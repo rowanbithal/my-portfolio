@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { formatDayLabel, hourLabel } from "@/lib/notespace/time";
+import { durationLabel, formatDayLabel, rangeLabel } from "@/lib/notespace/time";
 import type { BookingDTO, Room } from "@/lib/notespace/types";
 
 type Props = {
@@ -39,7 +39,7 @@ export function MyBookings({ bookings, rooms, onCancel, onBrowse }: Props) {
             <div>
               <p className="font-medium">{room?.name ?? b.roomId}</p>
               <p className="mt-0.5 font-mono text-xs text-(--color-muted)">
-                {formatDayLabel(b.date)} · {hourLabel(b.startHour)}–{hourLabel(b.endHour)}
+                {formatDayLabel(b.date)} · {rangeLabel(b.startMin, b.endMin)} ({durationLabel(b.endMin - b.startMin)})
                 {b.purpose && ` · ${b.purpose}`}
                 {started && " · in progress"}
               </p>

@@ -1,11 +1,14 @@
-import { formatDayLabel, hourLabel } from "@/lib/notespace/time";
+import { formatDayLabel, rangeLabel, timeLabel } from "@/lib/notespace/time";
 import type { StatsResponse } from "@/lib/notespace/types";
 
 export function StatsPanel({ stats }: { stats: StatsResponse }) {
   const rooms = [...stats.rooms].sort((a, b) => b.utilisation - a.utilisation);
   const maxRoom = Math.max(1, ...rooms.map((r) => r.utilisation));
-  const maxHour = Math.max(1, ...stats.hours.map((h) => h.count));
-  const peak = stats.hours.reduce((a, b) => (b.count > a.count ? b : a), stats.hours[0]);
+  const slotLen = stats.slots.length > 1 ? stats.slots[1].startMin - stats.slots[0].startMin : 30;
+  const maxSlot = Math.max(1, ...stats.slots.map((s) => s.utilisation));
+  const peak = stats.slots.reduce((a, b) => (b.count > a.count ? b : a), stats.slots[0]);
+  const slotText = (s: { startMin: number; count: number; utilisation: number }) =>
+    `${rangeLabel(s.startMin, s.startMin + slotLen)}: ${s.utilisation}% booked (${s.count} room-slots)`;
   const maxDay = Math.max(1, ...stats.weekdays.map((d) => d.count));
 
   return (
@@ -23,7 +26,7 @@ export function StatsPanel({ stats }: { stats: StatsResponse }) {
 
       <section>
         <h3 className="font-serif text-lg font-medium">Utilisation by room</h3>
-        <p className="mt-1 text-sm text-(--color-muted)">Share of open hours that are booked.</p>
+        <p className="mt-1 text-sm text-(--color-muted)">Share of opening hours (09:00–18:00) that are booked.</p>
         <ul className="mt-4 flex flex-col gap-3">
           {rooms.map((r) => (
             <li key={r.roomId} className="grid grid-cols-[7.5rem_1fr_auto] items-center gap-3 sm:grid-cols-[9rem_1fr_auto]">
@@ -43,26 +46,36 @@ export function StatsPanel({ stats }: { stats: StatsResponse }) {
       </section>
 
       <section>
-        <h3 className="font-serif text-lg font-medium">Busiest hours</h3>
+        <h3 className="font-serif text-lg font-medium">Busiest times</h3>
         <p className="mt-1 text-sm text-(--color-muted)">
-          Room-hours booked by time of day
-          {peak && peak.count > 0 && <>; peak at {hourLabel(peak.hour)}</>}.
+          Share of rooms booked in each half hour, {timeLabel(stats.slots[0]?.startMin ?? 0)}–
+          {timeLabel((stats.slots.at(-1)?.startMin ?? 0) + slotLen)}
+          {peak && peak.count > 0 && (
+            <>
+              ; peak {rangeLabel(peak.startMin, peak.startMin + slotLen)} at {peak.utilisation}%
+            </>
+          )}
+          .
         </p>
-        <div className="mt-4 flex h-36 items-end gap-1" role="img" aria-label={stats.hours.map((h) => `${hourLabel(h.hour)}: ${h.count}`).join(", ")}>
-          {stats.hours.map((h) => (
-            <div key={h.hour} className="flex h-full flex-1 flex-col justify-end">
+        <div
+          className="mt-4 flex h-36 items-end gap-0.5 sm:gap-1"
+          role="img"
+          aria-label={stats.slots.map(slotText).join(", ")}
+        >
+          {stats.slots.map((s) => (
+            <div key={s.startMin} className="flex h-full flex-1 flex-col justify-end">
               <div
-                className={`rounded-t-sm ${h === peak && h.count > 0 ? "bg-(--color-accent)" : "bg-(--color-muted) opacity-50"}`}
-                style={{ height: `${(h.count / maxHour) * 100}%`, minHeight: h.count ? 2 : 0 }}
-                title={`${hourLabel(h.hour)}: ${h.count}`}
+                className={`rounded-t-sm ${s === peak && s.count > 0 ? "bg-(--color-accent)" : "bg-(--color-muted) opacity-50"}`}
+                style={{ height: `${(s.utilisation / maxSlot) * 100}%`, minHeight: s.count ? 2 : 0 }}
+                title={slotText(s)}
               />
             </div>
           ))}
         </div>
-        <div className="mt-1 flex gap-1 font-mono text-[10px] text-(--color-muted)" aria-hidden>
-          {stats.hours.map((h, i) => (
-            <span key={h.hour} className="flex-1 text-center">
-              {i % 2 === 0 ? h.hour : ""}
+        <div className="mt-1 flex gap-0.5 font-mono text-[10px] text-(--color-muted) sm:gap-1" aria-hidden>
+          {stats.slots.map((s) => (
+            <span key={s.startMin} className="flex-1 overflow-visible whitespace-nowrap text-left">
+              {(s.startMin - stats.slots[0].startMin) % 120 === 0 ? timeLabel(s.startMin) : ""}
             </span>
           ))}
         </div>

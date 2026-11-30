@@ -23,7 +23,8 @@ export const api = {
     call<{ bookings: BookingDTO[] }>(`/bookings?from=${from}&to=${to}`).then((d) => d.bookings),
   mine: () => call<{ bookings: BookingDTO[] }>("/bookings?mine=1").then((d) => d.bookings),
   stats: () => call<StatsResponse>("/stats"),
-  book: (input: { roomId: string; date: string; startHour: number; hours: number; purpose: string }) =>
+  /** start/end are "HH:MM" UK time on `date`. */
+  book: (input: { roomId: string; date: string; start: string; end: string; purpose: string }) =>
     call<{ booking: BookingDTO }>("/bookings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

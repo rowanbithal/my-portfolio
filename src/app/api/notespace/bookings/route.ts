@@ -35,7 +35,7 @@ export async function GET(req: Request) {
   }
 }
 
-/** POST { roomId, date, startHour, hours, purpose? } */
+/** POST { roomId, date: "YYYY-MM-DD", start: "HH:MM", end: "HH:MM", purpose? } (UK time) */
 export async function POST(req: Request) {
   try {
     if (!req.headers.get("content-type")?.includes("application/json")) {
