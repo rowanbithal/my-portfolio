@@ -40,7 +40,7 @@ export default function ProjectsPage() {
                   href={project.live}
                   className="text-(--color-accent) hover:underline"
                 >
-                  {project.live.startsWith("/") ? "Try it →" : "Live site ↗"}
+                  {project.live.startsWith("/") ? "Try the demo →" : "Live site ↗"}
                 </a>
               )}
               {project.repo && (

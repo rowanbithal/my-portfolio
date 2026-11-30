@@ -1,6 +1,12 @@
 export type Project = {
   title: string;
+  /** Short "what kind of thing" cue for the home page card, e.g. "Full-stack · Web app". */
+  kind: string;
+  /** One-sentence blurb for the home page card (about 20 words at most). */
+  summary: string;
+  /** Full write-up, shown on /projects. */
   description: string;
+  /** Most important first: the home page card shows the first three. */
   tech: string[];
   /** Link to the live site, if any. */
   live?: string;
@@ -13,6 +19,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "MarketRoom",
+    kind: "Full-stack · Mobile app",
+    summary:
+      "My dissertation app: portfolio tracking, personalised market news and discussion in one place, with AI daily summaries.",
     description:
       "A social-first financial platform that unifies portfolio tracking, personalised news, and asset-linked discussion. Spring Boot REST API backed by PostgreSQL, with live prices from Polygon.io, news from MarketAux, and OpenAI for article ranking and daily summaries. React Native frontend, JWT auth, and AWS S3 for media.",
     tech: ["React Native", "Spring Boot", "Java", "PostgreSQL", "OpenAI API", "Polygon.io", "AWS S3", "JWT"],
@@ -21,6 +30,9 @@ export const projects: Project[] = [
   },
   {
     title: "Music Room Booking System",
+    kind: "Full-stack · Web app",
+    summary:
+      "A room booking system my team built for Birmingham's Music Department, scoring 87% and deployed to Azure via CI/CD.",
     description:
       "Full-stack room booking system built for the University of Birmingham's Music Department, scoring 87% in the Team Project module. Features room booking, user statistics, and a CI/CD pipeline via GitHub Actions deploying to a self-hosted Ubuntu VM on Azure. Built in an agile team using vertical slicing and protected branching workflows across 30+ collaborative sessions.",
     tech: ["Java", "Spring Boot", "React", "PostgreSQL", "Docker", "GitHub Actions", "Azure"],
@@ -29,6 +41,9 @@ export const projects: Project[] = [
   },
   {
     title: "Firewall Configuration Manager",
+    kind: "Systems · C",
+    summary:
+      "A concurrent socket server in C that manages firewall rules for many clients at once, leak-checked with Valgrind.",
     description:
       "A concurrent server program in C that manages firewall rules and handles multiple simultaneous client connections over sockets. Implemented concurrency mechanisms for responsiveness under load, validated with automated test scripts, and audited for memory leaks with Valgrind.",
     tech: ["C", "Networking", "Sockets", "Valgrind"],
@@ -37,6 +52,9 @@ export const projects: Project[] = [
   },
   {
     title: "House Price Prediction Model",
+    kind: "Machine learning · Python",
+    summary:
+      "A Random Forest that predicts London house prices from real sales data, running entirely in your browser.",
     description:
       "Random Forest regression model trained on 3,500+ London property records to predict sale prices. Includes full data preprocessing — missing value imputation, feature scaling, one-hot encoding — with model performance tuned via cross-validation.",
     tech: ["Python", "Machine Learning", "Pandas", "scikit-learn"],
