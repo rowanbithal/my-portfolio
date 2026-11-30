@@ -238,7 +238,7 @@ function Segmented({
           return (
             <label
               key={o.value}
-              className={`cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--color-accent) ${
+              className={`cursor-pointer rounded-md border px-3 py-1 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--color-accent) ${
                 checked
                   ? "border-(--color-accent) bg-(--color-accent) text-(--color-on-accent)"
                   : "border-(--color-line) text-(--color-ink) hover:border-(--color-accent)"

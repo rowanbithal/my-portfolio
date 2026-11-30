@@ -48,8 +48,8 @@ function links(project: Project): { primary?: Cta; secondary?: Cta } {
 function CtaLink({ cta, variant }: { cta: Cta; variant: "primary" | "secondary" }) {
   const className =
     variant === "primary"
-      ? "group/cta inline-flex items-center gap-2 rounded-full bg-(--color-accent) px-4 py-2 font-mono text-sm text-(--color-on-accent) transition-opacity hover:opacity-90 motion-reduce:transition-none"
-      : "group/cta inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-sm text-(--color-ink) transition-colors hover:border-(--color-accent) hover:text-(--color-accent) motion-reduce:transition-none";
+      ? "group/cta inline-flex items-center gap-2 rounded-md bg-(--color-accent) px-4 py-2 font-mono text-sm text-(--color-on-accent) transition-opacity hover:opacity-90 motion-reduce:transition-none"
+      : "group/cta inline-flex items-center gap-2 rounded-md border border-line px-4 py-2 font-mono text-sm text-(--color-ink) transition-colors hover:border-(--color-accent) hover:text-(--color-accent) motion-reduce:transition-none";
   const content = (
     <>
       {cta.label}
@@ -87,7 +87,7 @@ function TechPills({ tech }: { tech: string[] }) {
       {tech.map((t) => (
         <li
           key={t}
-          className="rounded-full bg-(--color-accent-soft) px-3 py-1 font-mono text-xs text-(--color-accent)"
+          className="rounded-md bg-(--color-accent-soft) px-3 py-1 font-mono text-xs text-(--color-accent)"
         >
           {t}
         </li>
@@ -186,7 +186,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                 tabIndex={active ? 0 : -1}
                 onClick={() => setSelected(i)}
                 onKeyDown={(e) => onTabKeyDown(e, i)}
-                className={`group relative flex w-full grow flex-col overflow-hidden rounded-xl border px-5 py-4 text-left transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none ${
+                className={`group relative flex w-full grow flex-col overflow-hidden rounded-lg border px-5 py-4 text-left transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none ${
                   active
                     ? "border-(--color-accent) bg-surface shadow-[0_6px_20px_-12px_rgba(0,0,0,0.35)]"
                     : "border-line bg-transparent hover:border-(--color-muted) hover:bg-surface"
@@ -222,7 +222,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
 
         {/* All panels share one grid cell, so the box is as tall as the
             longest project and doesn't resize when switching. */}
-        <div className="grid rounded-xl border border-line bg-surface">
+        <div className="grid rounded-lg border border-line bg-surface">
           {projects.map((project, i) => {
             const active = i === selected;
             return (
@@ -234,7 +234,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                 aria-hidden={!active}
                 inert={!active}
                 tabIndex={active ? 0 : -1}
-                className={`col-start-1 row-start-1 flex flex-col gap-5 rounded-xl p-6 transition-[opacity,visibility] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none ${
+                className={`col-start-1 row-start-1 flex flex-col gap-5 rounded-lg p-6 transition-[opacity,visibility] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none ${
                   active ? "visible opacity-100" : "invisible opacity-0"
                 }`}
               >
@@ -266,7 +266,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
           return (
             <li
               key={project.title}
-              className={`relative overflow-hidden rounded-xl border bg-surface transition-colors duration-200 motion-reduce:transition-none ${
+              className={`relative overflow-hidden rounded-lg border bg-surface transition-colors duration-200 motion-reduce:transition-none ${
                 expanded ? "border-(--color-accent)" : "border-line"
               }`}
             >
@@ -286,7 +286,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                   aria-expanded={expanded}
                   aria-controls={regionId(i)}
                   onClick={() => toggle(i)}
-                  className="flex w-full scroll-mt-4 items-start gap-4 rounded-xl px-5 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-accent)"
+                  className="flex w-full scroll-mt-4 items-start gap-4 rounded-lg px-5 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-accent)"
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span

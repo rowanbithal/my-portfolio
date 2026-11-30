@@ -109,13 +109,21 @@ Tailwind's 4px scale. The rhythm used across the site:
 - Cards: `p-6` (24px), card grids `gap-4` (16px), compact selector cards `px-5 py-4`.
 - Inside a card: eyebrow/meta to title `mt-1`, title to body `mt-2`, body to action `mt-4`.
 
-| Radius | Use |
-|---|---|
-| `rounded-md` (6px) | Chips |
-| `rounded-xl` (12px) | Cards, panels |
-| `rounded-2xl` (16px) | Panel band |
-| `rounded-full` | Buttons, tech tags, nav active pill, accent picker |
-| `rounded-[3px]` | Pixel-grid cells |
+Corners are squared-off but never sharp. The scale lives in `@theme` in
+`src/app/globals.css` and overrides Tailwind's defaults, so the plain
+utilities pick it up. Don't use `rounded-xl`, `rounded-2xl`, bare `rounded`
+or `rounded-full` on boxes.
+
+| Token | Utility | Use |
+|---|---|---|
+| `--radius-sm` 2px | `rounded-sm` | Small marks: stat bars, legend swatches, focus ring on unrounded elements |
+| `--radius-md` 4px | `rounded-md` | Buttons, inputs, tags, chips, nav active pill, popovers, dialogs, NoteSpace selection and booked cells |
+| `--radius-lg` 6px | `rounded-lg` | Cards, panels, the grey band, list boxes |
+| — | `rounded-full` | True circles only: About avatar, accent picker button and swatches, timeline dots |
+| — | `rounded-[1px]` | Pixel-grid cells, list bullets |
+
+The MarketRoom phone frame (`phone-demo.tsx`, `demos/marketroom`) keeps its
+device-shaped corners; it is not on this scale.
 
 Borders are always 1px `border-line`. Selected or hover states swap the
 colour to `border-(--color-accent)`; they don't change the width, so nothing
@@ -177,7 +185,7 @@ first phrase is bold ink and the rest muted. Use one band per page at most.
 No accent text directly on the band (see Contrast).
 
 ```tsx
-<section className="-mx-3 rounded-2xl border border-line bg-(--color-panel) p-3 sm:mx-0 sm:p-5">
+<section className="-mx-3 rounded-lg border border-line bg-(--color-panel) p-3 sm:mx-0 sm:p-5">
   <p className="mb-4 px-1 text-sm leading-relaxed text-(--color-muted) sm:mb-5">
     <strong className="font-semibold text-(--color-ink)">Have a look around.</strong>{" "}
     Who I am, the tools I use, what I&apos;ve built and what I&apos;m writing.
@@ -198,7 +206,7 @@ the global focus ring.
 ```tsx
 <Link
   href="/about"
-  className="group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none"
+  className="group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-lg border border-line bg-surface p-6 transition-colors hover:border-(--color-accent) motion-reduce:transition-none"
 >
   <div>
     <Icon name="user" className="mb-3 h-6 w-6 text-(--color-accent)" />
@@ -253,15 +261,15 @@ off under `prefers-reduced-motion`.
 
 ### Chip vs tag
 
-- **Chip:** one per panel; it labels the category. `rounded-md`, uppercase,
+- **Chip:** one per panel; it labels the category. `rounded-md` (4px), uppercase,
   tracked, soft-accent fill (see above).
 - **Tag:** many per panel; they list items such as tech.
-  `rounded-full bg-(--color-accent-soft) px-3 py-1 font-mono text-xs text-(--color-accent)`.
+  `rounded-md bg-(--color-accent-soft) px-3 py-1 font-mono text-xs text-(--color-accent)`.
 
 ### CTA buttons and links
 
-- **Primary:** `rounded-full bg-(--color-accent) px-4 py-2 font-mono text-sm text-(--color-on-accent) hover:opacity-90`, with the label then `→` (internal) or `↗` (external).
-- **Secondary:** `rounded-full border border-line px-4 py-2 font-mono text-sm hover:border-(--color-accent) hover:text-(--color-accent)`.
+- **Primary:** `rounded-md bg-(--color-accent) px-4 py-2 font-mono text-sm text-(--color-on-accent) hover:opacity-90`, with the label then `→` (internal) or `↗` (external).
+- **Secondary:** `rounded-md border border-line px-4 py-2 font-mono text-sm hover:border-(--color-accent) hover:text-(--color-accent)`.
 - **Text link:** `font-mono text-xs text-(--color-accent)` with an arrow. Use `CardAction` inside a card that is itself a link.
 - External links get `target="_blank" rel="noopener noreferrer"` and an
   `sr-only` "(opens in a new tab)".
@@ -272,7 +280,7 @@ off under `prefers-reduced-motion`.
 accent picker at the right.
 - Rest: `text-(--color-muted)`, hover `text-(--color-accent)`.
 - Current section: `aria-current="page"` and a soft accent pill
-  (`bg-(--color-accent-soft) text-(--color-accent) rounded-full`). Its
+  (`bg-(--color-accent-soft) text-(--color-accent) rounded-md`). Its
   padding is cancelled by an equal negative margin
   (`-mx-1.5 px-1.5 sm:-mx-2 sm:px-2`), so the links never shift. A section
   counts as current for its sub-pages too (`/projects/notespace` → Projects).
@@ -283,7 +291,7 @@ accent picker at the right.
 
 ### Pixel grid
 
-A decorative field of small rounded squares: mostly `--color-faint`, a few
+A decorative field of small squares (`rounded-[1px]`): mostly `--color-faint`, a few
 `--color-muted` at 45%, and one cluster in the accent (solid, plus 35% for
 its edge). The layout comes from a seeded PRNG, so it is identical on the
 server and the client, and it needs no client JavaScript.
@@ -300,7 +308,8 @@ is `aria-hidden` and static. If you ever animate it, gate the animation with
 
 - **Focus:** a global `:focus-visible` gives a 2px accent outline with a 2px
   offset. It sits in `@layer base`, so rounded utilities keep their own
-  radius for the ring. Never remove the outline without replacing it.
+  radius for the ring (the ring follows the 2/4/6px corners); elements
+  without one get `--radius-sm`. Never remove the outline without replacing it.
 - **Contrast:** text tokens meet 4.5:1 on bg and surface (see the table). The
   `faint` token and the 35%/45% pixel-grid fills are decoration only.
 - **Current page:** use `aria-current="page"`, not just colour.

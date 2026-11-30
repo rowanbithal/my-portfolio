@@ -88,7 +88,7 @@ export function BookingDialog({ slot, me, bookings, onClose, onBooked, onConflic
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby="ns-dialog-title"
-      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-lg border border-(--color-line) bg-(--color-surface) p-0 text-(--color-ink) backdrop:bg-black/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-md border border-(--color-line) bg-(--color-surface) p-0 text-(--color-ink) backdrop:bg-black/50"
     >
       {slot && (
         <form onSubmit={submit} className="p-5">

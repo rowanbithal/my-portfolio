@@ -164,7 +164,7 @@ export function FirewallTerminal() {
           />
           <button
             type="submit"
-            className="rounded border border-(--color-line) px-2 py-0.5 text-xs text-(--color-muted) hover:border-(--color-accent) hover:text-(--color-accent)"
+            className="rounded-md border border-(--color-line) px-2 py-0.5 text-xs text-(--color-muted) hover:border-(--color-accent) hover:text-(--color-accent)"
           >
             send
           </button>
@@ -181,7 +181,7 @@ export function FirewallTerminal() {
               key={ex}
               type="button"
               onClick={() => submit(ex)}
-              className="rounded-full bg-(--color-accent-soft) px-3 py-1 font-mono text-xs text-(--color-accent) hover:underline"
+              className="rounded-md bg-(--color-accent-soft) px-3 py-1 font-mono text-xs text-(--color-accent) hover:underline"
             >
               {ex}
             </button>

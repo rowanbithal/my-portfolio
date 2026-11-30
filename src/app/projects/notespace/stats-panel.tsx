@@ -31,9 +31,9 @@ export function StatsPanel({ stats }: { stats: StatsResponse }) {
           {rooms.map((r) => (
             <li key={r.roomId} className="grid grid-cols-[7.5rem_1fr_auto] items-center gap-3 sm:grid-cols-[9rem_1fr_auto]">
               <span className="truncate text-sm">{r.name}</span>
-              <span className="h-2.5 overflow-hidden rounded-full bg-(--color-line)" aria-hidden>
+              <span className="h-2.5 overflow-hidden rounded-sm bg-(--color-line)" aria-hidden>
                 <span
-                  className="block h-full rounded-full bg-(--color-accent)"
+                  className="block h-full rounded-sm bg-(--color-accent)"
                   style={{ width: `${(r.utilisation / maxRoom) * 100}%` }}
                 />
               </span>
@@ -87,9 +87,9 @@ export function StatsPanel({ stats }: { stats: StatsResponse }) {
           {stats.weekdays.map((d) => (
             <li key={d.day} className="grid grid-cols-[2.5rem_1fr_3rem] items-center gap-3">
               <span className="font-mono text-xs">{d.day}</span>
-              <span className="h-2 overflow-hidden rounded-full bg-(--color-line)" aria-hidden>
+              <span className="h-2 overflow-hidden rounded-sm bg-(--color-line)" aria-hidden>
                 <span
-                  className="block h-full rounded-full bg-(--color-blue)"
+                  className="block h-full rounded-sm bg-(--color-blue)"
                   style={{ width: `${(d.count / maxDay) * 100}%` }}
                 />
               </span>
