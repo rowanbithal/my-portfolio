@@ -60,7 +60,7 @@ export function MyBookings({ bookings, rooms, onCancel, onBrowse }: Props) {
                     setBusy(null);
                     setConfirming(null);
                   }}
-                  className="rounded-md bg-(--color-accent) px-2.5 py-1.5 font-bold text-white disabled:opacity-50"
+                  className="rounded-md bg-(--color-accent) px-2.5 py-1.5 font-bold text-(--color-on-accent) disabled:opacity-50"
                 >
                   {busy === b.id ? "Cancelling…" : "Yes, cancel"}
                 </button>

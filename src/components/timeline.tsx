@@ -57,7 +57,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
   return (
     <>
     <div className="relative" ref={containerRef}>
-      {/* Blue gradient above ball — fades from transparent to blue at ball center */}
+      {/* Accent gradient above ball — fades from transparent to the accent at ball center */}
       <div
         aria-hidden
         className="pointer-events-none absolute"
@@ -66,10 +66,10 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
           width: "2px",
           top: `${Math.max(0, ballY - 94)}px`,
           height: `${Math.min(100, ballY + 6)}px`,
-          background: "linear-gradient(to bottom, transparent, rgba(235, 72, 136, 1))",
+          background: "linear-gradient(to bottom, transparent, var(--color-accent))",
         }}
       />
-      {/* Blue gradient below ball — fades from blue at ball center to transparent */}
+      {/* Accent gradient below ball — fades from the accent at ball center to transparent */}
       <div
         aria-hidden
         className="pointer-events-none absolute"
@@ -78,7 +78,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
           width: "2px",
           top: `${ballY + 6}px`,
           height: `${Math.max(0, Math.min(100, containerHeightRef.current - ballY - 6))}px`,
-          background: "linear-gradient(to bottom, rgba(235, 72, 136, 1), transparent)",
+          background: "linear-gradient(to bottom, var(--color-accent), transparent)",
         }}
       />
 

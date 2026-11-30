@@ -131,7 +131,7 @@ export function BookingDialog({ slot, me, bookings, onClose, onBooked, onConflic
                   onClick={() => setLength(m)}
                   className={`rounded-md border px-2 py-1.5 font-mono text-sm transition-colors disabled:opacity-35 ${
                     length === m
-                      ? "border-(--color-accent) bg-(--color-accent) text-white"
+                      ? "border-(--color-accent) bg-(--color-accent) text-(--color-on-accent)"
                       : "border-(--color-line) enabled:hover:border-(--color-accent)"
                   }`}
                 >
@@ -169,7 +169,7 @@ export function BookingDialog({ slot, me, bookings, onClose, onBooked, onConflic
             <button
               type="submit"
               disabled={busy || maxLen === 0 || length > maxLen}
-              className="rounded-md bg-(--color-accent) px-4 py-2 font-bold text-white transition-opacity disabled:opacity-50"
+              className="rounded-md bg-(--color-accent) px-4 py-2 font-bold text-(--color-on-accent) transition-opacity disabled:opacity-50"
             >
               {busy ? "Booking…" : "Confirm booking"}
             </button>
