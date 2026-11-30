@@ -18,6 +18,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Survive.io",
+    kind: "Game · Multiplayer",
+    summary:
+      "A multiplayer .io survival game built from scratch, with an authoritative Node server and a Canvas 2D client.",
+    description:
+      "A from-scratch multiplayer browser survival game in TypeScript, with types shared between client and server in an npm workspaces monorepo. An authoritative Node.js and Socket.io server runs the game loop and harvest logic over a procedurally generated map indexed by a spatial grid, with trees, rocks and berries that have HP, drop items and respawn. The Canvas 2D client is framework-free, double-buffers server state with linear interpolation for smooth movement, and draws a HUD with stat bars, inventory, leaderboard and minimap.",
+    tech: ["TypeScript", "Canvas 2D", "Node.js", "Socket.io", "Express", "Vite"],
+    repo: "https://github.com/rowanbithal/io-game",  },
+  {
     title: "MarketRoom",
     kind: "Full-stack · Mobile app",
     summary:

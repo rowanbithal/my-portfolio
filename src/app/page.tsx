@@ -62,15 +62,13 @@ export default function Home() {
       <section className="pt-4">
         <p className="font-mono text-sm text-(--color-blue)">Hi, I am a</p>
         <h1 className="mt-2 font-serif text-2xl font-semibold tracking-tight sm:text-4xl">
-          Graduate Computer Science Student
+          Software Engineer at Accenture
         </h1>
         <p className="mt-4 max-w-prose text-lg leading-relaxed text-(--color-muted)">
-          from the{" "}
-          <span className="text-(--color-ink)">University of Birmingham</span>,
-          finished with a First-Class Honours. I build full-stack systems and
-          cloud infrastructure. I will be joining{" "}
-          <span className="text-(--color-ink)">Accenture</span> as a Software
-          Engineer in October.
+          working in Data &amp; AI for financial services. I graduated from the{" "}
+          <span className="text-(--color-ink)">University of Birmingham</span>{" "}
+          with First-Class Honours in Computer Science, and I build full-stack
+          systems and cloud infrastructure.
         </p>
       </section>
 
@@ -91,8 +89,8 @@ export default function Home() {
                 About me
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-(--color-muted)">
-                CS student at Birmingham finished with First-Class Honours.
-                Joining Accenture as a Software Engineer in October. I'm most
+                Software Engineer at Accenture in Data &amp; AI, and a Birmingham
+                CS graduate with First-Class Honours. I&apos;m most
                 at home in backend systems, CI/CD, and cloud infrastructure.
               </p>
             </div>
@@ -193,7 +191,7 @@ export default function Home() {
                 ? "Try the demo"
                 : "Visit the site"
               : project.repo
-                ? "View the source"
+                ? "View code"
                 : "Read more";
             const tags = project.tech.slice(0, 3);
             const more = project.tech.length - tags.length;
@@ -201,7 +199,7 @@ export default function Home() {
               <li key={project.title} className="flex">
                 <Link
                   href={href}
-                  {...(internal ? {} : { target: "_blank", rel: "noreferrer" })}
+                  {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                   className="group relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-surface p-6 transition duration-200 hover:-translate-y-0.5 hover:border-(--color-accent) focus-visible:border-(--color-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <GradientOverlay />

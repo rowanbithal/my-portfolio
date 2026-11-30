@@ -46,9 +46,11 @@ export default function ProjectsPage() {
               {project.repo && (
                 <a
                   href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-(--color-accent) hover:underline"
                 >
-                  Source ↗
+                  {project.live ? "Source ↗" : "View code ↗"}
                 </a>
               )}
             </div>
