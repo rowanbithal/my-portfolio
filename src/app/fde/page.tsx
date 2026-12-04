@@ -285,7 +285,7 @@ export default function FdePage() {
       {/* ── Sources ──────────────────────────────────────────── */}
       <section aria-labelledby="sources">
         <SectionHeading number="10" title="Sources" id="sources" />
-        <ol className="mt-6 space-y-3">
+        <ol className="mt-6 max-w-prose space-y-3">
           {SOURCES.map((s, i) => (
             <li key={s.id} id={`source-${i + 1}`} className="grid scroll-mt-24 grid-cols-[2.5rem_minmax(0,1fr)] text-sm">
               <span className="font-mono text-xs leading-6 text-(--color-accent)">[{i + 1}]</span>
@@ -306,7 +306,7 @@ export default function FdePage() {
             </li>
           ))}
         </ol>
-        <p className="mt-8 rounded-lg border border-line bg-(--color-panel) px-5 py-4 text-sm text-(--color-muted)">
+        <p className="mt-8 max-w-prose rounded-lg border border-line bg-(--color-panel) px-5 py-4 text-sm text-(--color-muted)">
           <strong className="font-semibold text-(--color-ink)">{DISCLAIMER}</strong> Everything about
           Accenture on this page comes from its public newsroom and partner announcements. The
           diagrams and the spectrum are illustrations of my argument, not data.

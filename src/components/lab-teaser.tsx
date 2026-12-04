@@ -43,7 +43,7 @@ function line(e: TraceEvent): { tag: string; text: string; tone: "muted" | "acce
   }
 }
 
-export function LabTeaser() {
+export function LabTeaser({ eyebrow = true }: { eyebrow?: boolean }) {
   const reduced = useReducedMotion();
   const [events, setEvents] = useState<TraceEvent[]>([]);
   const [visible, setVisible] = useState(false);
@@ -103,8 +103,8 @@ export function LabTeaser() {
       <LabKeyframes />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <Eyebrow>Agent Lab</Eyebrow>
-          <h2 id="lab-teaser-title" className="mt-2 font-serif text-xl font-semibold">
+          {eyebrow && <Eyebrow className="mb-2">Agent Lab</Eyebrow>}
+          <h2 id="lab-teaser-title" className="font-serif text-xl font-semibold">
             Watch an agent think, call tools, and answer
           </h2>
           <p className="mt-1 max-w-prose text-sm leading-relaxed text-(--color-muted)">

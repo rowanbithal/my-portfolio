@@ -17,7 +17,9 @@ export type PaletteAction =
   | { kind: "copy"; text: string; message: string }
   | { kind: "theme"; value: "light" | "dark" | "system" }
   | { kind: "accent"; value: string }
-  | { kind: "terminal" };
+  | { kind: "terminal" }
+  /** The footer's Survive grid game. */
+  | { kind: "play" };
 
 export type PaletteItem = {
   id: string;
@@ -37,6 +39,8 @@ export function buildItems(data: PaletteData): PaletteItem[] {
     { id: "page:/toolbox", group: "Pages", title: "Toolbox", hint: "/toolbox", action: { kind: "navigate", href: "/toolbox" }, keywords: ["skills", "tools", "stack"] },
     { id: "page:/blog", group: "Pages", title: "Writing", hint: "/blog", action: { kind: "navigate", href: "/blog" }, keywords: ["blog", "posts"] },
     { id: "page:/about", group: "Pages", title: "About", hint: "/about", action: { kind: "navigate", href: "/about" }, keywords: ["bio", "me", "timeline", "cv"] },
+    { id: "page:/lab", group: "Pages", title: "Agent Lab", subtitle: "Watch an agent call this site's real APIs", hint: "/lab", action: { kind: "navigate", href: "/lab" }, keywords: ["ai", "agents", "llm", "tools", "demo", "trace"] },
+    { id: "page:/fde", group: "Pages", title: "Why FDE", subtitle: "Forward-deployed engineering, an essay", hint: "/fde", action: { kind: "navigate", href: "/fde" }, keywords: ["forward deployed engineering", "essay", "thesis", "career", "ai native"] },
   ];
 
   for (const p of data.projects) {
@@ -69,6 +73,8 @@ export function buildItems(data: PaletteData): PaletteItem[] {
     { id: "action:terminal", group: "Actions", title: "Open terminal", subtitle: "A shell for this site", hint: ">", keywords: ["shell", "cli", "console", "bash"], action: { kind: "terminal" } },
     { id: "action:copy-email", group: "Actions", title: "Copy email address", subtitle: email, hint: "copy", keywords: ["contact", "mail", "email"], action: { kind: "copy", text: email, message: `Copied ${email}` } },
     { id: "action:github", group: "Actions", title: "Open GitHub", subtitle: github.replace("https://", ""), hint: "↗", keywords: ["code", "repos"], action: { kind: "external", href: github } },
+    { id: "action:skills-graph", group: "Actions", title: "Explore the skills graph", subtitle: "The toolbox as a radial graph", hint: "/toolbox", keywords: ["skills", "tools", "graph", "stack", "toolbox"], action: { kind: "navigate", href: "/toolbox" } },
+    { id: "action:grid-game", group: "Actions", title: "Play the grid game", subtitle: "Survive: one pixel, some bots", hint: "↵", keywords: ["game", "easter egg", "survive", "konami", "play", "pixel"], action: { kind: "play" } },
     { id: "action:play", group: "Actions", title: "Play Survive.io", subtitle: play.replace("https://", ""), hint: "↗", keywords: ["game", "io", "survive", "reinforcement learning"], action: { kind: "external", href: play } },
     { id: "action:marketroom-demo", group: "Actions", title: "Open the MarketRoom demo", subtitle: marketroomDemo, hint: "↵", keywords: ["app", "mobile", "demo"], action: { kind: "assign", href: marketroomDemo } },
     { id: "action:source", group: "Actions", title: "View source", subtitle: source.replace("https://", ""), hint: "↗", keywords: ["repo", "github", "code", "this site"], action: { kind: "external", href: source } },

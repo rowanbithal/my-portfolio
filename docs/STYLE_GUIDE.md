@@ -337,7 +337,19 @@ off under `prefers-reduced-motion`.
 ### Nav
 
 `src/components/nav.tsx`: the site name at the left; mono text links, the
-theme toggle and the accent picker at the right.
+⌘K palette chip, the theme toggle and the accent picker at the right.
+- Six sections: Projects, Lab, Toolbox, Writing, FDE, About. Each has a tier,
+  the width from which it sits in the row; below that it moves into a
+  **More** menu (a mono "More ▾" button styled like a link, opening a
+  `rounded-md` popover on `--color-surface`):
+  - under 640px: Work · Blog · About · More (Toolbox, Lab, FDE). "Work" and
+    "Blog" are the short labels for Projects and Writing; the row fits a
+    320px phone.
+  - 640–767px: Projects · Writing · About · More (Lab, Toolbox, FDE).
+  - 768–1023px: Projects · Lab · Toolbox · Writing · About · More (FDE).
+  - from 1024px: all six as text, no More.
+  When the current page is inside More, the More button wears the active
+  pill. Add a section by giving it a tier, not by squeezing the row.
 - Sticky: the header is a full-width band, `sticky top-0 z-40` with an opaque
   `bg-(--color-bg)`; its inner wrapper is `site-container`, so the nav's edges
   line up with `main` and the footer at every width. Once the
@@ -374,18 +386,102 @@ theme toggle and the accent picker at the right.
 
 ### Pixel grid
 
-A decorative field of small squares (`rounded-[1px]`): mostly `--color-faint`, a few
-`--color-muted` at 45%, and one cluster in the accent (solid, plus 35% for
-its edge). The layout comes from a seeded PRNG, so it is identical on the
-server and the client, and it needs no client JavaScript.
+Two forms, one look: small squares (`rounded-[1px]`) in `--color-faint`, with
+the accent for whatever matters.
+
+**The living grid** (`src/components/grid/living-grid.tsx`, engine in
+`src/components/grid/engine.ts`, pure simulation in `src/lib/grid/sim.ts`)
+is the home hero's signature element and is interactive. It's a `<canvas>`
+that opens by spelling "RB"; the letters turn into food, and a few accent
+pixel-bots forage it. Three modes (agents, Conway's Life seeded from what's
+on the grid, and draw), each with one action button (feed / seed / clear)
+and a play/pause button.
+- Colours are read from the `--color-*` tokens (`src/components/grid/palette.ts`)
+  and re-read when `data-theme`, `data-accent` or the system scheme change,
+  so the theme toggle and accent picker recolour it live. Never hard-code a
+  canvas colour.
+- Motion: about 12 ticks/s on `requestAnimationFrame`, paused off-screen and
+  in a hidden tab. Under `prefers-reduced-motion` it starts still, with play
+  one click away.
+- The canvas is `aria-hidden`; every control is a real `<button>`. Until the
+  canvas paints, a CSS-pattern placeholder of the same size shows, so there's
+  no blank flash or layout shift.
+- **Survive** (`survive-game.tsx`, logic in `src/lib/grid/game.ts`): the
+  easter-egg game in a modal `<dialog>`. It opens from the Konami code, from
+  typing "play" outside a text field, from the footer hint, and from the
+  palette ("Play the grid game", or `play` in the terminal), which sends the
+  `GRID_GAME_EVENT` window event.
+
+**The static grid** (`src/components/pixel-grid.tsx`) is the decorative
+version used on inner pages (/about, /lab): mostly `--color-faint`, a few
+`--color-muted` at 45%, and one accent cluster. Seeded PRNG, so it's identical
+on the server and client and needs no JavaScript.
 
 ```tsx
 <PixelGrid cols={9} rows={9} className="hidden md:grid" />
 ```
 
-Rules: use at most one per page, at a small size, and never behind text. It
-is `aria-hidden` and static. If you ever animate it, gate the animation with
-`motion-safe:`.
+Rules: one grid per page (living or static), never behind text. Decorative
+grids are `aria-hidden`; any animation is `motion-safe:` or checks
+`prefers-reduced-motion`.
+
+### Project previews
+
+`src/components/previews/`: a live, code-drawn miniature of each project in
+the same pixel / mono style (a Survive.io match, the MarketRoom feed, a
+NoteSpace booking grid, firewall packets, a house-price fit). Used in the
+home page's Selected work panel and on /projects; `ProjectPreview` picks one
+from `previewKind()` in `src/lib/project-meta.ts`.
+- A preview animates only while it is active (the selected tab or open
+  accordion item), on screen, in a visible tab, and motion is allowed
+  (`playback.tsx`). Under reduced motion it draws one representative frame.
+- Tokens only (`--color-faint`, `--color-muted`, `--color-accent`,
+  `--color-ink`), so every theme and accent applies. Decorative:
+  `aria-hidden`, with the card's text carrying the meaning.
+
+### Command palette and terminal
+
+`src/components/palette/`, mounted once in the root layout. ⌘K / Ctrl K or
+"/" opens it, as do the nav's ⌘K chip (from 640px) and the floating ">_"
+button on phones.
+- A native modal `<dialog>` (top layer, page inert), `rounded-lg` panel on
+  `--color-surface`, mono input, results grouped Pages / Projects / Writing /
+  Actions / Theme / Accent with the matched letters in the accent.
+- Its data is built on the server (`src/lib/palette/build-data.ts`) from the
+  same modules the pages use: `src/data/projects.ts`, `src/data/about.ts`,
+  `src/app/toolbox/tools.ts` and the posts. Don't paste copies of page text into it.
+- Terminal mode (`src/lib/palette/terminal.ts`, pure and unit-tested) is a
+  tiny shell over those pages: `ls`, `cd lab`, `open fde`, `cat about.txt`,
+  `skills`, `now`, `play`, `theme`, `accent`… Output links are real links.
+- Theme and accent changes go through `applyTheme` and the accent picker's
+  exported `applyAccent`, so the nav controls stay in sync.
+
+### Agent trace (Agent Lab)
+
+`src/app/lab/trace-view.tsx`, and a compact version in
+`src/components/lab-teaser.tsx` (on the home page). One row per event, in
+mono: a muted uppercase tag (`goal`, `think`, `call`, `obs`, `ask`, `answer`)
+then the text. Tool calls are in the accent; thoughts are muted.
+- Rows enter with the `lab-in` keyframe (4px rise, fade) behind
+  `motion-safe:` only.
+- A write never runs without the approval card: it shows the exact request
+  body, with Approve (accent CTA) and Reject (secondary) buttons.
+- Raw request/response bodies sit in a `<details>` with a `--color-line`
+  border, so the trace stays scannable.
+
+### Essay components (/fde)
+
+`src/components/fde/`: the long-form page's interactive pieces, all copy in
+`copy.ts`.
+- **Scrolly** (`scrolly.tsx` + `scene-grid.tsx`): chapters scroll past a
+  sticky pixel-grid diagram that morphs per chapter; the cells cross-fade
+  (motion-safe), the caption is a polite live region, and step buttons jump
+  to a chapter.
+- **Spectrum slider** (`spectrum-slider.tsx`): a native range input with four
+  dial bars and the forward-deployed zone drawn on the track.
+- **Week tabs** (`week-tabs.tsx`): ARIA tabs with the same behaviour as the
+  home page's Selected work.
+- Citations are superscript accent links to the numbered Sources list.
 
 ## Accessibility
 

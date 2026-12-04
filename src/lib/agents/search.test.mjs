@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { queryTerms, search } from "./search.ts";
+import { aboutKnowledge, plainText, INTRO, CAREER, NEXT, SKILL_GROUPS } from "../../data/about.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
 
@@ -33,16 +34,20 @@ test("other queries", () => {
   assert.deepEqual(search(DOCS, "kubernetes"), []);
 });
 
-test("ABOUT_COPY in knowledge.ts still matches the About page word for word", () => {
-  const norm = (s) =>
-    s
-      .replace(/\{" "\}/g, " ")
-      .replace(/&apos;/g, "'")
-      .replace(/&amp;/g, "&")
-      .replace(/\s+/g, " ");
-  const about = norm(fs.readFileSync(path.join(root, "src/app/about/page.tsx"), "utf8"));
-  const src = fs.readFileSync(path.join(root, "src/lib/agents/knowledge.ts"), "utf8");
-  const texts = [...src.matchAll(/text:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`));
-  assert.ok(texts.length >= 6);
-  for (const t of texts) assert.ok(about.includes(norm(t)), `drifted from about/page.tsx: ${t.slice(0, 60)}…`);
+test("the Lab's About knowledge comes from the same module as the About page", () => {
+  // Both read src/data/about.ts, so they can't drift: check the wiring, and
+  // that the knowledge docs carry the page's copy.
+  const about = fs.readFileSync(path.join(root, "src/app/about/page.tsx"), "utf8");
+  const knowledge = fs.readFileSync(path.join(root, "src/lib/agents/knowledge.ts"), "utf8");
+  assert.match(about, /from "@\/data\/about"/);
+  assert.match(about, /<Spans spans=\{INTRO\} \/>/);
+  assert.match(about, /entries=\{CAREER\}/);
+  assert.match(knowledge, /ABOUT_COPY[^=]*= aboutKnowledge\(\)/);
+
+  const texts = aboutKnowledge().map((d) => d.text).join("\n");
+  assert.ok(aboutKnowledge().length >= 6);
+  assert.ok(texts.includes(plainText(INTRO)));
+  for (const c of CAREER) assert.ok(texts.includes(c.body), `missing career entry: ${c.title}`);
+  assert.ok(texts.includes(NEXT.body));
+  for (const g of SKILL_GROUPS) for (const sk of g.skills) assert.ok(texts.includes(sk), `missing skill ${sk}`);
 });

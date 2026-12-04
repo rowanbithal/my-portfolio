@@ -3,10 +3,12 @@
 // The footer's hint, and the listener behind it: the Konami code
 // (↑↑↓↓←→←→BA), or typing "play" anywhere outside a text field, opens the
 // Survive game. The hint itself is a button too, for touch screens and
-// anyone who'd rather not type it.
+// anyone who'd rather not type it. The command palette opens it with the
+// GRID_GAME_EVENT window event ("Play the grid game", or `play` in its
+// terminal).
 
 import { lazy, Suspense, useEffect, useState } from "react";
-import { feedSecret } from "@/lib/grid/game";
+import { feedSecret, GRID_GAME_EVENT } from "@/lib/grid/game";
 
 const SurviveGame = lazy(() => import("./survive-game"));
 
@@ -17,6 +19,12 @@ function isTyping(t: EventTarget | null) {
 
 export function EasterEgg() {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onPlay = () => setOpen(true);
+    window.addEventListener(GRID_GAME_EVENT, onPlay);
+    return () => window.removeEventListener(GRID_GAME_EVENT, onPlay);
+  }, []);
 
   useEffect(() => {
     if (open) return;

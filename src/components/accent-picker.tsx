@@ -35,7 +35,12 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function applyAccent(id: AccentId, persist = true) {
+/**
+ * Set the accent: the data-accent attribute, localStorage (unless persist is
+ * false) and the "accentchange" event every subscriber listens for. Exported
+ * for the command palette, so the two stay in sync.
+ */
+export function applyAccent(id: AccentId, persist = true) {
   const root = document.documentElement;
   if (id === DEFAULT_ACCENT) delete root.dataset.accent;
   else root.dataset.accent = id;

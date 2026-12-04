@@ -79,8 +79,11 @@ export default function LabPage() {
           </h1>
           {/* DRAFT COPY: Rowan to review */}
           <p className="mt-4 max-w-prose text-lg leading-relaxed text-(--color-muted)">
-            I build with AI agents every day, and I&apos;m moving towards forward deployed engineering: putting agents to
-            work inside real systems. This page shows how I think about them, with demos that call this site&apos;s own
+            I build with AI agents every day, and I&apos;m moving towards{" "}
+            <Link href="/fde" className="text-(--color-accent) underline underline-offset-2">
+              forward deployed engineering
+            </Link>
+            : putting agents to work inside real systems. This page shows how I think about them, with demos that call this site&apos;s own
             APIs.
           </p>
           <p className="mt-4 inline-block rounded-md bg-(--color-accent-soft) px-2.5 py-1 font-mono text-[11px] tracking-[0.14em] text-(--color-accent) uppercase">
@@ -176,6 +179,12 @@ export default function LabPage() {
             </li>
           ))}
         </ul>
+        <Link
+          href="/fde"
+          className="mt-6 inline-flex items-center gap-1 font-mono text-xs text-(--color-accent) hover:underline"
+        >
+          Why I&apos;m heading towards forward-deployed engineering →
+        </Link>
       </section>
 
       {/* ── AI-native ────────────────────────────────────── */}

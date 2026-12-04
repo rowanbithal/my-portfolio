@@ -26,7 +26,7 @@ export function SkillExplorer({ groups }: { groups: SkillGroup[] }) {
   const matches = uses(active);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
       <div
         className="flex flex-col gap-5"
         onMouseLeave={() => setPreview(null)}

@@ -19,6 +19,7 @@ import {
   pushRecent,
   readHistory,
   readRecent,
+  openGridGame,
   setAccent,
   setTheme,
   writeHistory,
@@ -281,6 +282,12 @@ export function CommandPalette({ data }: { data: PaletteData }) {
       case "terminal":
         enterTerminal("");
         break;
+      case "play":
+        hide();
+        // After the palette's dialog has closed, so the game's dialog takes
+        // the top layer and focus.
+        setTimeout(openGridGame, 0);
+        break;
     }
   }
 
@@ -332,6 +339,10 @@ export function CommandPalette({ data }: { data: PaletteData }) {
         break;
       case "accent":
         setAccent(effect.value);
+        break;
+      case "play":
+        hide();
+        setTimeout(openGridGame, 0);
         break;
       case "clear":
         setLog([]);

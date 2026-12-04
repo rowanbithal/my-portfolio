@@ -20,6 +20,9 @@ function mulberry32(seed: number) {
   };
 }
 
+/** Window event that opens the game from elsewhere (the command palette). */
+export const GRID_GAME_EVENT = "grid:play";
+
 export type Phase = "ready" | "playing" | "over";
 
 export interface Bot {

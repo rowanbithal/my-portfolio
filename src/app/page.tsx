@@ -4,6 +4,8 @@ import { FeaturedProjects } from "@/components/featured-projects";
 import { getAllPosts, formatDate } from "@/lib/posts";
 import { CardAction, Eyebrow, Icon } from "@/components/ui";
 import { LivingGrid } from "@/components/grid/living-grid";
+import { NowSection } from "@/components/now-section";
+import { LabTeaser } from "@/components/lab-teaser";
 
 const D = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons";
 
@@ -33,10 +35,12 @@ function SectionHeading({
   number,
   title,
   href,
+  linkLabel = "View all",
 }: {
   number: string;
   title: string;
   href: string;
+  linkLabel?: string;
 }) {
   return (
     <div className="flex items-baseline justify-between border-b border-line pb-2">
@@ -48,7 +52,7 @@ function SectionHeading({
         href={href}
         className="font-mono text-xs text-(--color-muted) hover:text-(--color-accent)"
       >
-        View all →
+        {linkLabel} →
       </Link>
     </div>
   );
@@ -97,7 +101,7 @@ export default function Home() {
       <section className="rounded-lg border border-line bg-(--color-panel) p-3 sm:p-5">
         <p className="mb-4 px-1 text-sm leading-relaxed text-(--color-muted) sm:mb-5">
           <strong className="font-semibold text-(--color-ink)">Have a look around.</strong>{" "}
-          Who I am, the tools I use, what I&apos;ve built and what I&apos;m writing.
+          Who I am, the tools I use, what I&apos;ve built, what I&apos;m writing and where I&apos;m heading.
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           {/* About Me — 2 cols wide */}
@@ -205,8 +209,31 @@ export default function Home() {
               <CardAction>Read posts</CardAction>
             </span>
           </Link>
+
+          {/* Where I'm heading: a slim full-width strip */}
+          <Link
+            href="/fde"
+            className="group relative col-span-1 flex flex-col gap-3 overflow-hidden rounded-lg border border-line bg-surface px-6 py-5 transition-colors hover:border-(--color-accent) motion-reduce:transition-none sm:col-span-3 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <GradientOverlay />
+            <div className="flex items-center gap-4">
+              <Icon name="compass" className="h-6 w-6 shrink-0 text-(--color-accent)" />
+              <div>
+                <p className="font-mono text-xs text-(--color-muted)">Where I&apos;m heading</p>
+                <h2 className="mt-0.5 font-serif text-lg font-semibold">
+                  Why forward-deployed engineering
+                </h2>
+              </div>
+            </div>
+            <span className="sm:shrink-0">
+              <CardAction>Read the essay</CardAction>
+            </span>
+          </Link>
         </div>
       </section>
+
+      {/* What I'm doing at the moment */}
+      <NowSection />
 
       {/* Featured projects */}
       <section>
@@ -214,10 +241,18 @@ export default function Home() {
         <FeaturedProjects projects={featured} />
       </section>
 
+      {/* Agent Lab: a live trace that plays when scrolled into view */}
+      <section>
+        <SectionHeading number="02" title="Agent Lab" href="/lab" linkLabel="Open the lab" />
+        <div className="mt-6">
+          <LabTeaser eyebrow={false} />
+        </div>
+      </section>
+
       {/* Recent writing */}
       {recentPosts.length > 0 && (
         <section>
-          <SectionHeading number="02" title="Recent writing" href="/blog" />
+          <SectionHeading number="03" title="Recent writing" href="/blog" />
           <ul className="mt-6 flex flex-col divide-y divide-line">
             {recentPosts.map((post) => (
               <li key={post.slug} className="py-4">

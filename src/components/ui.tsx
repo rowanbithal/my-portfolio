@@ -11,7 +11,7 @@ export function Icon({
   name,
   className = "h-6 w-6",
 }: {
-  name: "user" | "wrench" | "rocket" | "newspaper" | "arrow-up-right" | "arrow-right";
+  name: "user" | "wrench" | "rocket" | "newspaper" | "compass" | "arrow-up-right" | "arrow-right";
   className?: string;
 }) {
   const paths: Record<typeof name, ReactNode> = {
@@ -36,6 +36,12 @@ export function Icon({
       <>
         <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
         <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z" />
+      </>
+    ),
+    compass: (
+      <>
+        <circle cx="12" cy="12" r="10" />
+        <path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" />
       </>
     ),
     "arrow-up-right": <path d="M7 17 17 7M8 7h9v9" />,

@@ -100,7 +100,7 @@ export function LivingGrid({ className = "" }: { className?: string }) {
         />
       </div>
 
-      <div className="mt-2 flex items-center justify-between gap-2 font-mono text-xs text-(--color-muted)">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 font-mono text-xs text-(--color-muted)">
         <div role="group" aria-label="Grid mode" className="flex items-center">
           <span aria-hidden className="pr-0.5">[</span>
           {MODES.map((m, i) => (

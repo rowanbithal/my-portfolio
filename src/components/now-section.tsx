@@ -1,19 +1,14 @@
 import Link from "next/link";
+import { NOW, NOW_UPDATED } from "@/data/about";
 
 /*
   "Now" block: what I'm doing at the moment. Server component, no JS.
   The status dot pulses (motion-safe only) to say "current". Mount it on
-  the home page; it takes the column's width.
+  the home page; it takes the column's width. The copy lives in
+  src/data/about.ts (the palette's `now` command prints the same lines).
 */
 
-// DRAFT COPY: Rowan to review
-const NOW = [
-  { label: "Working", text: "Software Engineer at Accenture, on my first project in Data & AI for financial services." },
-  { label: "Learning", text: "Building and learning about AI agents: tools, evals, and getting them into production." },
-  { label: "Steering", text: "Towards forward-deployed engineering: embedded with clients, shipping AI to production." },
-];
-
-export function NowSection({ updated = "Nov 2026" }: { updated?: string }) {
+export function NowSection({ updated = NOW_UPDATED }: { updated?: string }) {
   return (
     <section aria-labelledby="now-heading" className="rounded-lg border border-line bg-(--color-surface) p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">

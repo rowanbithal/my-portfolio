@@ -1,35 +1,30 @@
 // Client-side side effects for the palette. Theme goes through the shared
-// helper in src/lib/theme.ts. The accent picker keeps its applyAccent
-// private, so setAccent mirrors it exactly: the same data-accent attribute,
-// the same localStorage key (via src/lib/accent.ts) and the same
-// "accentchange" event the picker subscribes to, so the two stay in sync.
+// helper in src/lib/theme.ts, the accent through the accent picker's own
+// applyAccent (same attribute, storage key and "accentchange" event), so the
+// picker and the palette always agree.
 
-import { ACCENT_STORAGE_KEY, DEFAULT_ACCENT, isAccent, type AccentId } from "@/lib/accent";
+import { applyAccent } from "@/components/accent-picker";
+import { DEFAULT_ACCENT, isAccent, type AccentId } from "@/lib/accent";
 import { applyTheme, type ThemePreference } from "@/lib/theme";
-
-const ACCENT_CHANGE_EVENT = "accentchange";
+import { GRID_GAME_EVENT } from "@/lib/grid/game";
 
 export function setTheme(pref: ThemePreference) {
   applyTheme(pref);
 }
 
 export function setAccent(id: string) {
-  if (!isAccent(id)) return;
-  const root = document.documentElement;
-  if (id === DEFAULT_ACCENT) delete root.dataset.accent;
-  else root.dataset.accent = id;
-  try {
-    if (id === DEFAULT_ACCENT) localStorage.removeItem(ACCENT_STORAGE_KEY);
-    else localStorage.setItem(ACCENT_STORAGE_KEY, id);
-  } catch {
-    // Storage blocked: the choice still applies for this page view.
-  }
-  window.dispatchEvent(new Event(ACCENT_CHANGE_EVENT));
+  if (isAccent(id)) applyAccent(id);
 }
 
 export function currentAccent(): AccentId {
   const v = document.documentElement.dataset.accent;
   return isAccent(v) ? v : DEFAULT_ACCENT;
+}
+
+// ── The Survive grid game (the footer's easter egg) ─────────────────
+
+export function openGridGame() {
+  window.dispatchEvent(new Event(GRID_GAME_EVENT));
 }
 
 // ── Recent items ────────────────────────────────────────────────────
