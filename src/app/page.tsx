@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import { FeaturedProjects } from "@/components/featured-projects";
 import { getAllPosts, formatDate } from "@/lib/posts";
 import { CardAction, Eyebrow, Icon } from "@/components/ui";
-import { PixelGrid } from "@/components/pixel-grid";
+import { LivingGrid } from "@/components/grid/living-grid";
 
 const D = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons";
 
@@ -60,22 +60,37 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-16">
-      {/* Hero */}
-      <section className="pt-4 md:grid md:grid-cols-[minmax(0,1fr)_9rem] md:items-center md:gap-12 lg:grid-cols-[minmax(0,1fr)_11rem]">
+      {/* Hero: the headline beside the living grid */}
+      <section className="pt-4 md:grid md:grid-cols-[minmax(0,1fr)_19rem] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-16">
         <div>
           <Eyebrow>Hi, I am a</Eyebrow>
-          <h1 className="mt-3 font-serif text-2xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-[1.15]">
+          <h1 className="mt-3 font-serif text-2xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-[1.15] lg:text-5xl lg:leading-[1.1]">
             Software Engineer{" "}
             <span className="whitespace-nowrap text-(--color-accent)">at Accenture</span>
           </h1>
-          <p className="mt-4 max-w-prose text-lg leading-relaxed text-(--color-muted)">
-            working in Data &amp; AI for financial services. I graduated from the{" "}
+          <p className="mt-5 max-w-prose text-lg leading-relaxed text-(--color-muted)">
+            working in Data &amp; AI for financial services, where I build{" "}
+            <span className="text-(--color-ink)">AI agents</span>. I graduated from the{" "}
             <span className="text-(--color-ink)">University of Birmingham</span>{" "}
             with First-Class Honours in Computer Science, and I build full-stack
             systems and cloud infrastructure.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/projects"
+              className="rounded-md bg-(--color-accent) px-4 py-2 font-mono text-sm text-(--color-on-accent) hover:opacity-90"
+            >
+              See what I&apos;ve built →
+            </Link>
+            <Link
+              href="/about"
+              className="rounded-md border border-line px-4 py-2 font-mono text-sm transition-colors hover:border-(--color-accent) hover:text-(--color-accent) motion-reduce:transition-none"
+            >
+              About me
+            </Link>
+          </div>
         </div>
-        <PixelGrid cols={9} rows={9} className="hidden md:grid" />
+        <LivingGrid className="mt-10 md:mt-0" />
       </section>
 
       {/* Bento navigation grid, on a light panel band */}
