@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AccentPicker } from "@/components/accent-picker";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { PaletteButton } from "@/components/palette/palette-button";
 
 const links = [
   { href: "/", label: "Home" },
@@ -97,6 +98,7 @@ export function Nav({ siteName }: { siteName: string }) {
               })}
             </nav>
             <div className="flex items-center gap-1.5 sm:gap-2">
+              <PaletteButton />
               <ThemeToggle />
               <AccentPicker />
             </div>

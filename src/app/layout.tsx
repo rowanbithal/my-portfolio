@@ -3,6 +3,7 @@ import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { Palette } from "@/components/palette/palette";
 import { ACCENT_INIT_SCRIPT } from "@/lib/accent";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
@@ -44,6 +45,7 @@ export default function RootLayout({
             <Footer siteName={SITE_NAME} />
           </div>
         </div>
+        <Palette />
       </body>
     </html>
   );
