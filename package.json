@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --experimental-strip-types --test src/app/projects/firewall/lib/*.test.mjs"
+    "test": "node --experimental-strip-types --test src/app/projects/firewall/lib/*.test.mjs src/lib/agents/*.test.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
