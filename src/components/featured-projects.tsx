@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { isGame, type Project } from "@/data/projects";
+import { ProjectPreview } from "@/components/previews";
 
 /*
   "Selected work" on the home page.
@@ -18,6 +19,17 @@ import { isGame, type Project } from "@/data/projects";
   details right next to what was tapped instead of somewhere further down
   the page.
 */
+
+/**
+ * The panel's pieces rise into place one after another when it becomes the
+ * selected one (a few px and a fade, staggered). Off under reduced motion.
+ */
+function rise(active: boolean, step: number) {
+  const delay = ["delay-0", "delay-[60ms]", "delay-[120ms]", "delay-[180ms]"][step] ?? "delay-0";
+  return `transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none motion-reduce:translate-y-0 ${
+    active ? `translate-y-0 opacity-100 ${delay}` : "translate-y-1.5 opacity-0 delay-0"
+  }`;
+}
 
 type Cta = { href: string; label: string; arrow: "→" | "↗"; external: boolean };
 
@@ -243,18 +255,30 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                   active ? "visible opacity-100" : "invisible opacity-0"
                 }`}
               >
-                <div>
-                  <p className="inline-block rounded-md bg-(--color-accent-soft) px-2.5 py-1 font-mono text-[11px] tracking-[0.14em] text-(--color-accent) uppercase">
-                    {project.kind}
-                  </p>
+                <div className={rise(active, 0)}>
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="inline-block rounded-md bg-(--color-accent-soft) px-2.5 py-1 font-mono text-[11px] tracking-[0.14em] text-(--color-accent) uppercase">
+                      {project.kind}
+                    </p>
+                    <span aria-hidden className="pt-1 font-mono text-xs text-(--color-muted) tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                      <span className="opacity-50"> / </span>
+                      {String(projects.length).padStart(2, "0")}
+                    </span>
+                  </div>
                   <h3 className="mt-3 font-serif text-2xl font-semibold text-balance">
                     {project.title}
                   </h3>
                 </div>
-                <p className="text-sm leading-relaxed text-(--color-muted)">
+                <div className={rise(active, 1)}>
+                  <ProjectPreview project={project} active={active} />
+                </div>
+                <p className={`text-sm leading-relaxed text-(--color-muted) ${rise(active, 2)}`}>
                   {project.description}
                 </p>
-                <TechPills tech={project.tech} />
+                <div className={rise(active, 3)}>
+                  <TechPills tech={project.tech} />
+                </div>
                 <div className="mt-auto pt-1">
                   <Actions project={project} />
                 </div>
@@ -329,6 +353,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
               >
                 <div className="min-h-0 overflow-hidden">
                   <div className="flex flex-col gap-5 border-t border-line px-5 pt-4 pb-5">
+                    <ProjectPreview project={project} active={expanded} />
                     <p className="text-sm leading-relaxed text-(--color-muted)">
                       {project.description}
                     </p>
