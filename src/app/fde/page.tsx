@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CardAction, Eyebrow } from "@/components/ui";
 import { Scrolly } from "@/components/fde/scrolly";
 import { SpectrumSlider } from "@/components/fde/spectrum-slider";
+import { HeroDiagram } from "@/components/fde/hero-diagram";
 import {
   ACCENTURE_CITES,
   ACCENTURE_NOTE,
@@ -79,8 +80,13 @@ export default function FdePage() {
   return (
     <article className="flex flex-col gap-16 pb-8">
       {/* ── Hero ─────────────────────────────────────────────── */}
-      {/* DRAFT COPY: Rowan to review (INTRO in copy.ts) */}
-      <header className="pt-4">
+      {/* DRAFT COPY: Rowan to review (INTRO in copy.ts)
+          Fills the first screen under the header (cancelling main's top
+          padding) with the content centred vertically, so chapter 01 only
+          appears once you scroll. From lg the argument-in-one-card diagram
+          sits on the right. */}
+      <header className="-mt-12 flex min-h-[calc(100svh-var(--header-h))] snap-start flex-col justify-center py-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-center lg:gap-16">
+        <div>
         <Eyebrow>{INTRO.eyebrow}</Eyebrow>
         <h1 className="mt-3 max-w-4xl font-serif text-2xl font-semibold tracking-tight text-balance sm:text-[2.5rem] sm:leading-[1.15]">
           {INTRO.titleStart}{" "}
@@ -102,6 +108,10 @@ export default function FdePage() {
           ))}
         </nav>
         <p className="mt-8 font-mono text-xs text-(--color-muted)">↓ Scroll: the diagram follows the story.</p>
+        </div>
+        <div className="hidden lg:block">
+          <HeroDiagram />
+        </div>
       </header>
 
       {/* ── Scrollytelling ───────────────────────────────────── */}
@@ -139,45 +149,53 @@ export default function FdePage() {
           ))}
         </ol>
 
-        {/* DRAFT COPY: Rowan to review (AI_NATIVE) */}
-        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
-          <div>
-            <h3 className="font-serif text-xl font-semibold">{AI_NATIVE.title}</h3>
+        {/* DRAFT COPY: Rowan to review (AI_NATIVE)
+            Two paragraphs of similar length, so on wide screens they sit
+            side by side as two columns and end at roughly the same line. */}
+        <div className="mt-12">
+          <h3 className="font-serif text-xl font-semibold">{AI_NATIVE.title}</h3>
+          <div className="mt-3 grid gap-x-12 gap-y-3 lg:grid-cols-2">
             {AI_NATIVE.paragraphs.map((p, i) => (
-              <p key={i} className="mt-3 max-w-prose leading-relaxed text-(--color-muted)">
+              <p key={i} className="max-w-prose leading-relaxed text-(--color-muted)">
                 {p}
               </p>
             ))}
-            <p className="mt-3 font-mono text-xs text-(--color-muted)">
-              Sources: <Cites ids={AI_NATIVE.cites} />
-            </p>
           </div>
+          <p className="mt-3 font-mono text-xs text-(--color-muted)">
+            Sources: <Cites ids={AI_NATIVE.cites} />
+          </p>
+        </div>
 
-          <div>
-            {/* DRAFT COPY: Rowan to review (SIGNALS_INTRO) */}
-            <h3 className="font-serif text-xl font-semibold">The signal</h3>
-            <p className="mt-3 max-w-prose text-sm leading-relaxed text-(--color-muted)">{SIGNALS_INTRO}</p>
-            <ul className="mt-4 space-y-3">
-              {SIGNALS.map((s) => (
-                <li key={s.org} className="rounded-lg border border-line bg-(--color-surface) px-5 py-4">
-                  <p className="font-mono text-xs text-(--color-accent)">{s.org}</p>
-                  <blockquote className="mt-1 text-sm leading-relaxed">&ldquo;{s.quote}&rdquo;</blockquote>
-                  <p className="mt-1 font-mono text-xs text-(--color-muted)">
-                    <Cites ids={[s.source]} />
-                  </p>
-                </li>
-              ))}
-            </ul>
+        {/* DRAFT COPY: Rowan to review (SIGNALS_INTRO)
+            The quotes are one row of equal-height cards (2 × 2 below xl),
+            with the citation pinned to each card's foot. */}
+        <div className="mt-12">
+          <h3 className="font-serif text-xl font-semibold">The signal</h3>
+          {/* Intro and the Accenture note side by side on wide screens: both
+              short, so neither leaves the other a column of empty space. */}
+          <div className="mt-3 grid gap-x-12 gap-y-3 text-sm leading-relaxed text-(--color-muted) lg:grid-cols-2">
+            <p className="max-w-prose">{SIGNALS_INTRO}</p>
             {/* DRAFT COPY: Rowan to review (ACCENTURE_NOTE) */}
-            <p className="mt-4 max-w-prose text-sm leading-relaxed text-(--color-muted)">
+            <p className="max-w-prose">
               {ACCENTURE_NOTE} <span className="font-mono text-xs"><Cites ids={ACCENTURE_CITES} /></span>
             </p>
           </div>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {SIGNALS.map((s) => (
+              <li key={s.org} className="flex flex-col rounded-lg border border-line bg-(--color-surface) px-5 py-4">
+                <p className="font-mono text-xs text-(--color-accent)">{s.org}</p>
+                <blockquote className="mt-1 text-sm leading-relaxed">&ldquo;{s.quote}&rdquo;</blockquote>
+                <p className="mt-auto pt-2 font-mono text-xs text-(--color-muted)">
+                  <Cites ids={[s.source]} />
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <h3 className="mt-10 font-serif text-xl font-semibold">The evidence I can point to</h3>
+        <h3 className="mt-12 font-serif text-xl font-semibold">The evidence I can point to</h3>
         {/* DRAFT COPY: Rowan to review (EVIDENCE) */}
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid gap-4 md:grid-cols-3">
           {EVIDENCE.map((e) => {
             const inner = (
               <>
@@ -217,35 +235,43 @@ export default function FdePage() {
       {/* ── How I'm getting there ────────────────────────────── */}
       <section aria-labelledby="getting-there">
         <SectionHeading number="08" title="How I'm getting there" id="getting-there" />
-        {/* DRAFT COPY: Rowan to review (STEPS) */}
-        <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {/* DRAFT COPY: Rowan to review (STEPS)
+            A ruled timeline rather than a row of cards: each step is a full-
+            width row (status and title, then the body), so steps with more to
+            say just take another line instead of leaving their neighbours
+            half empty. The "Next" row is tinted with a dashed border. */}
+        <ol className="mt-6 flex flex-col gap-3">
           {STEPS.map((s, i) => {
             const next = s.status === "Next";
             return (
               <li
                 key={s.status}
-                className={`relative flex flex-col rounded-lg border p-6 ${
+                className={`grid gap-x-8 gap-y-2 rounded-lg border px-6 py-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${
                   next
                     ? "border-dashed border-(--color-accent) bg-(--color-accent-soft)"
                     : "border-line bg-(--color-surface)"
                 }`}
               >
-                <p className="flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-(--color-accent) uppercase">
-                  <span
-                    aria-hidden
-                    className={`h-2 w-2 rounded-[1px] ${next ? "border border-dashed border-(--color-accent)" : "bg-(--color-accent)"}`}
-                  />
-                  {String(i + 1).padStart(2, "0")} · {s.status}
-                </p>
-                <h3 className="mt-2 font-serif text-lg font-semibold">{s.title}</h3>
-                <p className={`mt-2 text-sm leading-relaxed ${next ? "text-(--color-ink)" : "text-(--color-muted)"}`}>
-                  {s.body}
-                </p>
-                {s.href && (
-                  <Link href={s.href} className="mt-4 font-mono text-xs text-(--color-accent) hover:underline">
-                    {s.linkLabel} →
-                  </Link>
-                )}
+                <div>
+                  <p className="flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-(--color-accent) uppercase">
+                    <span
+                      aria-hidden
+                      className={`h-2 w-2 rounded-[1px] ${next ? "border border-dashed border-(--color-accent)" : "bg-(--color-accent)"}`}
+                    />
+                    {String(i + 1).padStart(2, "0")} · {s.status}
+                  </p>
+                  <h3 className="mt-2 font-serif text-lg font-semibold text-balance">{s.title}</h3>
+                </div>
+                <div className="md:pt-6">
+                  <p className={`max-w-prose text-sm leading-relaxed ${next ? "text-(--color-ink)" : "text-(--color-muted)"}`}>
+                    {s.body}
+                  </p>
+                  {s.href && (
+                    <Link href={s.href} className="mt-3 inline-block font-mono text-xs text-(--color-accent) hover:underline">
+                      {s.linkLabel} →
+                    </Link>
+                  )}
+                </div>
               </li>
             );
           })}
