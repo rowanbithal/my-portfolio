@@ -71,6 +71,13 @@
   }
 }
 
+/*
+  `stage:` the /fde scrollytelling pins its chapters in a viewport-tall
+  stage only where one chapter and the diagram fit side by side: lg and
+  up, on a screen at least 40rem tall. Elsewhere the chapters stack.
+*/
+@custom-variant stage (@media (min-width: 64rem) and (min-height: 40rem));
+
 :root {
   color-scheme: light dark;
 }
@@ -308,4 +315,13 @@ body {
 .prose h2,
 .prose h3 {
   font-family: var(--font-serif);
+}
+
+/*
+  /fde scrollytelling: each chapter "beat" is a snap point. Proximity, not
+  mandatory, and only while that component is on the page, so the rest of
+  the essay (and every other page) scrolls freely.
+*/
+html:has([data-fde-snap]) {
+  scroll-snap-type: y proximity;
 }
