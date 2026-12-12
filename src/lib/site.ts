@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 /*
   Site-wide facts for metadata, the sitemap, robots.txt and link-preview
-  images. SITE_URL is the absolute origin that link previews and the sitemap
-  point at: set NEXT_PUBLIC_SITE_URL once a custom domain is live. On Vercel
-  it falls back to the production domain, then to the current deployment.
+  images. SITE_URL is the absolute origin that canonical URLs, link previews
+  and the sitemap point at: the custom domain, unless NEXT_PUBLIC_SITE_URL
+  overrides it (for example to test previews on another host).
 */
 
 export const SITE_NAME = "Rowan Bithal";
@@ -15,9 +15,7 @@ export const SITE_DESCRIPTION =
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
-  if (vercel) return `https://${vercel}`;
-  return "https://my-personal-site-caad-rowanbithals-projects.vercel.app";
+  return "https://rowan.bithal.net";
 }
 
 export const SITE_URL = resolveSiteUrl();
