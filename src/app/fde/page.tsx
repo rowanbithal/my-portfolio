@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CardAction, Eyebrow } from "@/components/ui";
 import { Scrolly } from "@/components/fde/scrolly";
 import { SpectrumSlider } from "@/components/fde/spectrum-slider";
+import { HeroDiagram } from "@/components/fde/hero-diagram";
 import {
   ACCENTURE_CITES,
   ACCENTURE_NOTE,
@@ -82,8 +83,10 @@ export default function FdePage() {
       {/* DRAFT COPY: Rowan to review (INTRO in copy.ts)
           Fills the first screen under the header (cancelling main's top
           padding) with the content centred vertically, so chapter 01 only
-          appears once you scroll. */}
-      <header className="-mt-12 flex min-h-[calc(100svh-var(--header-h))] snap-start flex-col justify-center py-12">
+          appears once you scroll. From lg the argument-in-one-card diagram
+          sits on the right. */}
+      <header className="-mt-12 flex min-h-[calc(100svh-var(--header-h))] snap-start flex-col justify-center py-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-center lg:gap-16">
+        <div>
         <Eyebrow>{INTRO.eyebrow}</Eyebrow>
         <h1 className="mt-3 max-w-4xl font-serif text-2xl font-semibold tracking-tight text-balance sm:text-[2.5rem] sm:leading-[1.15]">
           {INTRO.titleStart}{" "}
@@ -105,6 +108,10 @@ export default function FdePage() {
           ))}
         </nav>
         <p className="mt-8 font-mono text-xs text-(--color-muted)">↓ Scroll: the diagram follows the story.</p>
+        </div>
+        <div className="hidden lg:block">
+          <HeroDiagram />
+        </div>
       </header>
 
       {/* ── Scrollytelling ───────────────────────────────────── */}
