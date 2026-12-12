@@ -79,8 +79,11 @@ export default function FdePage() {
   return (
     <article className="flex flex-col gap-16 pb-8">
       {/* ── Hero ─────────────────────────────────────────────── */}
-      {/* DRAFT COPY: Rowan to review (INTRO in copy.ts) */}
-      <header className="pt-4">
+      {/* DRAFT COPY: Rowan to review (INTRO in copy.ts)
+          Fills the first screen under the header (cancelling main's top
+          padding) with the content centred vertically, so chapter 01 only
+          appears once you scroll. */}
+      <header className="-mt-12 flex min-h-[calc(100svh-var(--header-h))] snap-start flex-col justify-center py-12">
         <Eyebrow>{INTRO.eyebrow}</Eyebrow>
         <h1 className="mt-3 max-w-4xl font-serif text-2xl font-semibold tracking-tight text-balance sm:text-[2.5rem] sm:leading-[1.15]">
           {INTRO.titleStart}{" "}
