@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import Image from "next/image";
 import { PhoneDemo } from "@/components/phone-demo";
 
-export const metadata: Metadata = {
-  title: "MarketRoom",
-  description:
-    "A social-first financial intelligence app: personalised market news, portfolio tracking and asset-linked discussion, with AI daily debriefs.",
-};
+export const metadata: Metadata = pageMeta("/projects/marketroom");
 
 // next.config.mjs rewrites /demos/marketroom/* to the SPA's index.html.
 const DEMO_URL = "/demos/marketroom";

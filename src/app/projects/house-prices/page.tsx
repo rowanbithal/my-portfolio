@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import Link from "next/link";
 // Imported on the server only, for metrics and form options. The browser fetches the
 // same file from /models/house-prices.json to get the trees.
@@ -6,11 +7,7 @@ import modelJson from "../../../../public/models/house-prices.json";
 import { Estimator } from "./estimator";
 import type { HousePriceModel } from "./model";
 
-export const metadata: Metadata = {
-  title: "London House Price Model",
-  description:
-    "A Random Forest trained on HM Land Registry sales, running entirely in your browser.",
-};
+export const metadata: Metadata = pageMeta("/projects/house-prices");
 
 const model = modelJson as unknown as HousePriceModel;
 const { meta, metrics } = model;

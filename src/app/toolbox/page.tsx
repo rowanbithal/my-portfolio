@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import { projects } from "@/data/projects";
 import { layoutGraph } from "@/components/skills-graph/layout";
 import { SkillsExplorer } from "@/components/skills-graph/skills-explorer";
 import { categories } from "./tools";
 
-export const metadata: Metadata = { title: "Toolbox" };
+export const metadata: Metadata = pageMeta("/toolbox");
 
 export default function ToolboxPage() {
   // Static radial layout, computed once at build time.

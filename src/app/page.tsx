@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { FeaturedProjects } from "@/components/featured-projects";
@@ -6,6 +8,8 @@ import { CardAction, Eyebrow, Icon } from "@/components/ui";
 import { LivingGrid } from "@/components/grid/living-grid";
 import { NowSection } from "@/components/now-section";
 import { LabTeaser } from "@/components/lab-teaser";
+
+export const metadata: Metadata = pageMeta("/");
 
 const D = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons";
 

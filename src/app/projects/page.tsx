@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import { projects } from "@/data/projects";
 import { ProjectsExplorer } from "./projects-explorer";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = pageMeta("/projects");
 
 export default function ProjectsPage() {
   return (

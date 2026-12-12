@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CardAction, Eyebrow, Icon } from "@/components/ui";
@@ -26,7 +27,7 @@ import {
   type Span,
 } from "@/data/about";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMeta("/about");
 
 function Spans({ spans }: { spans: Span[] }) {
   return spans.map((s, i) => {

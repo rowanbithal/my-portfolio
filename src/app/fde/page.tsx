@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import Link from "next/link";
 import { CardAction, Eyebrow } from "@/components/ui";
 import { Scrolly } from "@/components/fde/scrolly";
@@ -28,11 +29,7 @@ import {
   docs/research/fde-and-ai-native.md.
 */
 
-export const metadata: Metadata = {
-  title: "Forward-deployed engineering",
-  description:
-    "Why I'm steering my career towards forward-deployed engineering, and why I think AI agents make it the future of software engineering and tech consulting.",
-};
+export const metadata: Metadata = pageMeta("/fde");
 
 function SectionHeading({ number, title, id }: { number: string; title: string; id: string }) {
   return (

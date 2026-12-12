@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPost, formatDate } from "@/lib/posts";
+import { pageMetadata } from "@/lib/site";
 
 // Pre-render every post at build time.
 export function generateStaticParams() {
@@ -17,7 +18,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return { title: post.title, description: post.summary };
+  return pageMetadata({
+    title: post.title,
+    description: post.summary,
+    path: `/blog/${post.slug}`,
+    type: "article",
+    publishedTime: post.date || undefined,
+  });
 }
 
 export default async function PostPage({
