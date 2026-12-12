@@ -462,9 +462,10 @@ button on phones.
 `copy.ts`.
 - **Scrolly** (`scrolly.tsx` + `scene-grid.tsx`): on wide, tall-enough
   screens (the `stage:` variant) one viewport-tall stage pins under the
-  header and five invisible beats scroll past it, each a `proximity` snap
-  point; the chapter text cross-fades (motion-safe) beside the morphing
-  diagram, inactive chapters are `inert`, and step buttons jump to a
+  header and five invisible beats (`--fde-beat`, about half a screen) scroll
+  past it, each a `proximity` snap point; the chapter text rides the scroll
+  (drifts and fades, motion-safe) beside the morphing diagram, the step bars
+  fill as you go, a "Keep scrolling · next: …" cue names the next chapter, inactive chapters are `inert`, and step buttons jump to a
   chapter. Elsewhere the chapters stack, each with its own compact diagram.
 - **Spectrum slider** (`spectrum-slider.tsx`): a native range input with four
   dial bars and the forward-deployed zone drawn on the track.

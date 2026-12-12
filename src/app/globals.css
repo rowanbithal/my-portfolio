@@ -325,3 +325,8 @@ body {
 html:has([data-fde-snap]) {
   scroll-snap-type: y proximity;
 }
+
+/* How much scroll moves the /fde stage on by one chapter. */
+:root {
+  --fde-beat: 55svh;
+}
