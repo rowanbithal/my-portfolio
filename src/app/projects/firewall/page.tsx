@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import Link from "next/link";
 import { FirewallTerminal } from "./firewall-terminal";
 import { ConcurrencyDemo } from "./concurrency-demo";
 
-export const metadata: Metadata = {
-  title: "Firewall Configuration Manager",
-  description:
-    "Interactive, in-browser simulation of a concurrent C firewall rule server: add, check, delete and list rules, and watch a mutex keep shared state consistent.",
-};
+export const metadata: Metadata = pageMeta("/projects/firewall");
 
 const commands: [string, string, string][] = [
   ["A <rule>", "Add a rule", "Rule added · Invalid rule"],

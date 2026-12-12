@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import Link from "next/link";
 import { NoteSpaceApp } from "./notespace-app";
 
-export const metadata: Metadata = {
-  title: "NoteSpace",
-  description:
-    "A live rebuild of the Music Room Booking System: book practice rooms, manage your bookings and see usage stats.",
-};
+export const metadata: Metadata = pageMeta("/projects/notespace");
 
 const TECH = ["Next.js", "TypeScript", "PostgreSQL", "Route Handlers"];
 

@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/ui";
 import { PixelGrid } from "@/components/pixel-grid";
 import { AgentLab } from "./agent-lab";
 
-export const metadata: Metadata = {
-  title: "Agent Lab",
-  description:
-    "Live, transparent AI-agent demos running against this site's real APIs: the loop, the tool calls, and a human approval before anything is written.",
-};
+export const metadata: Metadata = pageMeta("/lab");
 
 function SectionHeading({ n, children, id }: { n: string; children: ReactNode; id: string }) {
   return (

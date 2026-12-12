@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-metadata";
 import Link from "next/link";
 import { getAllPosts, formatDate } from "@/lib/posts";
 
-export const metadata: Metadata = { title: "Writing" };
+export const metadata: Metadata = pageMeta("/blog");
 
 export default function BlogPage() {
   const posts = getAllPosts();

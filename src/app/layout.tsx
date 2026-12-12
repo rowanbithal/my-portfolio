@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { Palette } from "@/components/palette/palette";
 import { ACCENT_INIT_SCRIPT } from "@/lib/accent";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
@@ -13,15 +14,22 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_NAME = "Rowan Bithal";
-const SITE_TAGLINE = "Software Engineer Portfolio";
-
 export const metadata: Metadata = {
+  // Resolves relative canonical, Open Graph and image URLs to absolute ones.
+  metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_NAME,
     template: `%s · ${SITE_NAME}`,
   },
-  description: SITE_TAGLINE,
+  description: SITE_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: "en_GB",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
