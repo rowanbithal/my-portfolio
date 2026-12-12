@@ -9,14 +9,14 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { PaletteButton } from "@/components/palette/palette-button";
 
 /*
-  Six sections, one row. Each link has a tier: the width from which it sits
+  Five sections, one row. Each link has a tier: the width from which it sits
   in the row as text. Below that width it lives in the "More" menu instead,
   so the row never overflows (it fits a 320px phone):
 
-    < 640px   Work · Blog · About · More (Lab, Toolbox, FDE)   short labels
+    < 640px   Work · Blog · About · More (Toolbox, FDE)   short labels
               (gaps tighten below 360px so it still fits at 320)
-    640–1023  Projects · [Lab · Toolbox from 768] · Writing · About · More
-    ≥ 1024px  Projects · Lab · Toolbox · Writing · FDE · About   (no More)
+    640–1023  Projects · [Toolbox from 768] · Writing · About · More
+    ≥ 1024px  Projects · Toolbox · Writing · FDE · About   (no More)
 
   Tailwind needs whole class names, hence the lookup tables.
 */
@@ -24,7 +24,6 @@ type Tier = "all" | "md" | "lg";
 
 const links: { href: string; label: string; short?: string; desc: string; tier: Tier }[] = [
   { href: "/projects", label: "Projects", short: "Work", desc: "What I've built", tier: "all" },
-  { href: "/lab", label: "Lab", desc: "Agent Lab: live demos", tier: "md" },
   { href: "/toolbox", label: "Toolbox", desc: "The skills graph", tier: "md" },
   { href: "/blog", label: "Writing", short: "Blog", desc: "Posts and notes", tier: "all" },
   { href: "/fde", label: "FDE", desc: "Why FDE: an essay", tier: "lg" },

@@ -74,14 +74,6 @@ export const PAGES = {
       "A social-first financial intelligence app: personalised market news, portfolio tracking and asset-linked discussion, with AI daily debriefs.",
     priority: 0.7,
   },
-  "/lab": {
-    title: "Agent Lab",
-    ogTitle: "Agent Lab",
-    eyebrow: "Lab",
-    description:
-      "Live, transparent AI-agent demos running against this site's real APIs: the loop, the tool calls, and a human approval before anything is written.",
-    priority: 0.8,
-  },
   "/fde": {
     title: "Forward-deployed engineering",
     ogTitle: "Forward-deployed engineering",

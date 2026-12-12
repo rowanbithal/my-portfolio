@@ -114,7 +114,7 @@ export function Scrolly() {
             }}
             data-step={i}
             aria-labelledby={`chapter-${i}`}
-            className={`flex min-h-[70vh] flex-col justify-center py-10 transition-opacity duration-500 motion-reduce:transition-none lg:min-h-[75vh] ${
+            className={`flex min-h-[40vh] flex-col justify-center py-8 transition-opacity duration-500 motion-reduce:transition-none lg:min-h-[50vh] ${
               i === active ? "" : "lg:opacity-55"
             }`}
           >

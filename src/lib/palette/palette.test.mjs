@@ -92,7 +92,6 @@ const data = {
     play: "https://play.bithal.net",
     marketroomDemo: "/demos/marketroom",
     fde: "/fde",
-    lab: "/lab",
   },
 };
 const accents = ["teal", "pink", "blue", "amber", "purple"];
@@ -115,7 +114,7 @@ test("tokenize and paths", () => {
 
 test("help lists every command", () => {
   const out = text(run("help", ctx()));
-  for (const c of ["whoami", "ls", "cat", "cd", "open", "theme", "accent", "contact", "skills", "now", "fde", "lab", "play", "sudo", "history", "clear", "exit"]) {
+  for (const c of ["whoami", "ls", "cat", "cd", "open", "theme", "accent", "contact", "skills", "now", "fde", "play", "sudo", "history", "clear", "exit"]) {
     assert.match(out, new RegExp(`^${c}`, "m"));
   }
 });
@@ -185,24 +184,20 @@ test("now, fde link to /fde; sudo hire-me is playful", () => {
   assert.match(text(run("sudo rm -rf /", ctx())), /sudoers/);
 });
 
-test("lab and fde are pages: cd, open, ls, and the lab/play commands", () => {
-  assert.deepEqual(run("cd lab", ctx()).effect, { kind: "navigate", href: "/lab" });
+test("fde is a page and lab is gone: cd, open, ls, and the play command", () => {
   assert.deepEqual(run("cd fde", ctx()).effect, { kind: "navigate", href: "/fde" });
-  assert.deepEqual(run("cd ../lab", ctx({ cwd: ["projects"] })).effect, { kind: "navigate", href: "/lab" });
-  assert.deepEqual(run("cd lab", ctx({ cwd: ["projects", "marketroom"] })).effect, { kind: "navigate", href: "/lab" });
-  assert.deepEqual(run("open lab", ctx()).effect, { kind: "navigate", href: "/lab" });
+  assert.deepEqual(run("cd ../fde", ctx({ cwd: ["projects"] })).effect, { kind: "navigate", href: "/fde" });
   assert.deepEqual(run("open fde", ctx()).effect, { kind: "navigate", href: "/fde" });
-  assert.equal(routeFor(["lab"], data), "/lab");
   assert.equal(routeFor(["fde"], data), "/fde");
-  assert.match(text(run("ls", ctx())), /lab\/\s+fde\//);
-  assert.ok(links(run("ls lab", ctx())).includes("/lab"));
+  assert.equal(routeFor(["lab"], data), null);
+  assert.match(text(run("ls", ctx())), /about\/\s+fde\//);
+  assert.doesNotMatch(text(run("ls", ctx())), /lab/);
   assert.ok(links(run("ls fde", ctx())).includes("/fde"));
-  assert.ok(links(run("lab", ctx())).includes("/lab"));
-  assert.ok(links(run("fde", ctx())).includes("/lab"));
+  assert.ok(links(run("fde", ctx())).includes("/fde"));
+  assert.ok(!links(run("fde", ctx())).includes("/lab"));
   assert.match(text(run("now", ctx())), /^Now line\.\n.*engineering\.\nWhy forward-deployed/);
   assert.ok(links(run("skills", ctx())).includes("/toolbox"));
   assert.deepEqual(run("play", ctx()).effect, { kind: "play" });
-  assert.deepEqual(complete("cd l", ctx()), { value: "cd lab ", options: [] });
   assert.deepEqual(complete("open f", ctx()), { value: "open fde ", options: [] });
 });
 

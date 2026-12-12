@@ -1,7 +1,6 @@
-// The About page's copy, in one place. The About page renders it, the Agent
-// Lab's knowledge base (src/lib/agents/knowledge.ts) indexes it, and the
+// The About page's copy, in one place. The About page renders it and the
 // command palette (src/lib/palette/build-data.ts) prints it, so a change here
-// reaches all three. Type-only imports only: the unit tests load this file
+// reaches both. Type-only imports only: the unit tests load this file
 // straight from Node.
 
 import type { CareerEntry, NextEntry } from "@/components/about/career-timeline";
@@ -133,7 +132,7 @@ export const ASK_ME_ABOUT = [
   { label: "RL bots", href: "/projects" },
   { label: "Full-stack apps", href: "/projects/marketroom" },
   { label: "CI/CD", href: "/projects/notespace" },
-  { label: "AI agents", href: "/lab" },
+  { label: "AI agents", href: "/fde" },
 ];
 
 export const CONTACT_LEAD = "Want to talk about a project or opportunity? Reach me at";
@@ -153,27 +152,3 @@ export function hobbiesSentence(): string {
   return `Outside of code ${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}.`;
 }
 
-/**
- * The About page as plain-text documents, for the Agent Lab's site.search
- * index. Every sentence comes from the constants above.
- */
-export function aboutKnowledge(): { title: string; text: string }[] {
-  const docs = [
-    { title: "About Rowan", text: `${plainText(INTRO)} ${QUICK_FACTS.join(". ")}.` },
-    {
-      title: "What Rowan is doing now",
-      text: [CURRENTLY.dayJob, CURRENTLY.side, CURRENTLY.heading].map((c) => `${c.kicker}: ${c.title}. ${c.body}`).join(" "),
-    },
-    {
-      title: "What Rowan works with",
-      text: SKILL_GROUPS.map((g) => `${g.name}: ${g.skills.join(", ")}.`).join(" "),
-    },
-    ...[...CAREER].reverse().map((c) => ({
-      title: `Rowan's timeline: ${c.current ? c.org : c.title}`,
-      text: `${c.period}, ${c.title}${c.current ? ` at ${c.org}` : ` (${c.org})`}. ${c.body}`,
-    })),
-    { title: "Where Rowan is heading", text: `${NEXT.title}. ${NEXT.body}` },
-    { title: "Rowan outside of code", text: `${hobbiesSentence()} ${CONTACT_LEAD} ${EMAIL}.` },
-  ];
-  return docs;
-}

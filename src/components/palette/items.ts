@@ -39,7 +39,6 @@ export function buildItems(data: PaletteData): PaletteItem[] {
     { id: "page:/toolbox", group: "Pages", title: "Toolbox", hint: "/toolbox", action: { kind: "navigate", href: "/toolbox" }, keywords: ["skills", "tools", "stack"] },
     { id: "page:/blog", group: "Pages", title: "Writing", hint: "/blog", action: { kind: "navigate", href: "/blog" }, keywords: ["blog", "posts"] },
     { id: "page:/about", group: "Pages", title: "About", hint: "/about", action: { kind: "navigate", href: "/about" }, keywords: ["bio", "me", "timeline", "cv"] },
-    { id: "page:/lab", group: "Pages", title: "Agent Lab", subtitle: "Watch an agent call this site's real APIs", hint: "/lab", action: { kind: "navigate", href: "/lab" }, keywords: ["ai", "agents", "llm", "tools", "demo", "trace"] },
     { id: "page:/fde", group: "Pages", title: "Why FDE", subtitle: "Forward-deployed engineering, an essay", hint: "/fde", action: { kind: "navigate", href: "/fde" }, keywords: ["forward deployed engineering", "essay", "thesis", "career", "ai native"] },
   ];
 
