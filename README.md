@@ -64,6 +64,23 @@ inline when you want something interactive.
 
 The slug comes from the filename, so this becomes `/blog/my-post`.
 
+## Design checks (Impeccable)
+
+The open-source [Impeccable](https://github.com/pbakaus/impeccable) skill
+(Apache 2.0, v4.13.8) lives in `.claude/skills/impeccable`, so Claude Code
+picks it up in this repo. Try `/impeccable audit the home page` or
+`/impeccable critique the about page`. Its deterministic detector also runs
+without an agent:
+
+```bash
+npm run build && npm start   # in one terminal
+.claude/skills/impeccable/scripts/impeccable detect http://localhost:3000/
+```
+
+The launcher downloads a checksummed engine binary from the project's GitHub
+releases on first run, and the skill sends anonymous usage data to
+impeccable.style unless you run `impeccable telemetry off`.
+
 ## Deploying
 
 The easiest path is **Vercel**: push this repo to GitHub, import it at

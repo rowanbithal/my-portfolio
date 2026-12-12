@@ -140,10 +140,10 @@ export default function AboutPage() {
 
       {/* ── Currently (the page's one panel band) ────────── */}
       <section aria-labelledby="currently" className="rounded-lg border border-line bg-(--color-panel) p-3 sm:p-5">
-        <p id="currently" className="mb-4 px-1 text-sm leading-relaxed text-(--color-muted) sm:mb-5">
-          <strong className="font-semibold text-(--color-ink)">Currently.</strong>{" "}
+        <div className="mb-4 px-1 text-sm leading-relaxed text-(--color-muted) sm:mb-5">
+          <h2 id="currently" className="inline font-semibold text-(--color-ink)">Currently.</h2>{" "}
           {CURRENTLY.lead}
-        </p>
+        </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           <div className="flex flex-col rounded-lg border border-line bg-surface p-6">
             <Icon name="user" className="mb-3 h-6 w-6 text-(--color-accent)" />

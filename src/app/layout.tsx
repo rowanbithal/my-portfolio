@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -12,6 +13,18 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+});
+
+// The site's main face, self-hosted (OFL, from @fontsource/ia-writer-mono 5.3.1).
+// Regular and bold only: nothing on the site sets italic.
+const iaWriter = localFont({
+  src: [
+    { path: "./fonts/ia-writer-mono/ia-writer-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ia-writer-mono/ia-writer-mono-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-ia-writer-mono",
+  display: "swap",
+  fallback: ["monospace"],
 });
 
 export const metadata: Metadata = {
@@ -40,11 +53,11 @@ export default function RootLayout({
   return (
     // The inline script sets data-theme and data-accent before React
     // hydrates, so the attributes can differ from the server HTML.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${mono.variable} ${iaWriter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + ACCENT_INIT_SCRIPT }} />
       </head>
-      <body className={mono.variable}>
+      <body>
         <div className="flex min-h-dvh flex-col">
           {/* Full-width sticky band; its contents share the column below. */}
           <Nav siteName={SITE_NAME} />

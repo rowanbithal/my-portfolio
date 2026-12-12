@@ -307,7 +307,7 @@ function ProjectNodeLink({
           lit ? "opacity-100" : "opacity-0"
         }`}
       />
-      <span className="truncate font-mono text-[10px] text-(--color-muted)">
+      <span className="truncate font-mono text-[11px] text-(--color-muted)">
         {node.project.kind}
       </span>
       <span

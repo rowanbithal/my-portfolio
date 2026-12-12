@@ -155,11 +155,11 @@ export default function Home() {
                 >
                   <img
                     src={tool.src}
-                    alt={tool.name}
+                    alt=""
                     className="h-8 w-8 transition-transform duration-200 group-hover:scale-110"
                     style={{ transitionDelay: `${i * 40}ms` }}
                   />
-                  <span className="font-mono text-[10px] text-(--color-muted)">
+                  <span className="font-mono text-[11px] text-(--color-muted)">
                     {tool.name}
                   </span>
                 </div>

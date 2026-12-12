@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { isGame, type Project } from "@/data/projects";
 import { ProjectPreview } from "@/components/previews";
+import { previewKind } from "@/lib/project-meta";
 
 /*
   "Selected work" on the home page.
@@ -85,6 +86,25 @@ function CtaLink({ cta, variant }: { cta: Cta; variant: "primary" | "secondary" 
   );
 }
 
+/**
+ * Stands in for a project preview that hasn't been shown yet. The previews
+ * are SVG/DOM drawings with hundreds of nodes each, and every project has
+ * two (desktop tab panel + phone accordion), so rendering them all up front
+ * made the home page HTML ~200 KB heavier. Same box as PreviewFrame
+ * (title bar + h-36 body), so the shared grid cell keeps its height.
+ */
+function PreviewPlaceholder({ project }: { project: Project }) {
+  if (!previewKind(project)) return null;
+  return (
+    <div aria-hidden className="overflow-hidden rounded-lg border border-line bg-(--color-bg)">
+      <div className="border-b border-line px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] uppercase">
+        &nbsp;
+      </div>
+      <div className="h-36" />
+    </div>
+  );
+}
+
 function TechPills({ tech }: { tech: string[] }) {
   const labelId = useId();
   return (
@@ -124,6 +144,12 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState(0);
   // The accordion may be fully closed, so it keeps its own state.
   const [open, setOpen] = useState<number | null>(0);
+  // Previews mount the first time their project is shown, then stay mounted
+  // (so switching back is instant). Index 0 starts open in both layouts.
+  const [seenTab, setSeenTab] = useState<ReadonlySet<number>>(() => new Set([0]));
+  const [seenAcc, setSeenAcc] = useState<ReadonlySet<number>>(() => new Set([0]));
+  const markSeen = (set: typeof setSeenTab, i: number) =>
+    set((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const headerRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
@@ -134,6 +160,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
 
   function select(i: number) {
     setSelected(i);
+    markSeen(setSeenTab, i);
     tabRefs.current[i]?.focus();
   }
 
@@ -158,6 +185,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
     const opening = open !== i;
     setOpen(opening ? i : null);
     if (!opening) return;
+    markSeen(setSeenAcc, i);
     // When a card above collapses, the tapped header can slide up out of
     // view; bring it back once the collapse (300ms) has finished.
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -201,7 +229,10 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                 aria-selected={active}
                 aria-controls={panelId(i)}
                 tabIndex={active ? 0 : -1}
-                onClick={() => setSelected(i)}
+                onClick={() => {
+                  setSelected(i);
+                  markSeen(setSeenTab, i);
+                }}
                 onKeyDown={(e) => onTabKeyDown(e, i)}
                 className={`group relative flex w-full grow flex-col overflow-hidden rounded-lg border px-5 py-4 text-left transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) motion-reduce:transition-none ${
                   active
@@ -271,7 +302,11 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                   </h3>
                 </div>
                 <div className={rise(active, 1)}>
-                  <ProjectPreview project={project} active={active} />
+                  {seenTab.has(i) ? (
+                    <ProjectPreview project={project} active={active} />
+                  ) : (
+                    <PreviewPlaceholder project={project} />
+                  )}
                 </div>
                 <p className={`text-sm leading-relaxed text-(--color-muted) ${rise(active, 2)}`}>
                   {project.description}
@@ -353,7 +388,11 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
               >
                 <div className="min-h-0 overflow-hidden">
                   <div className="flex flex-col gap-5 border-t border-line px-5 pt-4 pb-5">
-                    <ProjectPreview project={project} active={expanded} />
+                    {seenAcc.has(i) ? (
+                      <ProjectPreview project={project} active={expanded} />
+                    ) : (
+                      <PreviewPlaceholder project={project} />
+                    )}
                     <p className="text-sm leading-relaxed text-(--color-muted)">
                       {project.description}
                     </p>
