@@ -60,7 +60,6 @@ export function buildPaletteData(): PaletteData {
       play: "https://play.bithal.net",
       marketroomDemo: "/demos/marketroom",
       fde: "/fde",
-      lab: "/lab",
     },
   };
 }

@@ -7,7 +7,6 @@ import { getAllPosts, formatDate } from "@/lib/posts";
 import { CardAction, Eyebrow, Icon } from "@/components/ui";
 import { LivingGrid } from "@/components/grid/living-grid";
 import { NowSection } from "@/components/now-section";
-import { LabTeaser } from "@/components/lab-teaser";
 
 export const metadata: Metadata = pageMeta("/");
 
@@ -245,18 +244,10 @@ export default function Home() {
         <FeaturedProjects projects={featured} />
       </section>
 
-      {/* Agent Lab: a live trace that plays when scrolled into view */}
-      <section>
-        <SectionHeading number="02" title="Agent Lab" href="/lab" linkLabel="Open the lab" />
-        <div className="mt-6">
-          <LabTeaser eyebrow={false} />
-        </div>
-      </section>
-
       {/* Recent writing */}
       {recentPosts.length > 0 && (
         <section>
-          <SectionHeading number="03" title="Recent writing" href="/blog" />
+          <SectionHeading number="02" title="Recent writing" href="/blog" />
           <ul className="mt-6 flex flex-col divide-y divide-line">
             {recentPosts.map((post) => (
               <li key={post.slug} className="py-4">

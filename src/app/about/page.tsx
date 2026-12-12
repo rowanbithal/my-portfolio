@@ -156,12 +156,6 @@ export default function AboutPage() {
             <p className="font-mono text-xs text-(--color-muted)">{CURRENTLY.side.kicker}</p>
             <h3 className="mt-1 font-serif text-xl font-semibold">{CURRENTLY.side.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-(--color-muted)">{CURRENTLY.side.body}</p>
-            <Link
-              href="/lab"
-              className="mt-auto self-start pt-4 font-mono text-xs text-(--color-accent) hover:underline"
-            >
-              Try the Agent Lab →
-            </Link>
           </div>
           <Link
             href={CURRENTLY.heading.href}

@@ -35,7 +35,6 @@ export type PaletteLinks = {
   play: string;
   marketroomDemo: string;
   fde: string;
-  lab: string;
 };
 
 export type PaletteData = {

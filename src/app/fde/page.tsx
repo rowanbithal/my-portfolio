@@ -4,7 +4,6 @@ import Link from "next/link";
 import { CardAction, Eyebrow } from "@/components/ui";
 import { Scrolly } from "@/components/fde/scrolly";
 import { SpectrumSlider } from "@/components/fde/spectrum-slider";
-import { WeekTabs } from "@/components/fde/week-tabs";
 import {
   ACCENTURE_CITES,
   ACCENTURE_NOTE,
@@ -17,7 +16,6 @@ import {
   SIGNALS_INTRO,
   SOURCES,
   STEPS,
-  WEEK_NOTE,
   cite,
   type SourceId,
 } from "@/components/fde/copy";
@@ -72,7 +70,6 @@ function GradientOverlay() {
 
 const TOC = [
   { href: "#spectrum", label: "The spectrum" },
-  { href: "#week", label: "A week in the life" },
   { href: "#why-now", label: "Why now" },
   { href: "#getting-there", label: "How I'm getting there" },
   { href: "#sources", label: "Sources" },
@@ -124,24 +121,9 @@ export default function FdePage() {
         </div>
       </section>
 
-      {/* ── A week in the life ───────────────────────────────── */}
-      <section aria-labelledby="week">
-        <SectionHeading number="07" title="A week in the life of an FDE" id="week" />
-        <p className="mt-6 flex max-w-prose items-start gap-2 text-sm leading-relaxed text-(--color-muted)">
-          <span className="mt-0.5 inline-block shrink-0 whitespace-nowrap rounded-md bg-(--color-accent-soft) px-2 py-0.5 font-mono text-[11px] tracking-[0.14em] text-(--color-accent) uppercase">
-            My view
-          </span>
-          {/* DRAFT COPY: Rowan to review (WEEK_NOTE) */}
-          <span>{WEEK_NOTE}</span>
-        </p>
-        <div className="mt-6">
-          <WeekTabs />
-        </div>
-      </section>
-
       {/* ── Why now ──────────────────────────────────────────── */}
       <section aria-labelledby="why-now">
-        <SectionHeading number="08" title="Why now: agents change the economics" id="why-now" />
+        <SectionHeading number="07" title="Why now: agents change the economics" id="why-now" />
 
         {/* DRAFT COPY: Rowan to review (ARGUMENT) */}
         <ol className="mt-6 grid gap-4 md:grid-cols-3">
@@ -195,7 +177,7 @@ export default function FdePage() {
 
         <h3 className="mt-10 font-serif text-xl font-semibold">The evidence I can point to</h3>
         {/* DRAFT COPY: Rowan to review (EVIDENCE) */}
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {EVIDENCE.map((e) => {
             const inner = (
               <>
@@ -234,7 +216,7 @@ export default function FdePage() {
 
       {/* ── How I'm getting there ────────────────────────────── */}
       <section aria-labelledby="getting-there">
-        <SectionHeading number="09" title="How I'm getting there" id="getting-there" />
+        <SectionHeading number="08" title="How I'm getting there" id="getting-there" />
         {/* DRAFT COPY: Rowan to review (STEPS) */}
         <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => {
@@ -281,7 +263,7 @@ export default function FdePage() {
 
       {/* ── Sources ──────────────────────────────────────────── */}
       <section aria-labelledby="sources">
-        <SectionHeading number="10" title="Sources" id="sources" />
+        <SectionHeading number="09" title="Sources" id="sources" />
         <ol className="mt-6 max-w-prose space-y-3">
           {SOURCES.map((s, i) => (
             <li key={s.id} id={`source-${i + 1}`} className="grid scroll-mt-24 grid-cols-[2.5rem_minmax(0,1fr)] text-sm">

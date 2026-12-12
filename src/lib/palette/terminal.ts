@@ -39,15 +39,14 @@ export const COMMANDS: { name: string; usage: string; help: string }[] = [
   { name: "whoami", usage: "whoami", help: "who is Rowan?" },
   { name: "ls", usage: "ls [projects|writing]", help: "list a directory" },
   { name: "cat", usage: "cat about.txt", help: "print a file" },
-  { name: "cd", usage: "cd lab|fde|projects/<slug>", help: "go to a page" },
-  { name: "open", usage: "open <project>|lab|fde", help: "open a project's demo, a site or a page" },
+  { name: "cd", usage: "cd fde|projects/<slug>", help: "go to a page" },
+  { name: "open", usage: "open <project>|fde", help: "open a project's demo, a site or a page" },
   { name: "theme", usage: "theme dark|light|system", help: "switch theme" },
   { name: "accent", usage: "accent <name>", help: "set the accent colour" },
   { name: "contact", usage: "contact", help: "how to reach me" },
   { name: "skills", usage: "skills", help: "the toolbox" },
   { name: "now", usage: "now", help: "what I'm doing now" },
   { name: "fde", usage: "fde", help: "where I'm heading" },
-  { name: "lab", usage: "lab", help: "the Agent Lab: watch an agent work" },
   { name: "play", usage: "play", help: "a tiny grid game" },
   { name: "sudo", usage: "sudo hire-me", help: "you know you want to" },
   { name: "history", usage: "history", help: "previous commands (↑ recalls)" },
@@ -88,13 +87,12 @@ export function resolvePath(arg: string, cwd: string[]): string[] {
   return parts;
 }
 
-const TOP_LEVEL = ["projects", "writing", "blog", "toolbox", "about", "about.txt", "lab", "fde"];
+const TOP_LEVEL = ["projects", "writing", "blog", "toolbox", "about", "about.txt", "fde"];
 
 /** Top-level pages with no subdirectories. */
 const PAGES: Record<string, string> = {
   toolbox: "/toolbox",
   about: "/about",
-  lab: "/lab",
   fde: "/fde",
 };
 
@@ -141,7 +139,7 @@ function ls(parts: string[], data: PaletteData): Line[] | null {
   if (parts.length > 2) return null;
   const [top, sub] = parts;
   if (!top) {
-    return [line("about.txt  projects/  writing/  toolbox/  about/  lab/  fde/")];
+    return [line("about.txt  projects/  writing/  toolbox/  about/  fde/")];
   }
   if (top === "projects" && !sub) {
     return data.projects.map((p) =>
@@ -161,12 +159,6 @@ function ls(parts: string[], data: PaletteData): Line[] | null {
     return data.skills.map((s) => line(`${s.category.toLowerCase().replace(/[^a-z]+/g, "-")}/`));
   }
   if (top === "about" && !sub) return [line("about.txt")];
-  if (top === "lab" && !sub) {
-    return [
-      line([{ text: "index", href: "/lab" }, "  Agent Lab: live agent demos over this site's APIs"]),
-      line([{ text: "knowledge", href: "/lab/knowledge" }, "  the search index the agent reads (JSON)"]),
-    ];
-  }
   if (top === "fde" && !sub) {
     return [line([{ text: "index", href: "/fde" }, "  Why forward-deployed engineering: an essay"])];
   }
@@ -322,15 +314,6 @@ export function run(input: string, ctx: TerminalContext): RunResult {
         lines: [
           line("I'm steering towards forward-deployed engineering."),
           line([{ text: "Read the essay → /fde", href: data.links.fde }]),
-          line([{ text: "See it in practice → /lab", href: data.links.lab }], "muted"),
-        ],
-      };
-
-    case "lab":
-      return {
-        lines: [
-          line("Agent Lab: watch an agent think, call this site's real APIs and ask before it writes."),
-          line([{ text: "Open the Agent Lab → /lab", href: data.links.lab }]),
         ],
       };
 
@@ -399,16 +382,15 @@ function argCandidates(cmd: string, ctx: TerminalContext): string[] {
         ...data.posts.map((p) => `writing/${p.slug}`),
         "toolbox",
         "about",
-        "lab",
         "fde",
         ...(ctx.cwd[0] === "projects" && !ctx.cwd[1] ? slugs : []),
       ];
     case "ls":
-      return ["projects/", "writing/", "toolbox/", "lab/", "fde/", ...slugs.map((s) => `projects/${s}`)];
+      return ["projects/", "writing/", "toolbox/", "fde/", ...slugs.map((s) => `projects/${s}`)];
     case "cat":
       return ["about.txt", ...slugs.map((s) => `projects/${s}`), ...data.posts.map((p) => `writing/${p.slug}`)];
     case "open":
-      return [...slugs, "lab", "fde", "github", "source"];
+      return [...slugs, "fde", "github", "source"];
     case "theme":
       return ["dark", "light", "system"];
     case "accent":

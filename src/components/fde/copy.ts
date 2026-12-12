@@ -232,51 +232,6 @@ export const DIALS = [
   { key: "feedback", label: "Feedback loops" },
 ] as const;
 
-/* ── Week in the life ──────────────────────────────────────────── */
-
-export const WEEK = [
-  // DRAFT COPY: Rowan to review
-  {
-    day: "Mon",
-    title: "Sit with the users",
-    where: "On site",
-    body: "Shadow the team the work is for. Watch where time goes, which spreadsheet gets copied into which system, which check gets done by hand at 5pm. Leave with one problem worth solving this week.",
-    tools: ["Interviews", "Process maps", "Their data"],
-  },
-  // DRAFT COPY: Rowan to review
-  {
-    day: "Tue",
-    title: "Prototype on their stack",
-    where: "On site",
-    body: "Build the smallest thing that could work, on their real systems and data, not a demo environment. Usually an agent with a few well-scoped tools and the simplest workflow that does the job.",
-    tools: ["Python", "TypeScript", "LLM APIs", "Their APIs"],
-  },
-  // DRAFT COPY: Rowan to review
-  {
-    day: "Wed",
-    title: "Evals and guardrails",
-    where: "Office or on site",
-    body: "Write the tests before anyone trusts it: eval sets from real cases, checks for the failure modes that matter in a regulated business, and a clear line for when a human signs off.",
-    tools: ["Eval sets", "Logging", "Human review"],
-  },
-  // DRAFT COPY: Rowan to review
-  {
-    day: "Thu",
-    title: "Ship to production",
-    where: "On site",
-    body: "Get it through their deployment pipeline, security review and change control, and into the hands of the people from Monday. Then watch it being used.",
-    tools: ["CI/CD", "Docker", "Cloud", "Monitoring"],
-  },
-  // DRAFT COPY: Rowan to review
-  {
-    day: "Fri",
-    title: "Feed it back",
-    where: "Office",
-    body: "Write up what broke, what the model got wrong and what we rebuilt by hand that should be a feature. That note is how one client's problem becomes everyone's product.",
-    tools: ["Write-ups", "Pull requests", "Product feedback"],
-  },
-] as const;
-
 /* ── Why now: signals ──────────────────────────────────────────── */
 
 export const SIGNALS: { org: string; quote: string; source: SourceId }[] = [
@@ -315,9 +270,7 @@ export const STEPS: { status: string; title: string; body: string; href?: string
   {
     status: "Building",
     title: "Agents and reinforcement learning, hands on",
-    body: "I trained recurrent PPO bots to survive in a multiplayer game I wrote from scratch, and the Agent Lab on this site is where I experiment with agents. I got 90% in AI 2 at Birmingham.",
-    href: "/lab",
-    linkLabel: "Agent Lab",
+    body: "I trained recurrent PPO bots to survive in a multiplayer game I wrote from scratch, and I build small agents on the side. I got 90% in AI 2 at Birmingham.",
   },
   // DRAFT COPY: Rowan to review
   {
@@ -387,14 +340,6 @@ export const ACCENTURE_CITES: SourceId[] = ["acn-msft", "acn-sap", "acn-anthropi
 export const EVIDENCE: { kicker: string; title: string; body: string; href: string; external?: boolean; cta: string }[] = [
   // DRAFT COPY: Rowan to review
   {
-    kicker: "Agents",
-    title: "Agent Lab",
-    body: "Where I build and test small agents, right here on this site.",
-    href: "/lab",
-    cta: "Open the lab",
-  },
-  // DRAFT COPY: Rowan to review
-  {
     kicker: "Reinforcement learning",
     title: "Survive.io bots",
     body: "Recurrent PPO bots that taught themselves to survive in a multiplayer game I built from scratch.",
@@ -419,9 +364,5 @@ export const EVIDENCE: { kicker: string; title: string; body: string; href: stri
     cta: "Try it",
   },
 ];
-
-// DRAFT COPY: Rowan to review
-export const WEEK_NOTE =
-  "How I picture the role, pieced together from public job descriptions and write-ups. It's not a description of any employer's role, including mine.";
 
 export const DISCLAIMER = "Views are my own, not my employer's.";

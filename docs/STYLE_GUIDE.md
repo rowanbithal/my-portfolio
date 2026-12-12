@@ -338,16 +338,16 @@ off under `prefers-reduced-motion`.
 
 `src/components/nav.tsx`: the site name at the left; mono text links, the
 ⌘K palette chip, the theme toggle and the accent picker at the right.
-- Six sections: Projects, Lab, Toolbox, Writing, FDE, About. Each has a tier,
+- Five sections: Projects, Toolbox, Writing, FDE, About. Each has a tier,
   the width from which it sits in the row; below that it moves into a
   **More** menu (a mono "More ▾" button styled like a link, opening a
   `rounded-md` popover on `--color-surface`):
-  - under 640px: Work · Blog · About · More (Toolbox, Lab, FDE). "Work" and
+  - under 640px: Work · Blog · About · More (Toolbox, FDE). "Work" and
     "Blog" are the short labels for Projects and Writing; the row fits a
     320px phone.
-  - 640–767px: Projects · Writing · About · More (Lab, Toolbox, FDE).
-  - 768–1023px: Projects · Lab · Toolbox · Writing · About · More (FDE).
-  - from 1024px: all six as text, no More.
+  - 640–767px: Projects · Writing · About · More (Toolbox, FDE).
+  - 768–1023px: Projects · Toolbox · Writing · About · More (FDE).
+  - from 1024px: all five as text, no More.
   When the current page is inside More, the More button wears the active
   pill. Add a section by giving it a tier, not by squeezing the row.
 - Sticky: the header is a full-width band, `sticky top-0 z-40` with an opaque
@@ -413,7 +413,7 @@ and a play/pause button.
   `GRID_GAME_EVENT` window event.
 
 **The static grid** (`src/components/pixel-grid.tsx`) is the decorative
-version used on inner pages (/about, /lab): mostly `--color-faint`, a few
+version used on inner pages (/about): mostly `--color-faint`, a few
 `--color-muted` at 45%, and one accent cluster. Seeded PRNG, so it's identical
 on the server and client and needs no JavaScript.
 
@@ -451,23 +451,10 @@ button on phones.
   same modules the pages use: `src/data/projects.ts`, `src/data/about.ts`,
   `src/app/toolbox/tools.ts` and the posts. Don't paste copies of page text into it.
 - Terminal mode (`src/lib/palette/terminal.ts`, pure and unit-tested) is a
-  tiny shell over those pages: `ls`, `cd lab`, `open fde`, `cat about.txt`,
+  tiny shell over those pages: `ls`, `cd fde`, `open marketroom`, `cat about.txt`,
   `skills`, `now`, `play`, `theme`, `accent`… Output links are real links.
 - Theme and accent changes go through `applyTheme` and the accent picker's
   exported `applyAccent`, so the nav controls stay in sync.
-
-### Agent trace (Agent Lab)
-
-`src/app/lab/trace-view.tsx`, and a compact version in
-`src/components/lab-teaser.tsx` (on the home page). One row per event, in
-mono: a muted uppercase tag (`goal`, `think`, `call`, `obs`, `ask`, `answer`)
-then the text. Tool calls are in the accent; thoughts are muted.
-- Rows enter with the `lab-in` keyframe (4px rise, fade) behind
-  `motion-safe:` only.
-- A write never runs without the approval card: it shows the exact request
-  body, with Approve (accent CTA) and Reject (secondary) buttons.
-- Raw request/response bodies sit in a `<details>` with a `--color-line`
-  border, so the trace stays scannable.
 
 ### Essay components (/fde)
 
@@ -479,8 +466,6 @@ then the text. Tool calls are in the accent; thoughts are muted.
   to a chapter.
 - **Spectrum slider** (`spectrum-slider.tsx`): a native range input with four
   dial bars and the forward-deployed zone drawn on the track.
-- **Week tabs** (`week-tabs.tsx`): ARIA tabs with the same behaviour as the
-  home page's Selected work.
 - Citations are superscript accent links to the numbered Sources list.
 
 ## Accessibility
