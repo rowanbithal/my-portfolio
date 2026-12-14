@@ -400,8 +400,9 @@ a text field, the footer hint, and the palette ("Play the grid game", or
   and re-read when `data-theme`, `data-accent` or the system scheme change,
   so the theme toggle and accent picker recolour it live. Never hard-code a
   canvas colour.
-- In the hero it never takes focus on its own: click, tap or tab to the
-  board to play. Steering keys only work while the board has focus, so the
+- In the hero, the bots forage the food on their own until someone clicks
+  (still under `prefers-reduced-motion`); a click, tap, or Enter on the
+  focused board drops the player in. It never takes focus on its own. Steering keys only work while the board has focus, so the
   page still scrolls. It pauses when focus leaves the board, off-screen and
   in a hidden tab. Touch screens get swipes and an on-screen pad.
 - The older **living grid** (`living-grid.tsx`, `engine.ts`, `sim.ts`) is no

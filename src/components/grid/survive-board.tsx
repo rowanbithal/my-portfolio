@@ -4,11 +4,13 @@
   The Survive game board (logic in src/lib/grid/game.ts): score line,
   canvas, status, "Play again" and the touch pad. Used in two places:
 
-  - inline, as the home hero's signature element. It never takes focus on
-    its own; click or tab to the board to play. Arrow keys only steer while
-    the board has focus, so the page still scrolls normally, and the game
-    pauses when focus leaves the board, when it's scrolled off-screen, and
-    in a hidden tab.
+  - inline, as the home hero's signature element. Until someone clicks,
+    the bots forage the food on their own (the "demo" phase; kept still under
+    prefers-reduced-motion). A click, tap, or Enter on the focused board
+    drops the player in. It never takes focus on its own, and arrow keys
+    only steer while the board has focus, so the page still scrolls
+    normally. A game in progress pauses when focus leaves the board; all of
+    it pauses off-screen and in a hidden tab.
   - in the easter-egg <dialog> (survive-game.tsx), where it takes focus
     straight away.
 */
@@ -18,6 +20,7 @@ import {
   GAME_HZ,
   KEY_DIRS,
   createGame,
+  join,
   move,
   survivedSeconds,
   tick,
@@ -77,6 +80,7 @@ function draw(canvas: HTMLCanvasElement, g: Game, pal: Palette) {
     ctx.fillStyle = pal.surface;
     eye(ctx, b.x * pitch, b.y * pitch, size, b.dx, b.dy);
   }
+  if (g.phase === "demo") return; // no player yet
   ctx.fillStyle = pal.accent;
   cell(ctx, g.px * pitch, g.py * pitch, size, radius);
   ctx.fillStyle = pal.onAccent;
@@ -86,13 +90,13 @@ function draw(canvas: HTMLCanvasElement, g: Game, pal: Palette) {
 export function SurviveBoard({ inline = false }: { inline?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const game = useRef<Game>(createGame());
+  const game = useRef<Game>(createGame(Date.now(), undefined, inline));
   const pal = useRef<Palette | null>(null);
   const [hud, setHud] = useState({
     score: 0,
     bots: 2,
     secs: 0,
-    phase: "ready",
+    phase: inline ? "demo" : "ready",
     caughtBy: 0,
     player: "",
     food: "",
@@ -102,7 +106,8 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
   // Inline only: whether focus is inside the board, and whether it's on screen.
   const [focused, setFocused] = useState(!inline);
   const onScreen = useRef(true);
-  const paused = inline && !focused;
+  const reduced = useRef(false);
+  const paused = inline && !focused && hud.phase !== "demo";
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
 
@@ -112,7 +117,7 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
       const next = {
         score: g.score,
         bots: g.bots.length,
-        secs: survivedSeconds(g),
+        secs: g.phase === "demo" ? 0 : survivedSeconds(g),
         phase: g.phase,
         caughtBy: g.caughtBy,
         // Exposed on the board as data attributes (handy for tests).
@@ -136,10 +141,22 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
     paint();
   }, [paint, sync]);
 
+  // Demo → the player joins where the bots aren't.
+  const enter = useCallback(() => {
+    const g = game.current;
+    if (g.phase !== "demo") return false;
+    join(g);
+    setAnnounce("You're in. Use the arrow keys or WASD to move.");
+    sync();
+    paint();
+    return true;
+  }, [paint, sync]);
+
   const go = useCallback(
     (dx: number, dy: number) => {
       const g = game.current;
       if (g.phase === "over") return;
+      enter();
       move(g, dx, dy);
       sync();
       paint();
@@ -147,7 +164,10 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
     [paint, sync],
   );
 
-  useEffect(() => setBest(readBest()), []);
+  useEffect(() => {
+    setBest(readBest());
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }, []);
 
   // Size the canvas, follow the theme and accent.
   useEffect(() => {
@@ -191,6 +211,8 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       if (document.hidden || !onScreen.current || pausedRef.current) return;
+      // The demo is decoration: it stays still under reduced motion.
+      if (game.current.phase === "demo" && reduced.current) return;
       if (now - last < 1000 / GAME_HZ) return;
       last = now;
       const g = game.current;
@@ -226,17 +248,23 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
       go(dir[0], dir[1]);
       return;
     }
-    if ((e.key === "Enter" || e.key === " ") && g.phase === "over") {
-      e.preventDefault();
-      restart();
+    if ((e.key === "Enter" || e.key === " ") && e.target === canvasRef.current) {
+      if (g.phase === "demo") {
+        e.preventDefault();
+        enter();
+      } else if (g.phase === "over") {
+        e.preventDefault();
+        restart();
+      }
     }
   };
 
   // Swipes on the board, for touch. A tap focuses the board (inline).
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const onPointerDown = (e: React.PointerEvent) => {
-    swipe.current = { x: e.clientX, y: e.clientY };
     canvasRef.current?.focus({ preventScroll: true });
+    // The first click only brings the player in; swipes steer after that.
+    swipe.current = enter() ? null : { x: e.clientX, y: e.clientY };
   };
   const onPointerUp = (e: React.PointerEvent) => {
     const s = swipe.current;
@@ -261,11 +289,10 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
   const status =
     hud.phase === "over" ? (
       `caught by bot ${hud.caughtBy} · enter to retry`
+    ) : hud.phase === "demo" ? (
+      <>{verb} the board to join in</>
     ) : paused ? (
-      <>
-        {hud.phase === "ready" ? "" : "paused · "}
-        {verb} the board to {hud.phase === "ready" ? "play" : "resume"}
-      </>
+      <>paused · {verb} the board to resume</>
     ) : hud.phase === "ready" ? (
       "arrows / wasd · eat the pale squares"
     ) : (

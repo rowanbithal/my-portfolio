@@ -68,7 +68,7 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-16">
       {/* Hero: the headline beside the Survive game */}
-      <section className="pt-4 md:grid md:grid-cols-[minmax(0,1fr)_19rem] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-16">
+      <section className="pt-4 md:grid md:grid-cols-[minmax(0,1fr)_16rem] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
         <div>
           <Eyebrow>Hi, I am a</Eyebrow>
           <h1 className="mt-3 font-serif text-2xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-[1.15] lg:text-5xl lg:leading-[1.1]">
@@ -97,7 +97,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="mx-auto mt-10 max-w-sm md:mt-0 md:max-w-none">
+        <div className="mx-auto mt-10 max-w-[18rem] md:mt-0 md:max-w-none">
           <SurviveBoard inline />
         </div>
       </section>
