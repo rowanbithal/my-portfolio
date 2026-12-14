@@ -8,8 +8,9 @@
   phase; kept still under prefers-reduced-motion). A click, tap, or Enter
   on the focused board drops the player in. It never takes focus on its
   own, and steering keys only work while the board has focus, so the page
-  still scrolls normally. A game in progress pauses when focus leaves the
-  board; everything pauses off-screen and in a hidden tab.
+  still scrolls normally. A game in progress pauses when focus moves
+  elsewhere or someone clicks or taps outside the board; everything pauses
+  off-screen and in a hidden tab.
 
   The command palette's "Play the grid game" (and `play` in its terminal)
   scrolls to it and focuses it: GRID_GAME_EVENT on the home page, or a
@@ -105,7 +106,11 @@ export function SurviveBoard() {
   });
   const [best, setBest] = useState(0);
   const [announce, setAnnounce] = useState("");
-  // Whether focus is inside the board, and whether it's on screen.
+  // Whether the visitor is "at" the board, and whether it's on screen.
+  // Engaged follows focus for keyboard users, but on touch it follows taps:
+  // iOS Safari doesn't focus a tapped button, so a tap on the arrow pad
+  // blurs the board with nowhere to go. Only focus moving somewhere else,
+  // or a tap or click outside the board, disengages it.
   const [focused, setFocused] = useState(false);
   const onScreen = useRef(true);
   const reduced = useRef(false);
@@ -207,6 +212,15 @@ export function SurviveBoard() {
     return () => window.removeEventListener(GRID_GAME_EVENT, show);
   }, []);
 
+  // A press anywhere outside the board pauses a game in progress.
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setFocused(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, []);
+
   // Pause while scrolled off-screen.
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
@@ -289,7 +303,7 @@ export function SurviveBoard() {
   };
 
   const pad =
-    "flex h-11 w-11 items-center justify-center rounded-md border border-line font-mono text-sm text-(--color-ink) active:border-(--color-accent) active:text-(--color-accent)";
+    "flex h-11 w-11 touch-manipulation items-center justify-center rounded-md border border-line font-mono text-sm text-(--color-ink) active:border-(--color-accent) active:text-(--color-accent)";
 
   const verb = (
     <>
@@ -316,8 +330,12 @@ export function SurviveBoard() {
       id="play"
       onKeyDown={onKey}
       onFocus={() => setFocused(true)}
+      onPointerDown={() => setFocused(true)}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+        // relatedTarget is null when focus goes nowhere (a tapped button on
+        // iOS, or the page itself): the outside-press listener covers that.
+        const to = e.relatedTarget as Node | null;
+        if (to && !e.currentTarget.contains(to)) setFocused(false);
       }}
     >
       <dl className="flex gap-4 font-mono text-xs text-(--color-muted)">
