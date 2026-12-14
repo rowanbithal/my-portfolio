@@ -19,6 +19,8 @@ export type PostMeta = {
   kind: string;
   /** Rough reading time in minutes, shown beside the date. */
   minutes: number;
+  /** What's inside, shown beside the summary when the article is featured. */
+  inside?: string[];
   /** Where the article lives. Defaults to /blog/<slug>. */
   href: string;
   /** True when the article lives at its own route rather than /blog/<slug>. */
@@ -37,6 +39,12 @@ const ARTICLES: ArticleEntry[] = [
     kind: "Essay",
     minutes: 9,
     href: "/fde",
+    inside: [
+      "Five chapters with a diagram that follows the scroll",
+      "A spectrum to drag, from consulting to product",
+      "Why now: agents change the economics",
+      "How I'm getting there",
+    ],
   },
   {
     slug: "hello-world",
