@@ -389,28 +389,23 @@ off under `prefers-reduced-motion`.
 Two forms, one look: small squares (`rounded-[1px]`) in `--color-faint`, with
 the accent for whatever matters.
 
-**The living grid** (`src/components/grid/living-grid.tsx`, engine in
-`src/components/grid/engine.ts`, pure simulation in `src/lib/grid/sim.ts`)
-is the home hero's signature element and is interactive. It's a `<canvas>`
-that opens by spelling "RB"; the letters turn into food, and a few accent
-pixel-bots forage it. Three modes (agents, Conway's Life seeded from what's
-on the grid, and draw), each with one action button (feed / seed / clear)
-and a play/pause button.
+**Survive** (`src/components/grid/survive-board.tsx`, logic in
+`src/lib/grid/game.ts`) is the home hero's signature element and is
+interactive: you are one accent pixel, collecting the pale squares while
+bots chase you. The same board also opens as the easter egg in a modal
+`<dialog>` (`survive-game.tsx`), from the Konami code, typing "play" outside
+a text field, the footer hint, and the palette ("Play the grid game", or
+`play` in the terminal), which sends the `GRID_GAME_EVENT` window event.
 - Colours are read from the `--color-*` tokens (`src/components/grid/palette.ts`)
   and re-read when `data-theme`, `data-accent` or the system scheme change,
   so the theme toggle and accent picker recolour it live. Never hard-code a
   canvas colour.
-- Motion: about 12 ticks/s on `requestAnimationFrame`, paused off-screen and
-  in a hidden tab. Under `prefers-reduced-motion` it starts still, with play
-  one click away.
-- The canvas is `aria-hidden`; every control is a real `<button>`. Until the
-  canvas paints, a CSS-pattern placeholder of the same size shows, so there's
-  no blank flash or layout shift.
-- **Survive** (`survive-game.tsx`, logic in `src/lib/grid/game.ts`): the
-  easter-egg game in a modal `<dialog>`. It opens from the Konami code, from
-  typing "play" outside a text field, from the footer hint, and from the
-  palette ("Play the grid game", or `play` in the terminal), which sends the
-  `GRID_GAME_EVENT` window event.
+- In the hero it never takes focus on its own: click, tap or tab to the
+  board to play. Steering keys only work while the board has focus, so the
+  page still scrolls. It pauses when focus leaves the board, off-screen and
+  in a hidden tab. Touch screens get swipes and an on-screen pad.
+- The older **living grid** (`living-grid.tsx`, `engine.ts`, `sim.ts`) is no
+  longer on any page but is kept in the repo.
 
 **The static grid** (`src/components/pixel-grid.tsx`) is the decorative
 version used on inner pages (/about): mostly `--color-faint`, a few

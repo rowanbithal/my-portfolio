@@ -5,7 +5,7 @@ import { projects } from "@/data/projects";
 import { FeaturedProjects } from "@/components/featured-projects";
 import { getAllPosts, formatDate } from "@/lib/posts";
 import { CardAction, Eyebrow, Icon } from "@/components/ui";
-import { LivingGrid } from "@/components/grid/living-grid";
+import { SurviveBoard } from "@/components/grid/survive-board";
 import { NowSection } from "@/components/now-section";
 
 export const metadata: Metadata = pageMeta("/");
@@ -67,7 +67,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-16">
-      {/* Hero: the headline beside the living grid */}
+      {/* Hero: the headline beside the Survive game */}
       <section className="pt-4 md:grid md:grid-cols-[minmax(0,1fr)_19rem] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-16">
         <div>
           <Eyebrow>Hi, I am a</Eyebrow>
@@ -97,7 +97,9 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <LivingGrid className="mt-10 md:mt-0" />
+        <div className="mx-auto mt-10 max-w-sm md:mt-0 md:max-w-none">
+          <SurviveBoard inline />
+        </div>
       </section>
 
       {/* Bento navigation grid, on a light panel band */}
