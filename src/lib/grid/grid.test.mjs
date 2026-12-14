@@ -17,7 +17,7 @@ import {
   step,
   describeCell,
 } from "./sim.ts";
-import { createGame, move, tick, feedSecret, KONAMI } from "./game.ts";
+import { createGame, join, move, tick } from "./game.ts";
 
 const snapshot = (w) => w.agents.map((a) => `${a.x},${a.y}`).join(" ") + "|" + [...w.cells].join("");
 
@@ -106,14 +106,20 @@ test("survive: collecting food scores, bots catch you", () => {
   assert.equal(g.caughtBy, 9);
 });
 
-test("the Konami code and typing play are detected", () => {
-  let b = [];
-  let hit = false;
-  for (const k of KONAMI) ({ buffer: b, hit } = feedSecret(b, k));
-  assert.ok(hit);
-  b = [];
-  for (const k of "xxPlay") ({ buffer: b, hit } = feedSecret(b, k));
-  assert.ok(hit);
-  ({ hit } = feedSecret([], "p"));
-  assert.ok(!hit);
+test("the demo has no player, bots eat the food, and join brings the player in", () => {
+  const g = createGame(7, 15, true);
+  assert.equal(g.phase, "demo");
+  assert.equal(move(g, 1, 0), false);
+  const before = g.food.join(",");
+  for (let i = 0; i < 400; i++) tick(g);
+  assert.equal(g.phase, "demo");
+  assert.equal(g.food.length, 3);
+  assert.notEqual(g.food.join(","), before);
+  join(g);
+  assert.equal(g.phase, "ready");
+  assert.ok(g.px >= 0 && g.px < 15 && g.py >= 0 && g.py < 15);
+  assert.ok(!g.bots.some((b) => b.x === g.px && b.y === g.py));
+  assert.equal(g.score, 0);
+  move(g, 0, -1);
+  assert.equal(g.phase, "playing");
 });

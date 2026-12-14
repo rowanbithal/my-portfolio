@@ -1,5 +1,5 @@
 /*
-  "Survive": the easter-egg game behind the Konami code.
+  "Survive": the game in the home hero.
 
   You are one pixel on a small grid. Collect the pale resources; avoid the
   bots. Bots wander until you come within sight, then close in greedily
@@ -20,10 +20,14 @@ function mulberry32(seed: number) {
   };
 }
 
-/** Window event that opens the game from elsewhere (the command palette). */
+/** Window event that brings the hero game into view and focus (the command palette). */
 export const GRID_GAME_EVENT = "grid:play";
 
-export type Phase = "ready" | "playing" | "over";
+/**
+ * "demo": no player yet; the bots forage the food on their own (the home
+ * hero, until someone clicks). join() drops the player in.
+ */
+export type Phase = "demo" | "ready" | "playing" | "over";
 
 export interface Bot {
   id: number;
@@ -58,7 +62,10 @@ const FOOD_ON_BOARD = 3;
 const SIGHT = 5;
 const MAX_BOTS = 7;
 
-export function createGame(seed = Date.now(), size = GAME_SIZE): Game {
+/** Where the player sits while there's no player (demo): off the board. */
+const NOWHERE = -100;
+
+export function createGame(seed = Date.now(), size = GAME_SIZE, demo = false): Game {
   const g: Game = {
     size,
     px: Math.floor(size / 2),
@@ -74,10 +81,42 @@ export function createGame(seed = Date.now(), size = GAME_SIZE): Game {
     rand: mulberry32(seed),
     flash: new Map(),
   };
+  if (demo) {
+    g.phase = "demo";
+    g.px = g.py = NOWHERE;
+  }
   addBot(g, 0, 0);
   addBot(g, size - 1, size - 1);
   while (g.food.length < FOOD_ON_BOARD) addFood(g);
   return g;
+}
+
+/**
+ * Ends the demo: puts the player on the board, on the free cell furthest
+ * from every bot (the centre when it's clear), ready for the first move.
+ */
+export function join(g: Game) {
+  if (g.phase !== "demo") return;
+  const c = Math.floor(g.size / 2);
+  const near = (x: number, y: number) =>
+    Math.min(...g.bots.map((b) => Math.abs(b.x - x) + Math.abs(b.y - y)));
+  let best: [number, number] = [c, c];
+  if (near(c, c) < SIGHT) {
+    let far = -1;
+    for (let y = 0; y < g.size; y++)
+      for (let x = 0; x < g.size; x++) {
+        if (g.food.includes(y * g.size + x)) continue;
+        const d = near(x, y);
+        if (d > far) [far, best] = [d, [x, y]];
+      }
+  }
+  [g.px, g.py] = best;
+  g.pdx = 0;
+  g.pdy = -1;
+  g.score = 0;
+  g.ticks = 0;
+  for (const b of g.bots) b.chasing = false;
+  g.phase = "ready";
 }
 
 const occupied = (g: Game, x: number, y: number) =>
@@ -125,7 +164,7 @@ export function start(g: Game) {
 
 /** The player's move. Returns true if it changed anything. */
 export function move(g: Game, dx: number, dy: number): boolean {
-  if (g.phase === "over") return false;
+  if (g.phase === "over" || g.phase === "demo") return false;
   start(g);
   g.pdx = dx;
   g.pdy = dy;
@@ -157,7 +196,48 @@ function lose(g: Game, bot: Bot) {
   g.flash.set(g.py * g.size + g.px, 1);
 }
 
+/** Demo: head for the nearest food, eat it, and a new one appears. */
+function forage(g: Game, b: Bot) {
+  let tx = b.x;
+  let ty = b.y;
+  let best = Infinity;
+  for (const i of g.food) {
+    const fx = i % g.size;
+    const fy = Math.floor(i / g.size);
+    const d = Math.abs(fx - b.x) + Math.abs(fy - b.y);
+    if (d < best) [best, tx, ty] = [d, fx, fy];
+  }
+  const options: [number, number, number][] = [];
+  for (const [dx, dy] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ]) {
+    const x = b.x + dx;
+    const y = b.y + dy;
+    if (x < 0 || y < 0 || x >= g.size || y >= g.size) continue;
+    if (g.bots.some((o) => o !== b && o.x === x && o.y === y)) continue;
+    options.push([dx, dy, Math.abs(x - tx) + Math.abs(y - ty) + g.rand() * 1.2]);
+  }
+  if (!options.length) return;
+  options.sort((a, z) => a[2] - z[2]);
+  const [dx, dy] = options[0];
+  b.x += dx;
+  b.y += dy;
+  b.dx = dx;
+  b.dy = dy;
+  const i = b.y * g.size + b.x;
+  const f = g.food.indexOf(i);
+  if (f >= 0) {
+    g.food.splice(f, 1);
+    g.flash.set(i, 1);
+    addFood(g);
+  }
+}
+
 function stepBot(g: Game, b: Bot) {
+  if (g.phase === "demo") return forage(g, b);
   const dist = Math.abs(b.x - g.px) + Math.abs(b.y - g.py);
   b.chasing = dist <= SIGHT;
   const options: [number, number, number][] = [];
@@ -201,11 +281,11 @@ export function tick(g: Game): boolean {
     else g.flash.set(k, n);
     changed = true;
   }
-  if (g.phase !== "playing") return changed;
+  if (g.phase !== "playing" && g.phase !== "demo") return changed;
   g.ticks++;
   const every = botEvery(g);
   g.bots.forEach((b, k) => {
-    if (g.phase !== "playing") return;
+    if (g.phase === "over") return;
     if ((g.ticks + k) % every === 0) {
       stepBot(g, b);
       changed = true;
@@ -232,28 +312,3 @@ export const KEY_DIRS: Record<string, [number, number]> = {
   A: [-1, 0],
   D: [1, 0],
 };
-
-export const KONAMI = [
-  "ArrowUp",
-  "ArrowUp",
-  "ArrowDown",
-  "ArrowDown",
-  "ArrowLeft",
-  "ArrowRight",
-  "ArrowLeft",
-  "ArrowRight",
-  "b",
-  "a",
-];
-
-/**
- * Feeds one key into the easter-egg detector. Returns the new buffer and
- * whether the Konami code or the word "play" was just completed.
- */
-export function feedSecret(buffer: string[], key: string): { buffer: string[]; hit: boolean } {
-  const k = key.length === 1 ? key.toLowerCase() : key;
-  const next = [...buffer, k].slice(-KONAMI.length);
-  const konami = next.length === KONAMI.length && next.every((v, i) => v === KONAMI[i]);
-  const play = next.slice(-4).join("") === "play";
-  return { buffer: konami || play ? [] : next, hit: konami || play };
-}

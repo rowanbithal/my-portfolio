@@ -18,7 +18,7 @@ export type PaletteAction =
   | { kind: "theme"; value: "light" | "dark" | "system" }
   | { kind: "accent"; value: string }
   | { kind: "terminal" }
-  /** The footer's Survive grid game. */
+  /** The home hero's Survive grid game. */
   | { kind: "play" };
 
 export type PaletteItem = {
@@ -73,7 +73,7 @@ export function buildItems(data: PaletteData): PaletteItem[] {
     { id: "action:copy-email", group: "Actions", title: "Copy email address", subtitle: email, hint: "copy", keywords: ["contact", "mail", "email"], action: { kind: "copy", text: email, message: `Copied ${email}` } },
     { id: "action:github", group: "Actions", title: "Open GitHub", subtitle: github.replace("https://", ""), hint: "↗", keywords: ["code", "repos"], action: { kind: "external", href: github } },
     { id: "action:skills-graph", group: "Actions", title: "Explore the skills graph", subtitle: "The toolbox as a radial graph", hint: "/toolbox", keywords: ["skills", "tools", "graph", "stack", "toolbox"], action: { kind: "navigate", href: "/toolbox" } },
-    { id: "action:grid-game", group: "Actions", title: "Play the grid game", subtitle: "Survive: one pixel, some bots", hint: "↵", keywords: ["game", "easter egg", "survive", "konami", "play", "pixel"], action: { kind: "play" } },
+    { id: "action:grid-game", group: "Actions", title: "Play the grid game", subtitle: "Survive: one pixel, some bots", hint: "↵", keywords: ["game", "survive", "play", "pixel", "bots"], action: { kind: "play" } },
     { id: "action:play", group: "Actions", title: "Play Survive.io", subtitle: play.replace("https://", ""), hint: "↗", keywords: ["game", "io", "survive", "reinforcement learning"], action: { kind: "external", href: play } },
     { id: "action:marketroom-demo", group: "Actions", title: "Open the MarketRoom demo", subtitle: marketroomDemo, hint: "↵", keywords: ["app", "mobile", "demo"], action: { kind: "assign", href: marketroomDemo } },
     { id: "action:source", group: "Actions", title: "View source", subtitle: source.replace("https://", ""), hint: "↗", keywords: ["repo", "github", "code", "this site"], action: { kind: "external", href: source } },

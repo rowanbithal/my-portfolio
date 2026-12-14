@@ -284,9 +284,9 @@ export function CommandPalette({ data }: { data: PaletteData }) {
         break;
       case "play":
         hide();
-        // After the palette's dialog has closed, so the game's dialog takes
-        // the top layer and focus.
-        setTimeout(openGridGame, 0);
+        // After the palette's dialog has closed, so focus can move to the
+        // board. Elsewhere, go to the home page, which focuses it on #play.
+        setTimeout(() => openGridGame() || router.push("/#play"), 0);
         break;
     }
   }
@@ -342,7 +342,7 @@ export function CommandPalette({ data }: { data: PaletteData }) {
         break;
       case "play":
         hide();
-        setTimeout(openGridGame, 0);
+        setTimeout(() => openGridGame() || router.push("/#play"), 0);
         break;
       case "clear":
         setLog([]);
