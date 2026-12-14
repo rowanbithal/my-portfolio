@@ -5,6 +5,7 @@ import { CardAction, Eyebrow } from "@/components/ui";
 import { Scrolly } from "@/components/fde/scrolly";
 import { SpectrumSlider } from "@/components/fde/spectrum-slider";
 import { HeroDiagram } from "@/components/fde/hero-diagram";
+import { formatDate, getAllPosts, getPost } from "@/lib/posts";
 import {
   ACCENTURE_CITES,
   ACCENTURE_NOTE,
@@ -76,6 +77,11 @@ const TOC = [
   { href: "#sources", label: "Sources" },
 ];
 
+// Registry entry for this essay: the date and reading time live in
+// src/lib/posts.ts so /blog, the sitemap and this byline agree.
+const POST = getPost("fde")!;
+const MORE = getAllPosts().filter((p) => p.slug !== POST.slug);
+
 export default function FdePage() {
   return (
     <article className="flex flex-col gap-16 pb-8">
@@ -87,13 +93,21 @@ export default function FdePage() {
           sits on the right. */}
       <header className="-mt-12 flex min-h-[calc(100svh-var(--header-h))] snap-start flex-col justify-center py-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-center lg:gap-16">
         <div>
-        <Eyebrow>{INTRO.eyebrow}</Eyebrow>
+        <Link href="/blog" className="font-mono text-sm text-(--color-muted) hover:text-(--color-accent)">
+          ← All writing
+        </Link>
+        <div className="mt-6">
+          <Eyebrow>{INTRO.eyebrow}</Eyebrow>
+        </div>
         <h1 className="mt-3 max-w-4xl font-serif text-2xl font-semibold tracking-tight text-balance sm:text-[2.5rem] sm:leading-[1.15]">
           {INTRO.titleStart}{" "}
           <span className="text-(--color-accent)">{INTRO.titleAccent}</span>
         </h1>
         <p className="mt-4 max-w-prose text-lg leading-relaxed text-(--color-muted)">{INTRO.lead}</p>
         <p className="mt-4 font-mono text-xs text-(--color-muted)">
+          {POST.kind} · <time dateTime={POST.date}>{formatDate(POST.date)}</time> · {POST.minutes} min read
+        </p>
+        <p className="mt-1 font-mono text-xs text-(--color-muted)">
           Rowan Bithal · Software Engineer, Accenture · {DISCLAIMER}
         </p>
         <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
@@ -317,6 +331,32 @@ export default function FdePage() {
           diagrams and the spectrum are illustrations of my argument, not data.
         </p>
       </section>
+
+      {/* ── More writing ─────────────────────────────────────── */}
+      <footer aria-labelledby="more-writing" className="border-t border-line pt-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 id="more-writing" className="font-serif text-lg font-semibold">
+            More writing
+          </h2>
+          <Link href="/blog" className="font-mono text-sm text-(--color-muted) hover:text-(--color-accent)">
+            ← All writing
+          </Link>
+        </div>
+        <ul className="mt-4 flex flex-col gap-3">
+          {MORE.map((p) => (
+            <li key={p.slug}>
+              <Link href={p.href} className="group flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+                <span className="font-medium transition-colors group-hover:text-(--color-accent) motion-reduce:transition-none">
+                  {p.title}
+                </span>
+                <span className="font-mono text-xs text-(--color-muted)">
+                  {p.kind} · <time dateTime={p.date}>{formatDate(p.date)}</time>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </footer>
     </article>
   );
 }

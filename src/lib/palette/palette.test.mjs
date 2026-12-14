@@ -79,7 +79,7 @@ const data = {
     { slug: "marketroom", title: "MarketRoom", kind: "Full-stack · Mobile app", summary: "s", description: "MarketRoom description", tech: ["Java"], href: "/projects/marketroom", live: "/projects/marketroom", isGame: false },
     { slug: "notespace", title: "Music Room Booking System", kind: "Full-stack · Web app", summary: "s", description: "d", tech: ["Java"], href: "/projects/notespace", live: "/projects/notespace", isGame: false },
   ],
-  posts: [{ slug: "hello-world", title: "Hello, world", date: "2026-06-13", summary: "Why" }],
+  posts: [{ slug: "hello-world", title: "Hello, world", date: "2026-06-13", summary: "Why", kind: "Note", href: "/blog/hello-world" }, { slug: "fde", title: "Why FDE", date: "2026-12-04", summary: "Essay", kind: "Essay", href: "/fde" }],
   skills: [{ category: "Languages", items: ["Java", "Python"] }],
   whoami: ["Rowan Bithal. Software Engineer at Accenture.", "more"],
   about: ["About paragraph one.", "About paragraph two."],
@@ -109,6 +109,7 @@ test("tokenize and paths", () => {
   assert.deepEqual(resolvePath("marketroom", ["projects"]), ["projects", "marketroom"]);
   assert.equal(routeFor(["projects", "marketroom"], data), "/projects/marketroom");
   assert.equal(routeFor(["writing", "hello-world"], data), "/blog/hello-world");
+  assert.equal(routeFor(["writing", "fde"], data), "/fde");
   assert.equal(routeFor(["nope"], data), null);
 });
 

@@ -129,7 +129,7 @@ export function routeFor(parts: string[], data: PaletteData): string | null {
   }
   if (top === "writing") {
     if (!sub) return "/blog";
-    return data.posts.some((x) => x.slug === sub) ? `/blog/${sub}` : null;
+    return data.posts.find((x) => x.slug === sub)?.href ?? null;
   }
   if (sub) return null;
   return PAGES[top] ?? null;
@@ -153,7 +153,7 @@ function ls(parts: string[], data: PaletteData): Line[] | null {
   }
   if (top === "writing" && !sub) {
     if (!data.posts.length) return [line("(empty)", "muted")];
-    return data.posts.map((p) => line([{ text: p.slug, href: `/blog/${p.slug}` }, `  ${p.date}`]));
+    return data.posts.map((p) => line([{ text: p.slug, href: p.href }, `  ${p.date}`]));
   }
   if (top === "toolbox" && !sub) {
     return data.skills.map((s) => line(`${s.category.toLowerCase().replace(/[^a-z]+/g, "-")}/`));
@@ -177,7 +177,7 @@ function cat(arg: string, ctx: TerminalContext): Line[] {
   }
   if (parts[0] === "writing" && parts.length === 2) {
     const p = ctx.data.posts.find((x) => x.slug === parts[1]);
-    if (p) return [line(p.title, "accent"), line(p.summary), line([{ text: "Read it →", href: `/blog/${p.slug}` }])];
+    if (p) return [line(p.title, "accent"), line(p.summary), line([{ text: "Read it →", href: p.href }])];
   }
   if (routeFor(parts, ctx.data)) return [line(`cat: ${arg}: Is a directory`, "error")];
   return [line(`cat: ${arg}: No such file. Try: cat about.txt`, "error")];

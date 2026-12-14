@@ -16,12 +16,12 @@ It's a Next.js app, deployed at [rowan.bithal.net](https://rowan.bithal.net).
 | `/projects/marketroom` | My dissertation app, an Expo / React Native build served at `/demos/marketroom/` in mock mode |
 | `/toolbox` | A graph of the tools I use, linked to the projects that use them |
 | `/fde` | An interactive essay on forward-deployed engineering |
-| `/blog` | Posts written in MDX |
+| `/blog` | Writing: interactive articles built as React components |
 | `/about` | About me, career timeline and skills |
 
 A few things hide in the corners. Press ⌘K, Ctrl+K or `/` for the command
-palette (which also has a small terminal). Type `play`, or enter the Konami
-code, to open the grid game. There's also an accent colour picker and a
+palette (which also has a small terminal). The grid game in the home hero
+plays itself until you click in. There's also an accent colour picker and a
 light/dark toggle.
 
 ## Stack
@@ -29,7 +29,7 @@ light/dark toggle.
 - **Next.js 16** (App Router), **React 19** and **TypeScript**
 - **Tailwind CSS v4**, with all colours as CSS variables so the accent picker
   and dark mode re-colour everything
-- **MDX** posts from `content/posts`, rendered with `next-mdx-remote`
+- **Writing** as interactive React articles (`src/components/articles/`), pre-rendered at build time
 - **Postgres** (via `postgres`) for the NoteSpace demo only
 - Link-preview images generated per route with `opengraph-image.tsx`
 
@@ -58,10 +58,9 @@ optional:
 ```
 src/
   app/              routes, including each project's page and the NoteSpace API
-  components/       shared UI, plus folders for the palette, grid game, FDE essay, previews
+  components/       shared UI, plus folders for articles, the palette, grid game, FDE essay, previews
   data/             projects.ts and about.ts: the content behind most pages
   lib/              site metadata, theme/accent, posts, and the logic behind the demos
-content/posts/      blog posts (.mdx)
 docs/               STYLE_GUIDE.md and research notes
 public/             static files, the trained house-price model, the MarketRoom web build
 c-reference/        the original C firewall server and client (not deployed)
@@ -78,20 +77,21 @@ demos/marketroom/   source of the MarketRoom web demo
 - **Colours and fonts:** tokens at the top of `src/app/globals.css`. Read
   [docs/STYLE_GUIDE.md](docs/STYLE_GUIDE.md) before building a new page.
 
-### Writing a post
+### Adding an article
 
-Add `content/posts/my-post.mdx`. The filename becomes the slug, so this one
-lives at `/blog/my-post`.
+Articles are interactive pages, not static Markdown:
 
-```mdx
----
-title: "My post title"
-date: "2026-06-13"
-summary: "One sentence shown in the post list."
----
+1. Add an entry to `ARTICLES` in `src/lib/posts.ts` (`slug`, `title`, `date`,
+   `summary`, `kind`, `minutes`). Set `href` only if the article has its own
+   route, like the FDE essay at `/fde`.
+2. Create `src/components/articles/<slug>/article.tsx`, a server component
+   built from `ArticleShell`, `ArticleSection`, `P`, `Figure` and `Aside` in
+   `src/components/article/kit.tsx`. Put widgets in `"use client"` files
+   beside it.
+3. Map the slug to the component in `src/components/articles/index.tsx`.
 
-Your content here. It's MDX, so React components work inline.
-```
+It then appears on `/blog`, the home page, the sitemap and the command
+palette, and renders at `/blog/<slug>`.
 
 ## The demos, in more depth
 

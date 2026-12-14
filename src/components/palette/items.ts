@@ -62,8 +62,8 @@ export function buildItems(data: PaletteData): PaletteItem[] {
       title: post.title,
       subtitle: post.summary,
       hint: post.date,
-      keywords: [post.slug, "blog", "post"],
-      action: { kind: "navigate", href: `/blog/${post.slug}` },
+      keywords: [post.slug, post.kind, "blog", "post", "article"],
+      action: { kind: "navigate", href: post.href },
     });
   }
 
