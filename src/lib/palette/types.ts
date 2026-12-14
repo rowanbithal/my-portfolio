@@ -23,6 +23,9 @@ export type PalettePost = {
   title: string;
   date: string;
   summary: string;
+  kind: string;
+  /** The article's page: /blog/<slug>, or its own route (e.g. /fde). */
+  href: string;
 };
 
 export type PaletteSkills = { category: string; items: string[] }[];

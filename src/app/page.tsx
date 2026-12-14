@@ -251,9 +251,9 @@ export default function Home() {
           <ul className="mt-6 flex flex-col divide-y divide-line">
             {recentPosts.map((post) => (
               <li key={post.slug} className="py-4">
-                <Link href={`/blog/${post.slug}`} className="group block">
+                <Link href={post.href} className="group block">
                   <span className="font-mono text-xs text-muted">
-                    {formatDate(post.date)}
+                    {formatDate(post.date)} · {post.kind}
                   </span>
                   <h3 className="font-serif text-lg font-medium group-hover:text-accent">
                     {post.title}

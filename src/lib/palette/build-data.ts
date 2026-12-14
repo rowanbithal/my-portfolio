@@ -47,7 +47,7 @@ export function buildPaletteData(): PaletteData {
 
   return {
     projects: list,
-    posts: getAllPosts().map(({ slug, title, date, summary }) => ({ slug, title, date, summary })),
+    posts: getAllPosts().map(({ slug, title, date, summary, kind, href }) => ({ slug, title, date, summary, kind, href })),
     skills: categories.map((c) => ({ category: c.name, items: c.tools.map((t) => t.name) })),
     whoami: [`${NAME}. ${ROLE}.`, plainText(INTRO)],
     about: [plainText(INTRO), `${hobbiesSentence()} ${CONTACT_LEAD} ${EMAIL}.`],

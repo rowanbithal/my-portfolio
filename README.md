@@ -1,13 +1,13 @@
 # Personal site & portfolio
 
-A Next.js portfolio + blog. Built with the App Router, MDX for posts, and a
+A Next.js portfolio + blog. Built with the App Router, interactive React articles, and a
 small CSS-variable design system you can re-skin in one place.
 
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
-- **Tailwind CSS v4** + typography plugin for blog posts
-- **MDX** posts read from `content/posts` at build time (via `next-mdx-remote`)
+- **Tailwind CSS v4**
+- **Writing** as interactive React articles (`src/components/articles/`), pre-rendered at build time
 
 ## Run it locally
 
@@ -37,8 +37,7 @@ Start with these, in order:
 4. **`src/data/projects.ts`** — swap in your real projects. Mark your best 3–5
    as `featured: true` to show them on the home page.
 5. **`src/app/about/page.tsx`** — write your about page.
-6. **`content/posts/`** — delete the samples and add your own `.mdx` files.
-   Each needs frontmatter: `title`, `date` (YYYY-MM-DD), and `summary`.
+6. **`src/lib/posts.ts`** — the list of articles shown under Writing.
 
 ### Re-theming
 
@@ -47,22 +46,21 @@ All colors and fonts live as variables at the top of
 below it) to recolor the whole site. Fonts are set in `layout.tsx` via
 `next/font` — swap Inter / Fraunces / JetBrains Mono for whatever you like.
 
-## Adding a blog post
+## Adding an article
 
-Create `content/posts/my-post.mdx`:
+Articles are interactive pages, not static Markdown:
 
-```mdx
----
-title: "My post title"
-date: "2026-06-13"
-summary: "One sentence shown in the post list."
----
+1. Add an entry to `ARTICLES` in `src/lib/posts.ts` (`slug`, `title`, `date`,
+   `summary`, `kind`, `minutes`). Set `href` only if the article has its own
+   route, like the FDE essay at `/fde`.
+2. Create `src/components/articles/<slug>/article.tsx`, a server component
+   built from `ArticleShell`, `ArticleSection`, `P`, `Figure` and `Aside` in
+   `src/components/article/kit.tsx`. Put widgets in `"use client"` files
+   beside it.
+3. Map the slug to the component in `src/components/articles/index.tsx`.
 
-Your content here. Because it's MDX, you can import and use React components
-inline when you want something interactive.
-```
-
-The slug comes from the filename, so this becomes `/blog/my-post`.
+It then appears on `/blog`, the home page, the sitemap and the command
+palette, and renders at `/blog/<slug>`.
 
 ## Design checks (Impeccable)
 

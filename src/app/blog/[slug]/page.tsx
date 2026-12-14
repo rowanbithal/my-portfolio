@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Link from "next/link";
-import { MDXRemote } from "next-mdx-remote/rsc";
-import { getAllPosts, getPost, formatDate } from "@/lib/posts";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getAllPosts, getPost } from "@/lib/posts";
 import { pageMetadata } from "@/lib/site";
+import { ARTICLE_COMPONENTS } from "@/components/articles";
 
-// Pre-render every post at build time.
+// Pre-render every article at build time. Articles with their own route
+// (the FDE essay at /fde) are listed too, so /blog/<slug> redirects there.
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({
   params,
@@ -17,11 +19,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) return {};
+  if (!post || post.standalone) return {};
   return pageMetadata({
     title: post.title,
     description: post.summary,
-    path: `/blog/${post.slug}`,
+    path: post.href,
     type: "article",
     publishedTime: post.date || undefined,
   });
@@ -35,28 +37,8 @@ export default async function PostPage({
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
-
-  return (
-    <article>
-      <Link
-        href="/blog"
-        className="font-mono text-sm text-(--color-muted) hover:text-(--color-accent)"
-      >
-        ← All writing
-      </Link>
-
-      <header className="mt-6 border-b border-(--color-line) pb-6">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">
-          {post.title}
-        </h1>
-        <p className="mt-2 font-mono text-sm text-(--color-muted)">
-          {formatDate(post.date)}
-        </p>
-      </header>
-
-      <div className="prose prose-neutral mt-8 max-w-prose dark:prose-invert">
-        <MDXRemote source={post.content} />
-      </div>
-    </article>
-  );
+  if (post.standalone) permanentRedirect(post.href);
+  const Article = ARTICLE_COMPONENTS[slug];
+  if (!Article) notFound();
+  return <Article post={post} />;
 }
