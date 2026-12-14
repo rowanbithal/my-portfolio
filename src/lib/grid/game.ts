@@ -1,5 +1,5 @@
 /*
-  "Survive": the easter-egg game behind the Konami code.
+  "Survive": the game in the home hero.
 
   You are one pixel on a small grid. Collect the pale resources; avoid the
   bots. Bots wander until you come within sight, then close in greedily
@@ -20,7 +20,7 @@ function mulberry32(seed: number) {
   };
 }
 
-/** Window event that opens the game from elsewhere (the command palette). */
+/** Window event that brings the hero game into view and focus (the command palette). */
 export const GRID_GAME_EVENT = "grid:play";
 
 /**
@@ -312,28 +312,3 @@ export const KEY_DIRS: Record<string, [number, number]> = {
   A: [-1, 0],
   D: [1, 0],
 };
-
-export const KONAMI = [
-  "ArrowUp",
-  "ArrowUp",
-  "ArrowDown",
-  "ArrowDown",
-  "ArrowLeft",
-  "ArrowRight",
-  "ArrowLeft",
-  "ArrowRight",
-  "b",
-  "a",
-];
-
-/**
- * Feeds one key into the easter-egg detector. Returns the new buffer and
- * whether the Konami code or the word "play" was just completed.
- */
-export function feedSecret(buffer: string[], key: string): { buffer: string[]; hit: boolean } {
-  const k = key.length === 1 ? key.toLowerCase() : key;
-  const next = [...buffer, k].slice(-KONAMI.length);
-  const konami = next.length === KONAMI.length && next.every((v, i) => v === KONAMI[i]);
-  const play = next.slice(-4).join("") === "play";
-  return { buffer: konami || play ? [] : next, hit: konami || play };
-}

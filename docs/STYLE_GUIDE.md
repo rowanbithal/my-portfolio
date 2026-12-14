@@ -392,10 +392,9 @@ the accent for whatever matters.
 **Survive** (`src/components/grid/survive-board.tsx`, logic in
 `src/lib/grid/game.ts`) is the home hero's signature element and is
 interactive: you are one accent pixel, collecting the pale squares while
-bots chase you. The same board also opens as the easter egg in a modal
-`<dialog>` (`survive-game.tsx`), from the Konami code, typing "play" outside
-a text field, the footer hint, and the palette ("Play the grid game", or
-`play` in the terminal), which sends the `GRID_GAME_EVENT` window event.
+bots chase you. The command palette's "Play the grid game" (or `play` in
+its terminal) scrolls to it and focuses it, via the `GRID_GAME_EVENT` window
+event on the home page or `/#play` from anywhere else.
 - Colours are read from the `--color-*` tokens (`src/components/grid/palette.ts`)
   and re-read when `data-theme`, `data-accent` or the system scheme change,
   so the theme toggle and accent picker recolour it live. Never hard-code a

@@ -1,23 +1,25 @@
 "use client";
 
 /*
-  The Survive game board (logic in src/lib/grid/game.ts): score line,
-  canvas, status, "Play again" and the touch pad. Used in two places:
+  Survive, the home hero's game (logic in src/lib/grid/game.ts): score
+  line, canvas, status, "Play again" and the touch pad.
 
-  - inline, as the home hero's signature element. Until someone clicks,
-    the bots forage the food on their own (the "demo" phase; kept still under
-    prefers-reduced-motion). A click, tap, or Enter on the focused board
-    drops the player in. It never takes focus on its own, and arrow keys
-    only steer while the board has focus, so the page still scrolls
-    normally. A game in progress pauses when focus leaves the board; all of
-    it pauses off-screen and in a hidden tab.
-  - in the easter-egg <dialog> (survive-game.tsx), where it takes focus
-    straight away.
+  Until someone clicks, the bots forage the food on their own (the "demo"
+  phase; kept still under prefers-reduced-motion). A click, tap, or Enter
+  on the focused board drops the player in. It never takes focus on its
+  own, and steering keys only work while the board has focus, so the page
+  still scrolls normally. A game in progress pauses when focus leaves the
+  board; everything pauses off-screen and in a hidden tab.
+
+  The command palette's "Play the grid game" (and `play` in its terminal)
+  scrolls to it and focuses it: GRID_GAME_EVENT on the home page, or a
+  visit to /#play from anywhere else.
 */
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   GAME_HZ,
+  GRID_GAME_EVENT,
   KEY_DIRS,
   createGame,
   join,
@@ -87,27 +89,27 @@ function draw(canvas: HTMLCanvasElement, g: Game, pal: Palette) {
   eye(ctx, g.px * pitch, g.py * pitch, size, g.pdx, g.pdy, g.phase === "over");
 }
 
-export function SurviveBoard({ inline = false }: { inline?: boolean }) {
+export function SurviveBoard() {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const game = useRef<Game>(createGame(Date.now(), undefined, inline));
+  const game = useRef<Game>(createGame(Date.now(), undefined, true));
   const pal = useRef<Palette | null>(null);
   const [hud, setHud] = useState({
     score: 0,
     bots: 2,
     secs: 0,
-    phase: inline ? "demo" : "ready",
+    phase: "demo",
     caughtBy: 0,
     player: "",
     food: "",
   });
   const [best, setBest] = useState(0);
   const [announce, setAnnounce] = useState("");
-  // Inline only: whether focus is inside the board, and whether it's on screen.
-  const [focused, setFocused] = useState(!inline);
+  // Whether focus is inside the board, and whether it's on screen.
+  const [focused, setFocused] = useState(false);
   const onScreen = useRef(true);
   const reduced = useRef(false);
-  const paused = inline && !focused && hud.phase !== "demo";
+  const paused = !focused && hud.phase !== "demo";
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
 
@@ -193,18 +195,29 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
     };
   }, [paint]);
 
-  // Inline: pause while scrolled off-screen.
+  // The palette (or a link to /#play) brings the board into view
+  // and focus.
   useEffect(() => {
-    if (!inline) return;
+    const show = () => {
+      rootRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      canvasRef.current?.focus({ preventScroll: true });
+    };
+    if (window.location.hash === "#play") show();
+    window.addEventListener(GRID_GAME_EVENT, show);
+    return () => window.removeEventListener(GRID_GAME_EVENT, show);
+  }, []);
+
+  // Pause while scrolled off-screen.
+  useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
       onScreen.current = e.isIntersecting;
     });
     io.observe(rootRef.current!);
     return () => io.disconnect();
-  }, [inline]);
+  }, []);
 
-  // The loop: bots move on ticks; paused in a hidden tab (and, inline,
-  // off-screen or without focus).
+  // The loop: bots move on ticks; paused in a hidden tab (and
+  // off-screen, and mid-game without focus).
   useEffect(() => {
     let raf = 0;
     let last = 0;
@@ -240,10 +253,8 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
     const dir = KEY_DIRS[e.key];
     const g = game.current;
     if (dir) {
-      // Steering keys stay on the board: no page scroll, and they don't
-      // feed the footer's Konami-code listener mid-game.
+      // Steering keys stay on the board: no page scroll.
       e.preventDefault();
-      e.stopPropagation();
       if (g.phase === "over") return;
       go(dir[0], dir[1]);
       return;
@@ -259,7 +270,7 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
     }
   };
 
-  // Swipes on the board, for touch. A tap focuses the board (inline).
+  // Swipes on the board, for touch. A tap focuses the board.
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const onPointerDown = (e: React.PointerEvent) => {
     canvasRef.current?.focus({ preventScroll: true });
@@ -302,10 +313,11 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
   return (
     <div
       ref={rootRef}
+      id="play"
       onKeyDown={onKey}
       onFocus={() => setFocused(true)}
       onBlur={(e) => {
-        if (inline && !e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
       }}
     >
       <dl className="flex gap-4 font-mono text-xs text-(--color-muted)">
@@ -334,14 +346,11 @@ export function SurviveBoard({ inline = false }: { inline?: boolean }) {
         role="img"
         aria-label={`Survive game board. Score ${hud.score}, ${hud.bots} bots. Use the arrow keys or WASD to move.`}
         tabIndex={0}
-        autoFocus={!inline}
         data-player={hud.player}
         data-food={hud.food}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
-        className={`mt-3 block aspect-square w-full touch-none rounded-[2px] outline-offset-4 ${
-          inline ? "cursor-pointer focus-visible:outline-2 focus-visible:outline-(--color-accent)" : ""
-        }`}
+        className="mt-3 block aspect-square w-full cursor-pointer touch-none rounded-[2px] outline-offset-4 focus-visible:outline-2 focus-visible:outline-(--color-accent)"
       />
 
       <p className="mt-3 font-mono text-xs text-(--color-muted)" data-phase={hud.phase}>

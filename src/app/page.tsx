@@ -98,7 +98,7 @@ export default function Home() {
           </div>
         </div>
         <div className="mx-auto mt-10 max-w-[18rem] md:mt-0 md:max-w-none">
-          <SurviveBoard inline />
+          <SurviveBoard />
         </div>
       </section>
 
