@@ -21,10 +21,13 @@ export function currentAccent(): AccentId {
   return isAccent(v) ? v : DEFAULT_ACCENT;
 }
 
-// ── The Survive grid game (the footer's easter egg) ─────────────────
+// ── The Survive grid game (in the home hero) ────────────────────────
 
-export function openGridGame() {
+/** Brings the hero game into view and focus. False when it isn't on this page. */
+export function openGridGame(): boolean {
+  if (!document.getElementById("play")) return false;
   window.dispatchEvent(new Event(GRID_GAME_EVENT));
+  return true;
 }
 
 // ── Recent items ────────────────────────────────────────────────────
