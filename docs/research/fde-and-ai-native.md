@@ -18,7 +18,7 @@ newsroom, its public web pages, or partner announcements.
   `my-portfolio` (this site). Source: https://github.com/rowanbithal
   (accessed 2026-11-30)
 - From this repo (not web research): joined Accenture Oct 2026, first project
-  in the Data & AI practice in financial services; 90% in AI 2 and 87% in the
+  in the AI & Data practice in financial services; 90% in AI 2 and 87% in the
   Team Project module; projects Survive.io (recurrent PPO RL bots),
   MarketRoom (dissertation, Spring Boot + React Native + OpenAI for ranking
   and daily summaries), NoteSpace (music room booking system, CI/CD to Azure).

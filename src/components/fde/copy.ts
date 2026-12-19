@@ -130,7 +130,7 @@ export const CHAPTERS: Chapter[] = [
     kicker: "01 · One end",
     title: "Consulting starts with the client's problem",
     paragraphs: [
-      "I joined Accenture in October 2026, and my first project is in Data & AI for financial services. The thing that struck me straight away is how much of the job is context: the client's data, their systems, their rules, the people who will actually use what we build.",
+      "I joined Accenture in October 2026, and my first project is in AI & Data for financial services. The thing that struck me straight away is how much of the job is context: the client's data, their systems, their rules, the people who will actually use what we build.",
       "Context is the consultant's superpower. The risk is that it stays in slides and workshops, and the code that would make it real lands somewhere else, months later.",
     ],
     caption: "Consultant: deep client context, advice crosses the boundary.",
@@ -264,7 +264,7 @@ export const STEPS: { status: string; title: string; body: string; href?: string
   {
     status: "Now",
     title: "Learning the client side at Accenture",
-    body: "Software Engineer in Data & AI, on my first project in financial services. Learning how a regulated business actually runs: its data, its controls, and what it takes to get anything into production there.",
+    body: "Software Engineer in AI & Data, on my first project in financial services. Learning how a regulated business actually runs: its data, its controls, and what it takes to get anything into production there.",
   },
   // DRAFT COPY: Rowan to review
   {

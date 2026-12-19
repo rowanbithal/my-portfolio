@@ -76,7 +76,7 @@ export default function Home() {
             <span className="whitespace-nowrap text-(--color-accent)">at Accenture</span>
           </h1>
           <p className="mt-5 max-w-prose text-lg leading-relaxed text-(--color-muted)">
-            working in Data &amp; AI for financial services, where I build{" "}
+            working in AI &amp; Data for financial services, where I build{" "}
             <span className="text-(--color-ink)">AI agents</span>. I graduated from the{" "}
             <span className="text-(--color-ink)">University of Birmingham</span>{" "}
             with First-Class Honours in Computer Science, and I build full-stack
@@ -124,7 +124,7 @@ export default function Home() {
                 About me
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-(--color-muted)">
-                Software Engineer at Accenture in Data &amp; AI, and a Birmingham
+                Software Engineer at Accenture in AI &amp; Data, and a Birmingham
                 CS graduate with First-Class Honours. I&apos;m most
                 at home in backend systems, CI/CD, and cloud infrastructure.
               </p>
