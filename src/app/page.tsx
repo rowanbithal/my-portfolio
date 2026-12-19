@@ -97,7 +97,8 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="mx-auto mt-10 max-w-[18rem] md:mt-0 md:max-w-none">
+        {/* The game is left out on phones, where the hero stacks into one column. */}
+        <div className="hidden md:block">
           <SurviveBoard />
         </div>
       </section>
