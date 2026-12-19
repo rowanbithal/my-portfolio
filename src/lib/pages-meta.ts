@@ -31,7 +31,7 @@ export const PAGES = {
     ogTitle: "About",
     eyebrow: "About",
     description:
-      "Software engineer in Data & AI at Accenture with a First-Class Computer Science degree from the University of Birmingham: career, skills and what I'm working towards.",
+      "Software engineer in AI & Data at Accenture with a First-Class Computer Science degree from the University of Birmingham: career, skills and what I'm working towards.",
     priority: 0.8,
   },
   "/projects": {

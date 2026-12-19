@@ -23,7 +23,7 @@ export function plainText(spans: Span[]): string {
 
 /** The hero paragraph. */
 export const INTRO: Span[] = [
-  "I work in Data & AI for financial services, after graduating from the ",
+  "I work in AI & Data for financial services, after graduating from the ",
   { text: "University of Birmingham", em: true },
   " with First-Class Honours in Computer Science. I like building things end-to-end, from the backend API to the CI/CD pipeline that ships it. ",
   // DRAFT COPY: Rowan to review
@@ -33,7 +33,7 @@ export const INTRO: Span[] = [
 ];
 
 export const QUICK_FACTS = [
-  "Data & AI · Financial services",
+  "AI & Data · Financial services",
   "BSc CS · First-Class",
   "Java · Spring Boot · React",
   "Building AI agents",
@@ -45,7 +45,7 @@ export const CURRENTLY = {
   lead: "What I'm doing now, and where I'm heading.",
   dayJob: {
     kicker: "Day job",
-    title: "Accenture, Data & AI",
+    title: "Accenture, AI & Data",
     body: "Software Engineer on my first project, working in financial services.",
   },
   side: {
@@ -99,8 +99,8 @@ export const CAREER: CareerEntry[] = [
     period: "Oct 2026 – Present",
     title: "Software Engineer",
     org: "Accenture",
-    body: "Joined Accenture as a Software Engineer. I'm on my first project in the Data & AI practice, working in financial services.",
-    tags: ["Data & AI", "Financial services"],
+    body: "Joined Accenture as a Software Engineer. I'm on my first project in the AI & Data practice, working in financial services.",
+    tags: ["AI & Data", "Financial services"],
     current: true,
   },
 ];
@@ -141,7 +141,7 @@ export const CONTACT_LEAD = "Want to talk about a project or opportunity? Reach 
 export const NOW_UPDATED = "Nov 2026";
 // DRAFT COPY: Rowan to review
 export const NOW: { label: string; text: string }[] = [
-  { label: "Working", text: "Software Engineer at Accenture, on my first project in Data & AI for financial services." },
+  { label: "Working", text: "Software Engineer at Accenture, on my first project in AI & Data for financial services." },
   { label: "Learning", text: "Building and learning about AI agents: tools, evals, and getting them into production." },
   { label: "Steering", text: "Towards forward-deployed engineering: embedded with clients, shipping AI to production." },
 ];

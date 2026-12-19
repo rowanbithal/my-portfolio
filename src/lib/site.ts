@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 export const SITE_NAME = "Rowan Bithal";
 export const SITE_TAGLINE = "Software Engineer Portfolio";
 export const SITE_DESCRIPTION =
-  "Rowan Bithal, a software engineer in Data & AI at Accenture: projects, interactive demos, AI-agent experiments and writing.";
+  "Rowan Bithal, a software engineer in AI & Data at Accenture: projects, interactive demos, AI-agent experiments and writing.";
 
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
